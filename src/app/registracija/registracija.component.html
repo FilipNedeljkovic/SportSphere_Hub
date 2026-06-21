@@ -1,0 +1,53 @@
+<table>
+    <tr>
+        <td>Korisničko ime: </td> 
+        <td><input type="text"></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Lozinka: </td> 
+        <td><input type="password"></td>
+    </tr>
+    <tr>
+        <td>Ime: </td> 
+        <td><input type="text"></td>
+    </tr>
+    <tr>
+        <td>Prezime: </td> 
+        <td><input type="text"></td>
+    </tr>
+    <tr>
+        <td>Telefon: </td> 
+        <td><input type="text"></td>
+    </tr>
+    <tr>
+        <td>e-mail: </td> 
+        <td><input type="text"></td>
+    </tr> 
+    <tr>
+        <td><input type="checkbox" [(ngModel)]="generisi"> Generiši avatar</td> 
+        <td>@if (!generisi) {<input type="file">}</td>
+    </tr>   
+</table>
+<input type="checkbox" [(ngModel)]="zaposleni"> Zaposleni
+@if (zaposleni) {
+    <table>
+        <tr>
+            <td>Naziv Sportskog objekta: </td> 
+            <td><input type="text"></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Adresa sedišta: </td> 
+            <td><input type="password"></td>
+        </tr>
+        <tr>
+            <td>Matični Broj: </td> 
+            <td><input type="text"></td>
+        </tr>
+        <tr>
+            <td>PID: </td> 
+            <td><input type="text"></td>
+        </tr> 
+    </table>
+}

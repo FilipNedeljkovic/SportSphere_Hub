@@ -1,0 +1,18 @@
+body{
+    z-index: 0;
+}
+
+header {
+    background-color: lightblue;
+}
+
+.meni-polje:hover {
+    background-color: blue;
+}
+
+.padajuci {
+    position: absolute;
+    z-index: 10;
+    background-color: lightblue;
+    width: 100%;
+}

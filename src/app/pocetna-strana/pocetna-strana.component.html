@@ -1,0 +1,21 @@
+<body>
+    <header>
+        <b>SportSphere </b> 
+        <span class="meni-polje" (click)="prikazi('prijava')">Prijava</span>
+        <span class="meni-polje" (click)="prikazi('registracija')">Registracija</span>
+    </header>
+    <div class="padajuci">
+        @switch (prikaz) {
+            @case ("prijava") {
+                <app-prijava></app-prijava>
+            }
+            @case ("registracija") {
+                <app-registracija></app-registracija>
+            }
+            @default {}
+        }
+    </div>
+    NNNNNN
+    NNNNNNNn
+    NNNNNN
+</body>
