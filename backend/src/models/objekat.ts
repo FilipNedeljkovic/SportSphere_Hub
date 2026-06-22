@@ -6,15 +6,12 @@ let ObjekatSchema = new Schema({
     naziv: String,
     grad: String,
     adresa: String,
-    sport: String,
-    tip: String,
-    svidjanja: String,
-    nesvidjanja: String,
+    svidjanja: Number,
     dostupni_prostori: Array,
     broj_zaposlenih: Number,
     cenovnik: Number,
     galerija: Array,
-    matticni_broj: String,
+    maticni_broj: String,
     PIB: Number,
 })
 

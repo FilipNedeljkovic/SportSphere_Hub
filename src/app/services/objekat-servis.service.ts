@@ -1,0 +1,28 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Objekat } from '../models/objekat';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ObjekatServis {
+  filter = {
+    
+  }
+
+  private http = inject(HttpClient)
+  url = "http://localhost:4000/objekat"
+
+  brojObjekata(){
+    return this.http.get<number>(`${this.url}/brObj`)
+  }
+
+  dohvati(filter?: any, projekcija?: any, sortiraj?: any, broj?: number){
+    return this.http.post<Objekat[]>(`${this.url}/dohvati`, 
+      {filter: filter, projekcija: projekcija, sortiraj: sortiraj, broj: broj})
+  }
+
+  dohvatiAtribut(atr: string){
+    return this.http.post<string[]>(`${this.url}/dohvatiGradove`, {atribut: atr})
+  }
+}
