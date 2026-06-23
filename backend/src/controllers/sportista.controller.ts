@@ -20,4 +20,15 @@ export class SportistaController {
             })
             .catch(err => {console.log(err); res.json(null)})
     }
+
+    registracija = (req: express.Request, res: express.Response) => {
+        let sportista = new SportistaModel(req.body.sportista)
+        argon.hash(req.body.lozinka)
+            .then(hash => {
+                sportista.save()
+                    .then(p => res.json(true))
+                    .catch(err => {console.log(err); res.json(false)})
+            })
+            .catch(err => {console.log(err); res.json(false)})
+        }
 }

@@ -19,4 +19,15 @@ export class ZaposleniController {
                 })
                 .catch(err => {console.log(err); res.json(null)})
         }
+
+        registracija = (req: express.Request, res: express.Response) => {
+            let zaposleni = new ZaposleniModel(req.body.zaposleni)
+            argon.hash(req.body.lozinka)
+                .then(hash => {
+                    zaposleni.save()
+                        .then(p => res.json(true))
+                        .catch(err => {console.log(err); res.json(false)})
+                })
+                .catch(err => {console.log(err); res.json(false)})
+        }
 }

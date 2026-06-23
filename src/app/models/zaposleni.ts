@@ -5,8 +5,11 @@ export class Zaposleni {
     telefon = ""
     email = ""
     naziv_sportskog_objekta = ""
-    matticni_broj = ""
+    profilna?: File = undefined
+    adresa = ""
+    maticni_broj = ""
     PIB = 0
     status = ""
+    sportovi: string[] = []
 }
 

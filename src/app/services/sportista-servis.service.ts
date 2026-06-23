@@ -12,4 +12,8 @@ export class SportistaServis {
   prijava(kor_ime: string, lozinka: string){
     return this.http.post<Sportista>(`${this.url}/prijava`, {korisnicko_ime: kor_ime, lozinka: lozinka})
   }
+
+  registracija(s: Sportista, lozinka: string){
+      return this.http.post<boolean>(`${this.url}/registracija`, {sportista: s, lozinka: lozinka})
+    }
 }

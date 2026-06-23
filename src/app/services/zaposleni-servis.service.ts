@@ -10,6 +10,10 @@ export class ZaposleniServis {
   url = "http://localhost:4000/zaposleni"
 
   prijava(kor_ime: string, lozinka: string){
-      return this.http.post<Zaposleni>(`${this.url}/prijava`, {korisnicko_ime: kor_ime, lozinka: lozinka})
-    }
+    return this.http.post<Zaposleni>(`${this.url}/prijava`, {korisnicko_ime: kor_ime, lozinka: lozinka})
+  }
+
+  registracija(z: Zaposleni, lozinka: string){
+    return this.http.post<boolean>(`${this.url}/registracija`, {zaposleni: z, lozinka: lozinka})
+  }
 }

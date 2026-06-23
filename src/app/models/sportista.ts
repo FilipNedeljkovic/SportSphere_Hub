@@ -5,5 +5,7 @@ export class Sportista {
     telefon = ""
     email = ""
     status = ""
+    profilna?: File = undefined
+    sportovi: string[] = []
 }
 
