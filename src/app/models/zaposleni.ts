@@ -1,6 +1,5 @@
 export class Zaposleni {
     korisnicko_ime = ""
-    lozinka = 0
     ime = ""
     prezime = ""
     telefon = ""

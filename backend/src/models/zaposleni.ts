@@ -4,7 +4,7 @@ const Schema = mongoose.Schema
 
 let ZaposleniSchema = new Schema({
     korisnicko_ime: String,
-    lozinka: Number,
+    lozinka: String,
     ime: String,
     prezime: String,
     telefon: String,
