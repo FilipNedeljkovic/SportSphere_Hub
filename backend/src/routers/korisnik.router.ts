@@ -1,0 +1,10 @@
+import express from 'express'
+import { KorisnikController } from '../controllers/korisnik.controller.js'
+
+const korisnikRouter = express.Router()
+
+korisnikRouter.route("/prijava").post((req, res) => {new KorisnikController().prijava(req, res)})
+
+korisnikRouter.route("/registracija").post((req, res) => {new KorisnikController().registracija(req, res)})
+
+export default korisnikRouter

@@ -1,0 +1,16 @@
+export class Korisnik {
+    korisnicko_ime = ""
+    ime = ""
+    prezime = ""
+    telefon = ""
+    email = ""
+    naziv_sportskog_objekta?: string
+    profilna: File | null = null
+    adresa?: string
+    maticni_broj?: string
+    PIB?: number
+    status = ""
+    tip = ""
+    sportovi: string[] = []
+}
+

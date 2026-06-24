@@ -8,9 +8,12 @@ let ObjekatSchema = new Schema({
     adresa: String,
     svidjanja: Number,
     dostupni_prostori: Array,
-    broj_zaposlenih: Number,
+    broj_zaposlenih: {
+        type: Number,
+        max: 3
+    },
     cenovnik: Number,
-    galerija: Array,
+    galerija: Array<File>,
     maticni_broj: String,
     PIB: Number,
 })

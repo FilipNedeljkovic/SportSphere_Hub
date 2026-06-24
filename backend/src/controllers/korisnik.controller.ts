@@ -1,16 +1,16 @@
 import express from 'express'
-import ZaposleniModel from '../models/zaposleni.js'
+import KorisnikModel from '../models/korisnik.js'
 import argon from 'argon2'
 
-export class ZaposleniController {
+export class KorisnikController {
     prijava = (req: express.Request, res: express.Response) => {
-            ZaposleniModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
-                .then(zaposleni => {
-                    if (zaposleni){
-                        let zap = zaposleni.toObject()
-                        zap.lozinka = ""
-                        argon.verify(zaposleni.lozinka!, req.body.lozinka)
-                            .then(tacna => tacna ? res.json(zap) : res.json(null))
+            KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+                .then(korisnik => {
+                    if (korisnik){
+                        let kor = korisnik.toObject()
+                        kor.lozinka = ""
+                        argon.verify(korisnik.lozinka!, req.body.lozinka)
+                            .then(tacna => tacna ? res.json(kor) : res.json(null))
                             .catch(err => {console.log(err); res.json(null)})
                     }
                     else {
@@ -21,10 +21,10 @@ export class ZaposleniController {
         }
 
         registracija = (req: express.Request, res: express.Response) => {
-            let zaposleni = new ZaposleniModel(req.body.zaposleni)
+            let korisnik = new KorisnikModel(req.body.zaposleni)
             argon.hash(req.body.lozinka)
                 .then(hash => {
-                    zaposleni.save()
+                    korisnik.save()
                         .then(p => res.json(true))
                         .catch(err => {console.log(err); res.json(false)})
                 })

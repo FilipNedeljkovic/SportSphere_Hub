@@ -1,8 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SportistaServis } from '../services/sportista-servis.service';
-import { ZaposleniServis } from '../services/zaposleni-servis.service';
 import { Router } from '@angular/router';
+import { KorisnikServis } from '../services/korisnik-servis.service';
 
 @Component({
   selector: 'app-prijava',
@@ -15,8 +14,7 @@ export class Prijava {
   lozinka = ""
   poruka = ""
 
-  private sportistaServis = inject(SportistaServis)
-  private zaposleniServis = inject(ZaposleniServis)
+  private korisnikServis = inject(KorisnikServis)
   private router = inject(Router)
 
   prijava(){
@@ -25,21 +23,13 @@ export class Prijava {
       return
     }
 
-    this.sportistaServis.prijava(this.kor_ime, this.lozinka).subscribe(sportista => {
-      if (sportista) {
-        localStorage.setItem("korisnik", JSON.stringify(sportista))
-        this.router.navigate(["sportista"])
+    this.korisnikServis.prijava(this.kor_ime, this.lozinka).subscribe(korisnik => {
+      if (korisnik) {
+        localStorage.setItem("korisnik", JSON.stringify(korisnik))
+        this.router.navigate([korisnik.tip])
       } 
       else {
-        this.zaposleniServis.prijava(this.kor_ime, this.lozinka).subscribe(zaposleni => {
-          if (zaposleni) {
-            localStorage.setItem("korisnik", JSON.stringify(zaposleni))
-            this.router.navigate(["zaposleni"])
-          } 
-          else {
-            this.poruka = "Neispravni podaci"
-          } 
-        })
+        this.poruka = "Neispravni podaci"
       } 
     })
   }

@@ -1,13 +1,11 @@
 import { Component, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SportistaServis } from '../services/sportista-servis.service';
-import { ZaposleniServis } from '../services/zaposleni-servis.service';
 import { Router } from '@angular/router';
-import { Sportista } from '../models/sportista';
-import { Zaposleni } from '../models/zaposleni';
 import { createAvatar } from '@dicebear/core';
 import { personas } from '@dicebear/collection';
 import { toPng } from '@dicebear/converter';
+import { KorisnikServis } from '../services/korisnik-servis.service';
+import { Korisnik } from '../models/korisnik';
 
 @Component({
   selector: 'app-registracija',
@@ -26,19 +24,18 @@ export class Registracija {
   prezime = ""
   telefon = ""
   email = ""
+  sportovi: string[] = []
 
-  profilna?: File = undefined
+  profilna: File | null = null
   avatarDataUri = ""
-  avatarArrayBuffer?: ArrayBuffer = undefined
+  avatarArrayBuffer: ArrayBuffer | null = null
 
   naziv_objekta = ""
   adresa = ""
   mb = ""
   pib = ""
-  sportovi: string[] = []
 
-  private sportistaServis = inject(SportistaServis)
-  private zaposleniServis = inject(ZaposleniServis)
+  private korisnikServis = inject(KorisnikServis)
   private router = inject(Router)
 
   selektovan(dogadjaj: Event){
@@ -63,59 +60,48 @@ export class Registracija {
 
   prijava(){
     if (this.kor_ime == "" || this.lozinka == "" || this.ime == "" || this.prezime == "" || this.telefon == ""
-        || this.email == "" || this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "") {
+        || this.email == "") {
       this.poruka = "Popunite neophodna polja"
     }
-    else if(!/^[A-Za-z].{7,11}$/.test(this.lozinka) 
-        || !/^(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$/.test(this.lozinka)) {
-      this.poruka = "Lozinka mora sadržati bar jedan broj, specijalni karakter i veliko slovo i biti dužine 8-12 karaktera"
-    }
-    else if (!/^\d{8}$/.test(this.mb)) {
-      this.poruka = "Neispravan matični broj"
-    }
-    else if(this.pib[0] == '0' || !/^\d{9}$/.test(this.pib)) {
-      this.poruka = "Neispravan PIB"
+    else if (this.zaposleni) {
+      if (this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "") {
+        this.poruka = "Popunite neophodna polja"
+      }
+      else if(!/^[A-Za-z].{7,11}$/.test(this.lozinka) 
+              || !/^(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$/.test(this.lozinka)) {
+        this.poruka = `Lozinka mora sadržati bar jedan broj, 
+                      specijalni karakter i veliko slovo i biti dužine 8-12 karaktera`
+      }
+      else if (!/^\d{8}$/.test(this.mb)) {
+        this.poruka = "Neispravan matični broj"
+      }
+      else if(this.pib[0] == '0' || !/^\d{9}$/.test(this.pib)) {
+        this.poruka = "Neispravan PIB"
+      }
     }
     else if (!this.profilna) {
       this.poruka = "Okačite profilnu ili generišite avatar"
     }
-    else if (this.zaposleni) {
-      let zap = new Zaposleni()
-      zap.korisnicko_ime = this.kor_ime
-      zap.ime = this.ime
-      zap.prezime = this.prezime
-      zap.telefon = this.telefon
-      zap.email = this.email
-      zap.profilna = this.profilna
-      zap.status = "cekanje"
-      zap.sportovi = this.sportovi
-
-      zap.naziv_sportskog_objekta = this.naziv_objekta
-      zap.adresa = this.adresa
-      zap.maticni_broj = this.mb
-      zap.PIB = Number.parseInt(this.pib)
-      
-      this.zaposleniServis.registracija(zap, this.lozinka).subscribe(uspeh => {
-        if (uspeh) {
-          this.poruka = "Čekanje na potvrdu administratora"
-        }
-        else {
-          this.poruka = "Neophodni podaci nisu jedinstveni"
-        }
-      })
-    }
     else {
-      let sp = new Sportista()
-      sp.korisnicko_ime = this.kor_ime
-      sp.ime = this.ime
-      sp.prezime = this.prezime
-      sp.telefon = this.telefon
-      sp.email = this.email
-      sp.profilna = this.profilna
-      sp.status = "cekanje"
-      sp.sportovi = this.sportovi
+      let kor = new Korisnik()
+      kor.korisnicko_ime = this.kor_ime
+      kor.ime = this.ime
+      kor.prezime = this.prezime
+      kor.telefon = this.telefon
+      kor.email = this.email
+      kor.profilna = this.profilna
+      kor.status = "cekanje"
+      kor.sportovi = this.sportovi
+      kor.tip = this.zaposleni? "zaposleni" : "sportista"  
 
-      this.sportistaServis.registracija(sp, this.lozinka).subscribe(uspeh => {
+      if (this.zaposleni) {
+        kor.naziv_sportskog_objekta = this.naziv_objekta
+        kor.adresa = this.adresa
+        kor.maticni_broj = this.mb
+        kor.PIB = Number.parseInt(this.pib)
+      }
+      
+      this.korisnikServis.registracija(kor, this.lozinka).subscribe(uspeh => {
         if (uspeh) {
           this.poruka = "Čekanje na potvrdu administratora"
         }

@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const Schema = mongoose.Schema
 
-let ZaposleniSchema = new Schema({
+let KorisnikSchema = new Schema({
     korisnicko_ime: {
         type: String,
         unique: true
@@ -23,7 +23,8 @@ let ZaposleniSchema = new Schema({
     PIB: Number,
     status: String,
     profilna: File,
+    tip: String,
     sportovi: Array<String>
 })
 
-export default mongoose.model("ZaposleniModel", ZaposleniSchema, "zaposleni")
+export default mongoose.model("KorisnikModel", KorisnikSchema, "korisnici")
