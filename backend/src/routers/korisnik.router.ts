@@ -5,6 +5,8 @@ const korisnikRouter = express.Router()
 
 korisnikRouter.route("/prijava").post((req, res) => {new KorisnikController().prijava(req, res)})
 
+korisnikRouter.route("/prijava-admin").post((req, res) => {new KorisnikController().prijava_admin(req, res)})
+
 korisnikRouter.route("/registracija").post((req, res) => {new KorisnikController().registracija(req, res)})
 
 export default korisnikRouter

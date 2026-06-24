@@ -1,1 +1,16 @@
-<p>admin-prijava works!</p>
+<table>
+    <tr>
+        <td>Korisničko ime: </td> 
+        <td><input type="text" [(ngModel)]="kor_ime"></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Lozinka: </td> 
+        <td><input type="password" [(ngModel)]="lozinka"></td>
+    </tr>
+    <tr>
+        <td><button (click)="prijava()">Prijavi se</button></td>
+        <span>Zaboravio sam lozinku</span>
+        {{poruka}}
+    </tr>
+</table>
