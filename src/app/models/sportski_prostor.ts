@@ -6,4 +6,6 @@ export class SportskiProstor {
     naziv = ""
     sport = ""
     tip = ""
+    cena = 0
+    slika: File | null = null
 }

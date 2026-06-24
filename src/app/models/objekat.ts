@@ -7,7 +7,6 @@ export class Objekat {
     svidjanja = 0
     dostupni_prostori: SportskiProstor[] = []
     broj_zaposlenih = 0
-    cenovnik = 0
     galerija: File[] = []
     maticni_broj = ""
     PIB = 0

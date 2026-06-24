@@ -1,0 +1,22 @@
+<h3>{{objekat.naziv}}</h3> 
+{{objekat.grad}} - {{objekat.adresa}} <br>
+{{objekat.svidjanja}} sviđanja <br>
+<hr>
+{{prostor.naziv}} <br>
+{{prostor.sport}} <br>
+{{prostor.tip}} <br>
+{{prostor.cena}}RSD po satu<br>
+<img src="">
+<hr>
+<table>
+    @for (pr of objekat.dostupni_prostori; track $index) {
+        <tr (click)="postavi(pr)">
+            <td>{{pr.naziv}}</td>
+            <td>{{pr.sport}}</td>
+        </tr>
+    }
+</table>
+<hr>
+@for (url of galerijaUrls; track $index) {
+    <img src="{{url}}">
+}
