@@ -7,6 +7,10 @@ korisnikRouter.route("/prijava").post((req, res) => {new KorisnikController().pr
 
 korisnikRouter.route("/prijava-admin").post((req, res) => {new KorisnikController().prijava_admin(req, res)})
 
+korisnikRouter.route("/zaboravljena-lozinka").post((req, res) => {new KorisnikController().zaboravljena_lozinka(req, res)})
+
+korisnikRouter.route("/nova-lozinka").post((req, res) => {new KorisnikController().nova_lozinka(req, res)})
+
 korisnikRouter.route("/registracija").post((req, res) => {new KorisnikController().registracija(req, res)})
 
 export default korisnikRouter

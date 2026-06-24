@@ -8,7 +8,7 @@ export class KorisnikController {
             .then(korisnik => {
                 if (korisnik){
                     let kor = korisnik.toObject()
-                    kor.lozinka = ""
+                    delete kor.lozinka
                     argon.verify(korisnik.lozinka!, req.body.lozinka)
                         .then(tacna => tacna ? res.json(kor) : res.json(null))
                         .catch(err => {console.log(err); res.json(null)})
@@ -39,10 +39,50 @@ export class KorisnikController {
         let korisnik = new KorisnikModel(req.body.zaposleni)
         argon.hash(req.body.lozinka)
             .then(hash => {
+                korisnik.lozinka = hash
                 korisnik.save()
                     .then(p => res.json(true))
                     .catch(err => {console.log(err); res.json(false)})
             })
             .catch(err => {console.log(err); res.json(false)})
+    }
+
+    zaboravljena_lozinka = (req: express.Request, res: express.Response) => {
+        let rok: Date = new Date(new Date().getTime() + 30*60*1000)
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.kor_ime_ili_imejl}, {$set: {rok: rok}})
+            .then(korisnik => {
+                if (korisnik) {
+                    res.json({korisnicko_ime: korisnik.korisnicko_ime, rok: korisnik.rok})
+                }
+                else {
+                    KorisnikModel.findOneAndUpdate({email: req.body.kor_ime_ili_imejl}, {$set: {rok: rok}})
+                        .then(kor => res.json({korisnicko_ime: kor!.korisnicko_ime, rok: kor!.rok}))
+                        .catch(err => {console.log(err); res.json(null)})
+                }
+            })
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    nova_lozinka = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+            .then(korisnik => {
+                if (korisnik?.rok! > new Date()) {
+                    argon.hash(req.body.lozinka)
+                        .then(hash => {
+                            let kor = korisnik!.toObject()
+                            delete kor.lozinka
+                            korisnik!.lozinka = hash
+                            korisnik!.save()
+                                .then(p => res.json(kor))
+                                .catch(err => {console.log(err); res.json(null)})
+                        })
+                        .catch(err => {console.log(err); res.json(null)})
+                }
+                else {
+                    res.json(null)
+                }
+            })
+            .catch(err => {console.log(err); res.json(null)})
+        
     }
 }

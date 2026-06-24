@@ -17,6 +17,14 @@ export class KorisnikServis {
     return this.http.post<boolean>(`${this.url}/prijava-admin`, {korisnicko_ime: kor_ime, lozinka: lozinka})
   }
 
+  zaboravljena_lozinka(s: string){
+    return this.http.post<{korisnicko_ime: string, rok: Date}>(`${this.url}/zaboravljena-lozinka`, {kor_ime_ili_imejl: s})
+  }
+
+  nova_lozinka(kor_ime: string, lozinka: string){
+    return this.http.post<Korisnik>(`${this.url}/nova-lozinka`, {korisnicko_ime: kor_ime, lozinka: lozinka})
+  }
+
   registracija(k: Korisnik, lozinka: string){
     return this.http.post<boolean>(`${this.url}/registracija`, {zaposleni: k, lozinka: lozinka})
   }

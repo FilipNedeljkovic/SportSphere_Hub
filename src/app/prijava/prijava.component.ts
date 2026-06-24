@@ -33,4 +33,8 @@ export class Prijava {
       } 
     })
   }
+
+  zaboravljena(){
+    this.router.navigate(["zaboravljena-lozinka"])
+  }
 }
