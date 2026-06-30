@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Korisnik } from '../models/korisnik';
+import { Rezervacija } from '../models/rezervacija';
 
 @Injectable({
   providedIn: 'root',
@@ -31,5 +32,9 @@ export class KorisnikServis {
 
   postavi(kor_ime: string, atributi: any){
     return this.http.post<Korisnik>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, atributi: atributi})
+  }
+
+  ukloniRezervaciju(kor_ime: string, rez: Rezervacija){
+    return this.http.post<boolean>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, rezervacija_id: rez.id})
   }
 }

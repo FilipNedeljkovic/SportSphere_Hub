@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
+import { Rezervacija } from '../models/rezervacija';
 
 @Component({
   selector: 'app-sportista',
@@ -25,7 +26,9 @@ export class Sportista implements OnInit {
 
   novaVrednost: string | string[] | File = ""
   poruka = ""
+  porukaRez = ""
   dostupni_sportovi: string[] = []
+  sortiranjeAtr = ""
 
   private router = inject(Router)
   private korisnikServis = inject(KorisnikServis)
@@ -64,5 +67,39 @@ export class Sportista implements OnInit {
     if(unos.files && unos.files.length > 0){
       this.novaVrednost = unos.files[0]
     }
+  }
+
+  otkaziva(rez: Rezervacija){
+    return rez.od.getTime() - new Date().getTime() > 12*60*60*1000
+  }
+
+  otkazi(rez: Rezervacija){
+    this.porukaRez = ""
+    this.korisnikServis.ukloniRezervaciju(this.korisnik.korisnicko_ime, rez).subscribe(uspeh => {
+      if (uspeh) {
+        this.korisnik.rezervacije.splice(this.korisnik.rezervacije.findIndex(r => r.id = rez.id), 1)
+      }
+      else {
+        this.porukaRez = "Uklanjanje rezervacije nije uspelo"
+      }
+    })
+  }
+
+  sortiraj(atribut: "objekat" | "grad" | "teren" | "sport" | "status" | "od"){
+    let c = 1
+    if (atribut == this.sortiranjeAtr) {
+      c = -1
+    }
+
+    this.sortiranjeAtr = atribut
+
+    let f: (a: Rezervacija, b: Rezervacija) => number
+    if (atribut == "od") {
+      f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].getTime() - b[atribut].getTime())
+    }
+    else {
+      f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].localeCompare(b[atribut]))
+    }
+    this.korisnik.rezervacije.sort(f)
   }
 }

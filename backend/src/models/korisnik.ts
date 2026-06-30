@@ -25,7 +25,8 @@ let KorisnikSchema = new Schema({
     profilna: File,
     tip: String,
     sportovi: Array<String>,
-    rok: Date
+    rok: Date,
+    rezervacije: Array
 })
 
 export default mongoose.model("KorisnikModel", KorisnikSchema, "korisnici")

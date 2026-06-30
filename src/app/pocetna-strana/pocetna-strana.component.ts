@@ -98,7 +98,7 @@ export class PocetnaStrana implements OnInit {
       case "tip": {
         this.sortiranje.tip_terena = !this.sortiranje.tip_terena
         this.prostori.sort(
-          (a, b) => this.sortiranje.tip_terena ? a.tip.localeCompare(b.naziv) : b.tip.localeCompare(a.naziv))
+          (a, b) => this.sortiranje.tip_terena ? a.tip.localeCompare(b.tip) : b.tip.localeCompare(a.tip))
         break
       }
     }

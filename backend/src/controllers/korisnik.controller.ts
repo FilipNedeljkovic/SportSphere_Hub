@@ -1,7 +1,6 @@
 import express from 'express'
 import KorisnikModel from '../models/korisnik.js'
 import argon from 'argon2'
-import type korisnik from '../models/korisnik.js'
 
 export class KorisnikController {
     prijava = (req: express.Request, res: express.Response) => {
@@ -88,6 +87,13 @@ export class KorisnikController {
 
     postavi = (req: express.Request, res: express.Response) => {
         KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, {$set: req.body.atributi})
+            .then(korisnik => res.json(korisnik))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    ukloniRezervaciju = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
+            {$pull: {rezervacije: {id: req.body.rezervacija_id}}})
             .then(korisnik => res.json(korisnik))
             .catch(err => {console.log(err); res.json(null)})
     }

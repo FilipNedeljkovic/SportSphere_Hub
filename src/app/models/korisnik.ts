@@ -1,3 +1,5 @@
+import { Rezervacija } from "./rezervacija"
+
 export class Korisnik {
     korisnicko_ime = ""
     ime = ""
@@ -12,5 +14,6 @@ export class Korisnik {
     status = ""
     tip = ""
     sportovi: string[] = []
+    rezervacije: Rezervacija[] = []
 }
 

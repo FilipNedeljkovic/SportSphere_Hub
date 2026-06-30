@@ -13,4 +13,8 @@ korisnikRouter.route("/nova-lozinka").post((req, res) => {new KorisnikController
 
 korisnikRouter.route("/registracija").post((req, res) => {new KorisnikController().registracija(req, res)})
 
+korisnikRouter.route("/postavi").post((req, res) => {new KorisnikController().postavi(req, res)})
+
+korisnikRouter.route("/ukloniRezervaciju").post((req, res) => {new KorisnikController().ukloniRezervaciju(req, res)})
+
 export default korisnikRouter
