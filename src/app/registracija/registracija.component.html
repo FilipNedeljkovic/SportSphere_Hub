@@ -62,7 +62,11 @@
     <table>
         <tr>
             <td>Sportovi: </td> 
-            <td><select multiple [(ngModel)]="sportovi"></select></td>
+            <td><select multiple [(ngModel)]="sportovi">
+                @for (sport of dostupni_sportovi; track $index) {
+                    <option value="{{sport}}">{{sport}}</option>
+                }
+                </select></td>
         </tr>
     </table>
 }

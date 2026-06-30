@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { createAvatar } from '@dicebear/core';
@@ -6,6 +6,7 @@ import { personas } from '@dicebear/collection';
 import { toPng } from '@dicebear/converter';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { Korisnik } from '../models/korisnik';
+import { ObjekatServis } from '../services/objekat-servis.service';
 
 @Component({
   selector: 'app-registracija',
@@ -13,7 +14,8 @@ import { Korisnik } from '../models/korisnik';
   templateUrl: './registracija.component.html',
   styleUrl: './registracija.component.css',
 })
-export class Registracija {
+export class Registracija implements OnInit{
+  dostupni_sportovi: string[] = []
   generisi = false
   zaposleni = false
   poruka = ""
@@ -36,7 +38,12 @@ export class Registracija {
   pib = ""
 
   private korisnikServis = inject(KorisnikServis)
+  private objekatServis = inject(ObjekatServis)
   private router = inject(Router)
+
+  ngOnInit(): void {
+    this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.dostupni_sportovi = data)
+  }
 
   selektovan(dogadjaj: Event){
     let unos = dogadjaj.target as HTMLInputElement

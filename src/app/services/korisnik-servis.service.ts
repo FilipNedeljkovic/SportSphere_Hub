@@ -28,4 +28,8 @@ export class KorisnikServis {
   registracija(k: Korisnik, lozinka: string){
     return this.http.post<boolean>(`${this.url}/registracija`, {zaposleni: k, lozinka: lozinka})
   }
+
+  postavi(kor_ime: string, atributi: any){
+    return this.http.post<Korisnik>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, atributi: atributi})
+  }
 }

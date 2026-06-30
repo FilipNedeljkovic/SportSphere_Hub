@@ -23,6 +23,6 @@ export class ObjekatServis {
   }
 
   dohvatiAtribut(atr: string){
-    return this.http.post<string[]>(`${this.url}/dohvatiGradove`, {atribut: atr})
+    return this.http.post<string[]>(`${this.url}/dohvatiAtribut`, {atribut: atr})
   }
 }

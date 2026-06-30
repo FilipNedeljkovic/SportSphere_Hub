@@ -1,0 +1,79 @@
+<table>
+    <tr>
+        <td>Korisničko ime: </td>        
+        <td>{{korisnik.korisnicko_ime}}</td>
+    </tr>
+    <tr>
+        <td>Ime: </td>
+        @if (!uredi.ime) {
+            <td>{{korisnik.ime}}</td>
+            <td><button (click)="uredi.ime= true">Uredi</button></td>
+        }
+        @else {
+            <td><input type="text" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('ime')">Potvrdi</button></td>
+            {{poruka}}
+        }
+    </tr>
+    <tr>
+        <td>Prezime: </td>
+        @if (!uredi.prezime) {
+            <td>{{korisnik.prezime}}</td>
+            <td><button (click)="uredi.prezime= true">Uredi</button></td>
+        }
+        @else {
+            <td><input type="text" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('prezime')">Potvrdi</button></td>
+            {{poruka}}
+        }
+    </tr>
+    <tr>
+        <td>I-mejl: </td>
+        @if (!uredi.email) {
+            <td>{{korisnik.email}}</td>
+            <td><button (click)="uredi.telefon= true">Uredi</button></td>
+        }
+        @else {
+            <td><input type="text" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('email')">Potvrdi</button></td>
+            {{poruka}}
+        }
+    </tr>
+    <tr>
+        <td>Telefon: </td>
+        @if (!uredi.telefon) {
+            <td>{{korisnik.telefon}}</td>
+            <td><button (click)="uredi.telefon= true">Uredi</button></td>
+        }
+        @else {
+            <td><input type="text" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('telefon')">Potvrdi</button></td>
+            {{poruka}}
+        }
+    </tr>
+    <tr>
+        <td>Odabrani sportovi: </td>
+        @if (!uredi.sportovi) {
+            <td>{{korisnik.sportovi.join(", ")}}</td>
+            <td><button (click)="uredi.sportovi= true">Uredi</button></td>
+        }
+        @else {
+            <td><select multiple [(ngModel)]="novaVrednost">
+                @for (sport of dostupni_sportovi; track $index) {
+                    <option value="{{sport}}">{{sport}}</option>
+                }
+                </select></td>
+            <td><button (click)="postavi('sportovi')">Potvrdi</button></td>
+            {{poruka}}
+        }
+    </tr>
+</table>
+@if (!uredi.profilna) {
+    <img [src]="korisnik.profilna" alt="Profilna">
+    <button (click)="uredi.profilna= true">Uredi</button>
+}
+@else {
+    <input type="file" (change)="selektovan($event)">
+    <button (click)="postavi('profilna')">Potvrdi</button>
+}
+<hr>
