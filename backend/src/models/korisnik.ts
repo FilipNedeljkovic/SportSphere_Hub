@@ -26,7 +26,17 @@ let KorisnikSchema = new Schema({
     tip: String,
     sportovi: Array<String>,
     rok: Date,
-    rezervacije: Array
+    rezervacije: [{
+        id: Number,
+        objekat: String,
+        grad: String,
+        teren: String,
+        tip: String,
+        sport: String,
+        od: Date,
+        do: Date,
+        status: String
+    }]
 })
 
 export default mongoose.model("KorisnikModel", KorisnikSchema, "korisnici")

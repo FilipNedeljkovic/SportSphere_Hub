@@ -16,6 +16,8 @@ let ObjekatSchema = new Schema({
     galerija: Array<File>,
     maticni_broj: String,
     PIB: Number,
+    pocetak_radnog: Number,
+    kraj_radnog: Number
 })
 
 export default mongoose.model("ObjekatModel", ObjekatSchema, "objekti")

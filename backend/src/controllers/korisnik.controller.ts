@@ -97,4 +97,16 @@ export class KorisnikController {
             .then(korisnik => res.json(korisnik))
             .catch(err => {console.log(err); res.json(null)})
     }
+
+    rezervacije = async (objekat: string, grad: string, sport: string, tip: string) => {
+        const pocetak = new Date()
+        pocetak.setHours(0, 0, 0, 0)
+        const kraj = new Date()
+        kraj.setHours(23, 59, 59, 999)
+
+        return await KorisnikModel.aggregate([{$unwind: "$rezervacije"},
+            {$match: {"rezervacije.objekat": objekat, "rezervacije.grad": grad, "rezervacije.sport": sport,
+                    "rezervacije.tip": tip, "rezervacije.od": {$gte: pocetak,$lt: kraj}}},
+            {$replaceRoot: {newRoot: "$rezervacije"}}])
+    }
 }

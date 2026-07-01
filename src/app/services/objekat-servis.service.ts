@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Objekat } from '../models/objekat';
+import { Rezervacija } from '../models/rezervacija';
 
 @Injectable({
   providedIn: 'root',
@@ -24,5 +25,10 @@ export class ObjekatServis {
 
   dohvatiAtribut(atr: string){
     return this.http.post<string[]>(`${this.url}/dohvatiAtribut`, {atribut: atr})
+  }
+
+  pretrazi(naziv?: string, grad?: string, sport?: string, tip?: string, samoDanas = false){
+    return this.http.post<Objekat[]>(`${this.url}/pretrazi`, {naziv: naziv, grad: grad, 
+      sport: sport, tip: tip, samo_danas: samoDanas})
   }
 }
