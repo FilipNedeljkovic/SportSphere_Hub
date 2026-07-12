@@ -4,6 +4,7 @@ import mongoose from 'mongoose'
 import korisnikRouter from './routers/korisnik.router.js'
 import objekatRouter from './routers/objekat.router.js'
 import promocijaRouter from './routers/promocija.router.js'
+import oglasRouter from './routers/oglas.router.js'
 
 const app = express()
 app.use(cors())
@@ -16,6 +17,7 @@ connection.once("open", () => {console.log("db connection ok")})
 app.use("/korisnici", korisnikRouter)
 app.use("/objekti", objekatRouter)
 app.use("/promocije", promocijaRouter)
+app.use("/oglasi", oglasRouter)
 
 //app.get('/', (req, res)=> {res.send("Hello world!")})
 app.listen(4000, ()=>console.log("Express running on port 4000!"))  

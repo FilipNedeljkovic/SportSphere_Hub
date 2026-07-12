@@ -2,13 +2,14 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Profil } from '../profil/profil.component';
 import { PretragaRezervacija } from '../pretraga-rezervacija/pretraga-rezervacija.component';
+import { PronalazenjeSaigraca } from '../pronalazenje-saigraca/pronalazenje-saigraca.component';
 
 @Component({
   selector: 'app-sportista',
-  imports: [FormsModule, Profil, PretragaRezervacija],
+  imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca],
   templateUrl: './sportista.component.html',
   styleUrl: './sportista.component.css',
 })
 export class Sportista {
-  prikaz: "Profil" | "Pretraga i rezervacija" | "" = ""
+  prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "" = ""
 }

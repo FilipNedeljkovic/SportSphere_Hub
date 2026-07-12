@@ -35,6 +35,10 @@ let KorisnikSchema = new Schema({
         od: Date,
         do: Date,
         status: String
+    }],
+    odabrani_oglasi: [{
+        id: Number,
+        status: String
     }]
 })
 

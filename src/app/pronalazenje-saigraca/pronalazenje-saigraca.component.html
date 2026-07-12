@@ -1,0 +1,98 @@
+<form>
+    <table>
+        <tr>
+            <td>Sport: </td>
+            <td><select [(ngModel)]="sport">
+                @for (sp of sportovi; track $index) {
+                    <option value="{{sp}}">{{sp}}</option>
+                }
+            </select></td>
+        </tr>
+        <tr>
+            <td>Grad: </td>
+            <td><select [(ngModel)]="grad">
+                @for (gr of gradovi; track $index) {
+                    <option value="{{gr}}">gr</option>
+                }
+            </select></td>
+        </tr>
+        <tr>
+            <td>Datum: </td>
+            <td><input type="date" [(ngModel)]="datum"></td>
+        </tr>
+        <tr>
+            <td>Termin: </td>
+            <td><select [(ngModel)]="termin">
+                @for (sat of sati; track $index) {
+                    <option value="{{sat}}">{{sat}}</option>
+                }
+            </select></td>
+        </tr>
+        <tr>
+            <td>Broj nedostajućih saigrača: </td>
+            <td><input type="text" [(ngModel)]="br_nedostajucih"></td>
+        </tr>
+    </table>
+    <button (click)="objaviOglas()">Objavi oglas</button>
+    {{poruka}}
+</form>
+<table>
+    <tr>
+        <th>Sport</th>
+        <th>Grad</th>
+        <th>Datum</th>
+        <th>Termin</th>
+        <th>Br. nedostajućih igrača</th>
+    </tr>
+    @for (oglas of oglasi; track $index) {
+        <tr>
+            <td>{{oglas.sport}}</td>
+            <td>{{oglas.grad}}</td>
+            <td>{{oglas.datum}}</td>
+            <td>{{oglas.termin}}</td>
+            <td>{{oglas.sport}}</td>
+        </tr>
+        @if (oglas.autor == korisnik.korisnicko_ime) {
+            @if (oglas.br_nedostajucih == 0) {
+                <button (click)="zatvori(oglas)">Zatvori oglas</button>
+            }
+            @else {
+                <button (click)="oglas.prikazi = !oglas.prikazi">Zahtevi za pridruživanje</button>
+                @if (oglas.prikazi) {
+                    @for (zahtev of oglas.zahtevi; track $index) {
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>{{zahtev.ime}}</td>
+                            <td>{{zahtev.prezime}}</td>
+                            <td>{{zahtev.email}}</td>
+                        </tr>
+                        <button (click)="prihvati(oglas, zahtev)">Prihvati</button>
+                        <button (click)="prihvati(oglas, zahtev, false)">Odbij</button>
+                    }
+                }
+            }
+        }
+        @else if (oglas.br_nedostajucih > 0) {
+            <button (click)="posaljiZahtev(oglas)">Posalji zahtev</button>
+        }
+    }
+</table>
+<button (click)="prikaziOdabrane = !prikaziOdabrane">Odabrani oglasi</button>
+@if (prikaziOdabrane) {
+    <table>
+        @for (o of odabrani; track $index) {
+            <tr>
+                <td>{{o.oglas.sport}}</td>
+                <td>{{o.oglas.grad}}</td>
+                <td>{{o.oglas.datum}}</td>
+                <td>{{o.oglas.termin}}</td>
+                <td>{{o.oglas.sport}}</td>
+                <td>{{o.status}}</td>
+            </tr>
+            @if (o.status == 'odbijen' || o.status == 'prihvacen') {
+                <button (click)="ukloni(o)">Ukloni</button>
+            }
+        }
+    </table>
+}

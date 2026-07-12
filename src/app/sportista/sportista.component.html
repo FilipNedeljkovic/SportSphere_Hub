@@ -1,7 +1,8 @@
 <header>
     <b>SportSphere </b> 
-    <span (click)="prikaz = 'Profil'">Prijava</span>
-    <span (click)="prikaz = 'Pretraga i rezervacija'">Registracija</span>
+    <span (click)="prikaz = 'Profil'">Profil</span>
+    <span (click)="prikaz = 'Pretraga i rezervacija'">Pretraga i rezervacija</span>
+    <span (click)="prikaz = 'Pronalazenje saigraca'">Pronalazenje saigraca</span>
 </header>
 <div>
     @switch (prikaz) {
@@ -10,6 +11,9 @@
         }
         @case ("Pretraga i rezervacija") {
             <app-pretraga-rezervacija></app-pretraga-rezervacija>
+        }
+        @case ("Pronalazenje saigraca") {
+            <app-pronalazenje-saigraca></app-pronalazenje-saigraca>
         }
         @default {}
     }

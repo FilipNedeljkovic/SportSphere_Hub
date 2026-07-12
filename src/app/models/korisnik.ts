@@ -15,5 +15,6 @@ export class Korisnik {
     tip = ""
     sportovi: string[] = []
     rezervacije: Rezervacija[] = []
+    odabrani_oglasi: {id: number, status: 'prihvacen' | 'odbijen' | 'novi'}[] = []
 }
 
