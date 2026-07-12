@@ -10,4 +10,8 @@ export class Objekat {
     galerija: File[] = []
     maticni_broj = ""
     PIB = 0
+    g_sirina = 0
+    g_duzina = 0
+    pocetak_radnog = 0
+    kraj_radnog = 0
 }

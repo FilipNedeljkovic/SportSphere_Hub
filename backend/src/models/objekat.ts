@@ -17,7 +17,9 @@ let ObjekatSchema = new Schema({
     maticni_broj: String,
     PIB: Number,
     pocetak_radnog: Number,
-    kraj_radnog: Number
+    kraj_radnog: Number,
+    g_sirina: Number,
+    g_duzina: Number
 })
 
 export default mongoose.model("ObjekatModel", ObjekatSchema, "objekti")

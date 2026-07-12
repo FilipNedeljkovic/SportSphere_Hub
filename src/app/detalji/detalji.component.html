@@ -20,3 +20,12 @@
 @for (url of galerijaUrls; track $index) {
     <img src="{{url}}">
 }
+<div class="mapa-sekcija">
+    <h3>Lokacija</h3>
+    <div #mapaContainer class="mapa"></div>
+</div>
+
+<app-kalendar-sportista [prostor]="prostor" [prostori]="prostori"
+    (prostorPromenjen)="prostorPromenjen($event)" 
+    (terminiIzabrani)="terminIzabran($event)">
+</app-kalendar-sportista>

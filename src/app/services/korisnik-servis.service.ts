@@ -35,6 +35,10 @@ export class KorisnikServis {
   }
 
   ukloniRezervaciju(kor_ime: string, rez: Rezervacija){
-    return this.http.post<boolean>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, rezervacija_id: rez.id})
+    return this.http.post<boolean>(`${this.url}/ukloniRezervaciju`, {korisnicko_ime: kor_ime, rezervacija_id: rez.id})
+  }
+
+  rezervisi(kor_ime: string, rezervacije: Rezervacija[]){
+    return this.http.post<boolean>(`${this.url}/rezervisi`, {korisnicko_ime: kor_ime, rezervacije: rezervacije})
   }
 }

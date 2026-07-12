@@ -69,4 +69,55 @@ export class ObjekatController {
             })
             .catch(err => {console.log(err); res.json(null)})
     }
+
+    ucitajNedelju = (req: express.Request, res: express.Response) => {
+        ObjekatModel.findOne({PIB: req.body.pib})
+            .then(objekat => {
+                const prostor = objekat?.dostupni_prostori.find(p => p.id == req.body.id_prostora)
+                if (!prostor) {
+                    res.json(null)
+                    return
+                }
+
+                const danas = new Date()
+                const danUNedelji = danas.getDay() === 0 ? 7 : danas.getDay()
+                const ponedeljak = new Date(danas)
+                ponedeljak.setHours(0, 0, 0, 0)
+                ponedeljak.setDate(danas.getDate() - (danUNedelji - 1) + req.body.nedelja_pomeraj * 7)
+                let nedelja = new Date(ponedeljak)
+                nedelja.setDate(ponedeljak.getDate() + 6)
+
+                const dani: string[] = []
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(ponedeljak)
+                    d.setDate(ponedeljak.getDate() + i)
+                    dani.push(d.toISOString().split('T')[0]!)
+                }
+
+                new KorisnikController().rezervacije(objekat!.naziv!, objekat!.grad!, prostor.sport, prostor.tip, ponedeljak, nedelja)
+                    .then(rezervacije => {
+                        const termini: {datum: string; vreme: string; status: string}[] = []
+
+                        dani.forEach(datum => {
+                            for (let h = objekat!.pocetak_radnog!; h < objekat!.kraj_radnog!; h++) {
+                                const zauzet = rezervacije.some(rez => {
+                                    if (rez.teren != prostor.naziv) 
+                                        return false
+                    
+                                    const od = new Date(rez.od)
+                                    const datumRezervacije = od.toISOString().split('T')[0]
+                                    return datumRezervacije == datum
+                                })
+                    
+                                termini.push({datum, vreme: `${h.toString().padStart(2, '0')}:00`,
+                                    status: zauzet ? 'zauzet' : 'slobodan',});
+                            }
+                        })
+
+                        res.json({dani, termini})
+                    })
+                    .catch(err => {console.log(err); res.json(null)})
+            })
+            .catch(err => {console.log(err); res.json(null)})
+    }
 }

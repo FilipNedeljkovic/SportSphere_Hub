@@ -67,6 +67,7 @@ export class PretragaRezervacija implements OnInit {
   detalji(prostor: SportskiProstor){
     localStorage.setItem("objekat", JSON.stringify(prostor.objekat))
     localStorage.setItem("prostor", JSON.stringify(prostor))
+    localStorage.setItem("prostori", JSON.stringify(this.prostori))
     this.router.navigate(["detalji"])
   }
 }

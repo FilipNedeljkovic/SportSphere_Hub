@@ -11,4 +11,6 @@ objekatRouter.route("/dohvatiAtribut").post((req, res) => {new ObjekatController
 
 objekatRouter.route("/pretrazi").post((req, res) => {new ObjekatController().pretrazi(req, res)})
 
+objekatRouter.route("/ucitajNedelju").post((req, res) => {new ObjekatController().ucitajNedelju(req, res)})
+
 export default objekatRouter

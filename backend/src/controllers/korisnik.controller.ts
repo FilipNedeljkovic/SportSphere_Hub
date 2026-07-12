@@ -98,15 +98,22 @@ export class KorisnikController {
             .catch(err => {console.log(err); res.json(null)})
     }
 
-    rezervacije = async (objekat: string, grad: string, sport: string, tip: string) => {
-        const pocetak = new Date()
+    rezervacije = async (objekat: string, grad: string, sport: string, tip: string, pocetni?: Date, krajni?: Date) => {
+        const pocetak = pocetni ? pocetni : new Date()
         pocetak.setHours(0, 0, 0, 0)
-        const kraj = new Date()
+        const kraj = krajni ? krajni : new Date()
         kraj.setHours(23, 59, 59, 999)
 
         return await KorisnikModel.aggregate([{$unwind: "$rezervacije"},
             {$match: {"rezervacije.objekat": objekat, "rezervacije.grad": grad, "rezervacije.sport": sport,
                     "rezervacije.tip": tip, "rezervacije.od": {$gte: pocetak,$lt: kraj}}},
             {$replaceRoot: {newRoot: "$rezervacije"}}])
+    }
+
+    rezervisi = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
+            {$push: {rezervacije: {$each: req.body.rezervacije}}})
+            .then(rezervacije => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
     }
 }

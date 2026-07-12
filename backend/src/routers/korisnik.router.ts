@@ -17,4 +17,6 @@ korisnikRouter.route("/postavi").post((req, res) => {new KorisnikController().po
 
 korisnikRouter.route("/ukloniRezervaciju").post((req, res) => {new KorisnikController().ukloniRezervaciju(req, res)})
 
+korisnikRouter.route("/rezervisi").post((req, res) => {new KorisnikController().rezervisi(req, res)})
+
 export default korisnikRouter

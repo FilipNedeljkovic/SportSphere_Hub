@@ -1,0 +1,46 @@
+<div class="kalendar-sekcija">
+    <div class="kalendar-header">
+        <button (click)="prethodniProstor()" [disabled]="prostori.length <= 1">&lt;</button>
+        <h3>Rezervacija termina</h3>
+        <button (click)="sledeciProstor()" [disabled]="prostori.length <= 1">&gt;</button>
+    </div>
+  
+    <div class="nedelja-navigacija">
+        <button (click)="prethodnaNedelja()">‹ Prethodna nedelja</button>
+        <span>{{dani[0] | date:'dd.MM.yyyy' }} – {{ dani[6] | date:'dd.MM.yyyy'}}</span>
+        <button (click)="sledecaNedelja()">Sledeća nedelja ›</button>
+    </div>
+  
+    <table class="kalendar-tabela">
+        <thead>
+            <tr>
+                <th></th>
+                @for (dan of dani; track $index) {
+                    <th>{{dan | date:'EEE dd.MM'}}</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (sat of sati; track $index) {
+                <tr>
+                    <td class="sat-labela">{{sat}}</td>
+                    @for (dan of dani; track $index) {
+                        <td class="{{statusCelije(dan, sat)}}" 
+                            (click)="klikNaCeliju(dan, sat)"></td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+  
+    <div class="legenda">
+        <span class="legenda-stavka slobodno"></span> Slobodno
+        <span class="legenda-stavka zauzeto"></span> Zauzeto
+        <span class="legenda-stavka izabrano"></span> Vaš izbor
+    </div>
+  
+    <button class="btn-potvrdi" [disabled]="izabraniTermini.size > 0" (click)="potvrdiRezervaciju()">
+        Potvrdi rezervaciju
+    </button>
+  
+  </div>

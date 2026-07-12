@@ -27,7 +27,6 @@ let KorisnikSchema = new Schema({
     sportovi: Array<String>,
     rok: Date,
     rezervacije: [{
-        id: Number,
         objekat: String,
         grad: String,
         teren: String,

@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Objekat } from '../models/objekat';
 import { Rezervacija } from '../models/rezervacija';
+import { Termin } from '../models/termin';
 
 @Injectable({
   providedIn: 'root',
@@ -30,5 +31,10 @@ export class ObjekatServis {
   pretrazi(naziv?: string, grad?: string, sport?: string, tip?: string, samoDanas = false){
     return this.http.post<Objekat[]>(`${this.url}/pretrazi`, {naziv: naziv, grad: grad, 
       sport: sport, tip: tip, samo_danas: samoDanas})
+  }
+
+  ucitajNedelju(pib: Number, id_prostora: Number, nedelja_pomeraj: Number){
+    return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
+      {pib: pib, id_prostora: id_prostora, nedelja_pomeraj: nedelja_pomeraj})
   }
 }

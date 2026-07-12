@@ -1,0 +1,44 @@
+.kalendar-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.kalendar-tabela th, .kalendar-tabela td {
+    border: 1px solid #ddd;
+    padding: 6px;
+    height: 30px;
+    width: 12%;
+}
+
+.sat-labela {
+    font-weight: bold;
+    background: #f5f5f5;
+}
+
+.slobodno { background-color: #d9f2d9; cursor: pointer; }
+.zauzeto  { background-color: #f2d9d9; cursor: not-allowed; }
+.izabrano { background-color: #cfe0f7; cursor: pointer; }
+
+.kalendar-header, .nedelja-navigacija {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.legenda-stavka {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+.legenda-stavka.slobodno { background: #d9f2d9; }
+.legenda-stavka.zauzeto  { background: #f2d9d9; }
+.legenda-stavka.izabrano { background: #cfe0f7; }
+
+.btn-potvrdi {
+    margin-top: 10px;
+    padding: 8px 16px;
+}
