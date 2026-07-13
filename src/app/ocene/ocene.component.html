@@ -1,0 +1,18 @@
+<select [(ngModel)]="indeks">
+    @for (obj of objekti; track $index) {
+        <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
+    }
+</select>
+<button (click)="svidjanje()">Ostavi sviđanje</button>
+<button (click)="svidjanje(false)">Ostavi nesviđanje</button>
+{{poruka}}
+@for (komentar of najnoviji(); track $index) {
+    <div class="{{korisnik.korisnicko_ime == komentar.autor? '' : ''}}">
+        Autor: {{komentar.autor}}
+        <div>{{komentar.tekst}}</div>
+    </div>
+}<br>
+Novi komentar: <br>
+<input type="text" [(ngModel)]="tekst"> <br>
+<button [disabled]="tekst == ''" (click)="noviKomentar()">Posalji</button>
+{{porukaKom}}

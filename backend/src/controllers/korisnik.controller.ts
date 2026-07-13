@@ -128,5 +128,13 @@ export class KorisnikController {
         const status = prihvaceno? "prihvacen" : "odbijen"
         return await KorisnikModel.findOneAndUpdate({email: email, "odabrani_oglasi.id": id_oglasa}, 
             {$set: {"odabrani_oglasi.$.status": status}})
-    }   
+    }  
+
+    novaOcena = (req: express.Request, res: express.Response) => {
+        const atribut = "br_ocena_po_objektu.$." + req.body.atribut
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime, "br_ocena_po_objektu.pib": req.body.pib}, 
+            {$inc: {[atribut]: 1}})
+            .then(kor => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
 }

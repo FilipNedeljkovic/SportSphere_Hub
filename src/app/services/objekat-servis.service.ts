@@ -33,4 +33,16 @@ export class ObjekatServis {
     return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
       {pib: pib, id_prostora: id_prostora, nedelja_pomeraj: nedelja_pomeraj})
   }
+
+  saRezervacijom(pibovi: number[]){
+    return this.http.post<Objekat[]>(`${this.url}/saRezervacijom`, {pibovi: pibovi})
+  }
+
+  svidjanje(pib: number, ocena: number){
+    return this.http.post<boolean>(`${this.url}/svidjanje`, {pib: pib, ocena: ocena})
+  }
+
+  noviKomentar(pib: number, komentar: {autor: string, tekst: string, vreme: Date}){
+    return this.http.post<boolean>(`${this.url}/noviKomentar`, {pib: pib, komentar: komentar})
+  }
 }

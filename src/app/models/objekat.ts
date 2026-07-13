@@ -14,4 +14,5 @@ export class Objekat {
     g_duzina = 0
     pocetak_radnog = 0
     kraj_radnog = 0
+    komentari: {autor: string, tekst: string, vreme: Date}[] = []
 }

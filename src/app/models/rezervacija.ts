@@ -2,6 +2,7 @@ export class Rezervacija {
     id = 0
     objekat = ""
     grad = ""
+    pib = 0
     teren = ""
     sport = ""
     od = new Date()

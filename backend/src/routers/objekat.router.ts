@@ -13,4 +13,10 @@ objekatRouter.route("/pretrazi").post((req, res) => {new ObjekatController().pre
 
 objekatRouter.route("/ucitajNedelju").post((req, res) => {new ObjekatController().ucitajNedelju(req, res)})
 
+objekatRouter.route("/saRezervacijom").post((req, res) => {new ObjekatController().saRezervacijom(req, res)})
+
+objekatRouter.route("/svidjanje").post((req, res) => {new ObjekatController().svidjanje(req, res)})
+
+objekatRouter.route("/noviKomentar").post((req, res) => {new ObjekatController().noviKomentar(req, res)})
+
 export default objekatRouter

@@ -19,7 +19,12 @@ let ObjekatSchema = new Schema({
     pocetak_radnog: Number,
     kraj_radnog: Number,
     g_sirina: Number,
-    g_duzina: Number
+    g_duzina: Number,
+    komentari: [{
+        autor: String, 
+        tekst: String, 
+        vreme: Date
+    }]
 })
 
 export default mongoose.model("ObjekatModel", ObjekatSchema, "objekti")

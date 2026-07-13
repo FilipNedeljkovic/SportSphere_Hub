@@ -120,4 +120,22 @@ export class ObjekatController {
             })
             .catch(err => {console.log(err); res.json(null)})
     }
+
+    saRezervacijom = (req: express.Request, res: express.Response) => {
+        ObjekatModel.find({PIB: {$in: req.body.pibovi}})
+            .then(niz => res.json(niz))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    svidjanje = (req: express.Request, res: express.Response) => {
+        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$inc: {svidjanja: req.body.ocena}})
+            .then(obj => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    noviKomentar = (req: express.Request, res: express.Response) => {
+        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$push: {komentari: req.body.komentar}})
+            .then(obj => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
 }

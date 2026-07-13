@@ -30,6 +30,7 @@ let KorisnikSchema = new Schema({
         objekat: String,
         grad: String,
         teren: String,
+        pib: Number,
         tip: String,
         sport: String,
         od: Date,
@@ -39,7 +40,12 @@ let KorisnikSchema = new Schema({
     odabrani_oglasi: [{
         id: String,
         status: String
-    }]
+    }],
+    br_ocena_po_objektu: [{
+        pib: Number, 
+        maks: Number, 
+        svidjanja: Number, 
+        komentara: Number}]
 })
 
 export default mongoose.model("KorisnikModel", KorisnikSchema, "korisnici")
