@@ -8,6 +8,9 @@ import { Termin } from '../models/termin';
   providedIn: 'root',
 })
 export class ObjekatServis {
+  zakaziTrening(id: string, PIB: number, datum: string, termin: any) {
+    throw new Error('Method not implemented.');
+  }
   filter = {
     
   }

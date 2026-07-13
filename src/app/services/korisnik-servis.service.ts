@@ -42,7 +42,7 @@ export class KorisnikServis {
     return this.http.post<boolean>(`${this.url}/rezervisi`, {korisnicko_ime: kor_ime, rezervacije: rezervacije})
   }
 
-  ukloniOglas(kor_ime: string, id_oglasa: number){
+  ukloniOglas(kor_ime: string, id_oglasa: string){
     return this.http.post<boolean>(`${this.url}/ukloniOglas`, {korisnicko_ime: kor_ime, id_oglasa: id_oglasa})
   }
 }

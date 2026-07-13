@@ -101,3 +101,16 @@
     }
 </table>
 {{porukaRez}}
+
+Treninzi:
+<table>
+    @for (trening of treninzi; track $index) {
+        <tr>
+            <td>{{trening.datum}}</td>
+            <td>{{trening.vreme}}</td>
+            <td>{{trening.objekat}}</td>
+            <td>{{trening.grad}}</td>
+            <td>{{trening.status}}</td>
+        </tr>
+    }
+</table>

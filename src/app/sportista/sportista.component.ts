@@ -3,13 +3,14 @@ import { FormsModule } from '@angular/forms';
 import { Profil } from '../profil/profil.component';
 import { PretragaRezervacija } from '../pretraga-rezervacija/pretraga-rezervacija.component';
 import { PronalazenjeSaigraca } from '../pronalazenje-saigraca/pronalazenje-saigraca.component';
+import { IndividualniTrening } from '../individualni-trening/individualni-trening.component';
 
 @Component({
   selector: 'app-sportista',
-  imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca],
+  imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca, IndividualniTrening],
   templateUrl: './sportista.component.html',
   styleUrl: './sportista.component.css',
 })
 export class Sportista {
-  prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "" = ""
+  prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "Individualni trening" | "" = ""
 }

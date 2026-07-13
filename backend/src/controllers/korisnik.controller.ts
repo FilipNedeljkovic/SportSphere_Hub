@@ -124,7 +124,7 @@ export class KorisnikController {
             .catch(err => {console.log(err); res.json(false)})
     }
 
-    postaviStatusOglasa = async (id_oglasa: number, email: string, prihvaceno: boolean) => {
+    postaviStatusOglasa = async (id_oglasa: string, email: string, prihvaceno: boolean) => {
         const status = prihvaceno? "prihvacen" : "odbijen"
         return await KorisnikModel.findOneAndUpdate({email: email, "odabrani_oglasi.id": id_oglasa}, 
             {$set: {"odabrani_oglasi.$.status": status}})

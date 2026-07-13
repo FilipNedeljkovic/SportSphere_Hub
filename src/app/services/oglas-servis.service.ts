@@ -13,16 +13,16 @@ export class OglasServis {
     return this.http.post<boolean>(`${this.url}/objavi`, {oglas: oglas})
   }
 
-  zatvori(id_oglasa: number){
+  zatvori(id_oglasa: string){
     return this.http.post<boolean>(`${this.url}/zatvori`, {id_oglasa: id_oglasa})
   }
 
-  prihvatiZahtev(id_oglasa: number, zahtev: Oglas["zahtevi"][number], potvrdno: boolean){
+  prihvatiZahtev(id_oglasa: string, zahtev: Oglas["zahtevi"][number], potvrdno: boolean){
     return this.http.post<boolean>(`${this.url}/prihvatiZahtev`, 
         {id_oglasa: id_oglasa, zahtev: zahtev, potvrdno: potvrdno})
   }
 
-  posaljiZahtev(id_oglasa: number, zahtev: Oglas["zahtevi"][number]){
+  posaljiZahtev(id_oglasa: string, zahtev: Oglas["zahtevi"][number]){
     return this.http.post<boolean>(`${this.url}/posaljiZahtev`, 
         {id_oglasa: id_oglasa, zahtev: zahtev})
   }

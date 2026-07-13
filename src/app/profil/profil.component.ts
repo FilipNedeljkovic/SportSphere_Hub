@@ -5,6 +5,8 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Rezervacija } from '../models/rezervacija';
 import { FormsModule } from '@angular/forms';
+import { Trening } from '../models/trening';
+import { TreningServis } from '../services/trening-servis.service';
 
 @Component({
   selector: 'app-profil',
@@ -14,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class Profil {
   korisnik = new Korisnik()
+  treninzi: Trening[] = []
 
   uredi = {
     ime: false,
@@ -33,11 +36,13 @@ export class Profil {
   private router = inject(Router)
   private korisnikServis = inject(KorisnikServis)
   private objekatServis = inject(ObjekatServis)
+  private treningServis = inject(TreningServis)
   
   ngOnInit(): void {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
       this.objekatServis.dohvatiAtribut("dostupni_sportovi.sport").subscribe(data => this.dostupni_sportovi = data)
+      this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.treninzi = data)
     }
     else {
       this.router.navigate([""])

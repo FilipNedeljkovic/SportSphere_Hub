@@ -1,10 +1,12 @@
 import express from 'express'
 import OglasModel from '../models/oglas.js'
 import { KorisnikController } from './korisnik.controller.js'
+import mongoose from 'mongoose'
 
 export class OglasController {
     objavi = (req: express.Request, res: express.Response) => {
         const oglas = new OglasModel(req.body.oglas)
+        oglas.id = new mongoose.Types.ObjectId().toString()
         oglas.save()
             .then(ok => res.json(true))
             .catch(err => {console.log(err); res.json(false)})

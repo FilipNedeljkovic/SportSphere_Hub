@@ -1,5 +1,5 @@
 export class Oglas {
-    id = 0
+    id = ""
     sport = ""
     grad = ""
     datum = new Date()

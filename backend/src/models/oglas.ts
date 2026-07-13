@@ -5,7 +5,7 @@ const Schema = mongoose.Schema
 let OglasSchema = new Schema({
     id: {
         unique: true,
-        type: Number
+        type: String
     },
     sport: String,
     grad: String,

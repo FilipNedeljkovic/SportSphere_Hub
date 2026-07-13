@@ -37,7 +37,7 @@ let KorisnikSchema = new Schema({
         status: String
     }],
     odabrani_oglasi: [{
-        id: Number,
+        id: String,
         status: String
     }]
 })
