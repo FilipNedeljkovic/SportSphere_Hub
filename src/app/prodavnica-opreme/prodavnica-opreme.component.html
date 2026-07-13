@@ -1,0 +1,57 @@
+<select [(ngModel)]="sport">
+    @for (sp of sportovi; track $index) {
+        <option value="{{sp}}">{{sp}}</option>
+    }
+</select>
+<button (click)="pretrazi()">Potrvrdi</button>
+@for (op of oprema; track $index) {
+    <div>
+        <img src="{{op.slika}}" alt="">
+        Naziv: {{op.naziv}}
+        Cena: {{op.cena}}
+        Stanje zalihe: {{op.stanje}}
+        <button (click)="oduzmi(op)">-</button>
+        <input type="text" [(ngModel)]="op.koliko">
+        <button (click)="dodaj(op)">+</button>
+    </div> 
+}
+
+<button (click)="prikaziKorpu = !prikaziKorpu">Pregled korpe</button>
+<button (click)="naruci()">Naruci</button> <br>
+@if (prikaziKorpu) {
+    <table>
+        <tr>
+            <th>Naziv</th>
+            <th>Količina</th>
+            <th>Cena</th>
+        </tr>
+        @for (o of korpa.oprema; track $index) {
+            <tr>
+                <td>{{o.naziv}}</td>
+                <td>{{o.kolicina}}</td>
+                <td>{{o.cena}}</td>
+            </tr>
+        }
+    </table>
+    Ukupno: {{suma(korpa)}} <br>
+}
+Aktivne narudžbine: <br>
+<table>
+    @for (o of aktivne; track $index) {
+        <tr>
+            <td>{{formatiraj(o)}}</td>
+            <td>{{suma(o)}}</td>
+        </tr>
+        <button (click)="otkazi(o)">Otkazi</button>
+    }
+</table>
+Istorija kupovine: <br>
+<table>
+    @for (o of sve_porudzbine; track $index) {
+        <tr>
+            <td>{{formatiraj(o)}}</td>
+            <td>{{suma(o)}}</td>
+            <td>{{o.status}}</td>
+        </tr>
+    }
+</table>

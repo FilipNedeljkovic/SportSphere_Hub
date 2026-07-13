@@ -74,7 +74,7 @@ export class PronalazenjeSaigraca implements OnInit {
   zatvori(oglas: Oglas){
     this.oglasServis.zatvori(oglas.id).subscribe(uspeh => {
       if (uspeh) {
-        this.oglasi.splice(this.oglasi.indexOf(oglas))
+        this.oglasi.splice(this.oglasi.indexOf(oglas), 1)
       }
     })
   }
@@ -82,7 +82,7 @@ export class PronalazenjeSaigraca implements OnInit {
   prihvati(oglas: Oglas, zahtev: Oglas["zahtevi"][number], potvrdno = true){
     this.oglasServis.prihvatiZahtev(oglas.id, zahtev, potvrdno).subscribe(uspeh => {
       if (uspeh) {
-        oglas.zahtevi.splice(oglas.zahtevi.indexOf(zahtev))
+        oglas.zahtevi.splice(oglas.zahtevi.indexOf(zahtev), 1)
         if (potvrdno) 
           oglas.br_nedostajucih++
       }
@@ -102,7 +102,7 @@ export class PronalazenjeSaigraca implements OnInit {
     this.korisnikServis.ukloniOglas(this.korisnik.korisnicko_ime, odabran.oglas.id).subscribe(uspeh => {
       if (uspeh) {
         this.korisnik.odabrani_oglasi.splice(
-            this.korisnik.odabrani_oglasi.indexOf({id: odabran.oglas.id, status: odabran.status}))
+            this.korisnik.odabrani_oglasi.indexOf({id: odabran.oglas.id, status: odabran.status}), 1)
       }
     })
   }

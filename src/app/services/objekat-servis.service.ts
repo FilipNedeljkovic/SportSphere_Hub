@@ -8,13 +8,6 @@ import { Termin } from '../models/termin';
   providedIn: 'root',
 })
 export class ObjekatServis {
-  zakaziTrening(id: string, PIB: number, datum: string, termin: any) {
-    throw new Error('Method not implemented.');
-  }
-  filter = {
-    
-  }
-
   private http = inject(HttpClient)
   url = "http://localhost:4000/objekat"
 

@@ -4,13 +4,15 @@ import { Profil } from '../profil/profil.component';
 import { PretragaRezervacija } from '../pretraga-rezervacija/pretraga-rezervacija.component';
 import { PronalazenjeSaigraca } from '../pronalazenje-saigraca/pronalazenje-saigraca.component';
 import { IndividualniTrening } from '../individualni-trening/individualni-trening.component';
+import { ProdavnicaOpreme } from '../prodavnica-opreme/prodavnica-opreme.component';
 
 @Component({
   selector: 'app-sportista',
-  imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca, IndividualniTrening],
+  imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca, IndividualniTrening, ProdavnicaOpreme],
   templateUrl: './sportista.component.html',
   styleUrl: './sportista.component.css',
 })
 export class Sportista {
-  prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "Individualni trening" | "" = ""
+  prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "Individualni trening" 
+      | "Prodavnica opreme"  = "Profil"
 }
