@@ -1,1 +1,12 @@
-<p>zaposleni works!</p>
+<header>
+    <b>SportSphere </b> 
+    <span (click)="prikaz = 'Profil'">Profil</span>
+</header>
+<div>
+    @switch (prikaz) {
+        @case ("Profil") {
+            <app-profil-zaposleni></app-profil-zaposleni>
+        }
+        @default {}
+    }
+</div>

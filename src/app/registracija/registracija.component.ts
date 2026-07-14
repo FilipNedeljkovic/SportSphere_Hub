@@ -34,6 +34,7 @@ export class Registracija implements OnInit{
 
   naziv_objekta = ""
   adresa = ""
+  grad = ""
   mb = ""
   pib = ""
 
@@ -71,7 +72,7 @@ export class Registracija implements OnInit{
       this.poruka = "Popunite neophodna polja"
     }
     else if (this.zaposleni) {
-      if (this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "") {
+      if (this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "" || this.grad == "") {
         this.poruka = "Popunite neophodna polja"
       }
       else if(!/^[A-Za-z].{7,11}$/.test(this.lozinka) 
@@ -102,10 +103,13 @@ export class Registracija implements OnInit{
       kor.tip = this.zaposleni? "zaposleni" : "sportista"  
 
       if (this.zaposleni) {
-        kor.naziv_sportskog_objekta = this.naziv_objekta
-        kor.adresa = this.adresa
-        kor.maticni_broj = this.mb
-        kor.PIB = Number.parseInt(this.pib)
+        kor.objekti.push({
+          naziv: this.naziv_objekta,
+          adresa: this.adresa,
+          grad: this.grad,
+          maticni_broj: this.mb,
+          PIB: Number.parseInt(this.pib)
+        })
       }
       
       this.korisnikServis.registracija(kor, this.lozinka).subscribe(uspeh => {

@@ -16,11 +16,15 @@ let KorisnikSchema = new Schema({
         unique: true
     },
     naziv_sportskog_objekta: String,
-    maticni_broj: {
-        type: String,
-        unique: true
-    },
+    maticni_broj: String,
     PIB: Number,
+    objekti: [{
+        naziv: String,
+        adresa: String,
+        grad: String,
+        maticni_broj: String,
+        PIB: Number
+    }],
     status: String,
     profilna: File,
     tip: String,

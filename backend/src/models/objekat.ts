@@ -14,7 +14,10 @@ let ObjekatSchema = new Schema({
     },
     cenovnik: Number,
     galerija: Array<File>,
-    maticni_broj: String,
+    maticni_broj: {
+        type: String,
+        unique: true
+    },
     PIB: Number,
     pocetak_radnog: Number,
     kraj_radnog: Number,
