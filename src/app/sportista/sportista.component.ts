@@ -6,15 +6,16 @@ import { PronalazenjeSaigraca } from '../pronalazenje-saigraca/pronalazenje-saig
 import { IndividualniTrening } from '../individualni-trening/individualni-trening.component';
 import { ProdavnicaOpreme } from '../prodavnica-opreme/prodavnica-opreme.component';
 import { Ocene } from '../ocene/ocene.component';
+import { Statistika } from '../statistika/statistika.component';
 
 @Component({
   selector: 'app-sportista',
   imports: [FormsModule, Profil, PretragaRezervacija, PronalazenjeSaigraca, 
-      IndividualniTrening, ProdavnicaOpreme, Ocene],
+      IndividualniTrening, ProdavnicaOpreme, Ocene, Statistika],
   templateUrl: './sportista.component.html',
   styleUrl: './sportista.component.css',
 })
 export class Sportista {
   prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "Individualni trening" 
-      | "Prodavnica opreme" | "Ocene" = "Profil"
+      | "Prodavnica opreme" | "Ocene" | "Statistika" = "Profil"
 }

@@ -5,6 +5,8 @@
     <span (click)="prikaz = 'Pronalazenje saigraca'">Pronalazenje saigraca</span>
     <span (click)="prikaz = 'Individualni trening'">Individualni trening</span>
     <span (click)="prikaz = 'Prodavnica opreme'">Prodavnica opreme</span>
+    <span (click)="prikaz = 'Ocene'">Ocene</span>
+    <span (click)="prikaz = 'Statistika'">Statistika</span>
 </header>
 <div>
     @switch (prikaz) {
@@ -25,6 +27,9 @@
         }
         @case ("Ocene") {
             <app-ocene></app-ocene>   
+        }
+        @case ("Statistika") {
+            <app-statistika></app-statistika>
         }
         @default {}
     }

@@ -69,7 +69,7 @@ export class ProdavnicaOpreme implements OnInit {
     }
 
     if (!postoji && op.stanje > 0) {
-      this.korpa.oprema.push({naziv: op.naziv, kolicina: 1, cena: op.cena})
+      this.korpa.oprema.push({naziv: op.naziv, sport: op.sport, kolicina: 1, cena: op.cena})
     }
     op.koliko++
   }

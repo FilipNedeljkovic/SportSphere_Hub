@@ -7,5 +7,5 @@ export class Rezervacija {
     sport = ""
     od = new Date()
     do = new Date()
-    status: "nova" | "odobrena" | "odbijena" = "nova"
+    status: "nova" | "odobrena" | "odbijena" | "odrzana" | "propustena" = "nova"
 }

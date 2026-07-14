@@ -1,6 +1,6 @@
 export class Porudzbina {
     id = ""
-    oprema: {naziv: string, kolicina: number, cena: number}[] = []
+    oprema: {naziv: string, sport: string, kolicina: number, cena: number}[] = []
     status: "naruceno" | "preuzeto" | "otkazano" = "naruceno"
     narucilac = "" 
 }

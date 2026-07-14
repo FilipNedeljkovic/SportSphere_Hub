@@ -1,0 +1,102 @@
+import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
+import { Korisnik } from '../models/korisnik';
+import { TreningServis } from '../services/trening-servis.service';
+import { Chart } from 'chart.js';
+import { PorudzbinaServis } from '../services/porudzbina-servis.service';
+
+@Component({
+  selector: 'app-statistika',
+  imports: [],
+  templateUrl: './statistika.component.html',
+  styleUrl: './statistika.component.css',
+})
+export class Statistika implements OnInit, AfterViewInit {
+  korisnik = new Korisnik()
+  sportovi: string[] = []
+  
+  meseci = ["Januar", "Februar",, "Mart", "April", "Maj", "Jun", 
+      "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"]
+  mesec = ""
+  termina_po_danu: {dan: number, broj: number}[] = []
+
+  odrzani = new Map<string, number>()
+  rezervisani = new Map<string, number>()
+  potrosnja_po_sportu = new Map<string, number>()
+
+  private porudzbinaServis = inject(PorudzbinaServis)
+  
+  ngOnInit(): void {
+    this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+    
+    let sada = new Date()
+    let br_dana = new Date(sada.getFullYear(), sada.getMonth() + 1, 0).getDate()
+
+    for (let i = 0; i < br_dana; i++) {
+      this.termina_po_danu.push({dan: i + 1, broj: 0})
+    }
+
+    this.korisnik.rezervacije.forEach(rez => {
+      if (rez.status != 'nova' && rez.status != 'odbijena') {
+        let br = this.rezervisani.get(rez.sport)
+        br ? this.rezervisani.set(rez.sport, br+1) : this.rezervisani.set(rez.sport, 1)
+      }
+      if (rez.status == 'odrzana') {
+        let br = this.odrzani.get(rez.sport)
+        br ? this.odrzani.set(rez.sport, br+1) : this.odrzani.set(rez.sport, 1)
+
+        if (rez.od.getFullYear() == sada.getFullYear() && rez.od.getMonth() == sada.getMonth()) {
+          this.termina_po_danu[rez.od.getDate() - 1].broj++ 
+        }    
+      }
+    })
+    this.sportovi = Array.from(this.rezervisani.keys())
+
+    this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+      data.forEach(por => {
+        if (por.status == 'preuzeto') {
+          por.oprema.forEach(o => {
+            let potrosnja = this.potrosnja_po_sportu.get(o.sport)
+            potrosnja = potrosnja ? potrosnja : 0
+            this.potrosnja_po_sportu.set(o.sport, potrosnja + o.cena)
+          })
+        }
+      })
+    })
+  }
+  
+  ngAfterViewInit(): void {
+    new Chart("broj_termina", {
+      type: 'bar',
+      data: {
+        labels: this.sportovi,
+        datasets: [
+          {
+            label: 'Odigrani termini',
+            data: Array.from(this.odrzani.values()),
+            backgroundColor: 'green'
+          },
+          {
+            label: 'Rezervisani termini',
+            data: Array.from(this.rezervisani.values()),
+            backgroundColor: 'blue'
+          }
+        ]
+      },
+      options: {
+        responsive: true
+      }
+    })
+    new Chart("mesecni_pregled", {
+      type: 'line',
+      data: {
+        labels: this.termina_po_danu.map(el => el.dan),
+        datasets: [{
+          label: this.mesec,
+          data: this.termina_po_danu.map(el => el.broj),
+          borderColor: 'red',
+          fill: false
+        }]
+      }
+    });
+  }
+}
