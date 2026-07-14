@@ -27,8 +27,8 @@
     </tr>
     @for (pr of prostori; track $index) {
         <tr>
-            <td>{{pr.objekat.naziv}}</td>
-            <td>{{pr.objekat.grad}}</td>
+            <td>{{pr.objekat}}</td>
+            <td>{{pr.grad}}</td>
             <td>{{pr.sport}}</td>
             <td>{{pr.tip}}</td>
             <button (click)="detalji(pr)"></button>

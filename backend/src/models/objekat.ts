@@ -7,7 +7,18 @@ let ObjekatSchema = new Schema({
     grad: String,
     adresa: String,
     svidjanja: Number,
-    dostupni_prostori: Array,
+    dostupni_prostori: [{
+        id: String,
+        naziv: String,
+        sport: String,
+        objekat: String,
+        grad: String,
+        kapacitet: Number,
+        tip: String,
+        cena: Number,
+        slika: File,
+        opis_opreme: String
+    }],
     broj_zaposlenih: {
         type: Number,
         max: 3
@@ -27,7 +38,9 @@ let ObjekatSchema = new Schema({
         autor: String, 
         tekst: String, 
         vreme: Date
-    }]
+    }],
+    br_nedozovljenih: Number,
+    status: String,
 })
 
 export default mongoose.model("ObjekatModel", ObjekatSchema, "objekti")

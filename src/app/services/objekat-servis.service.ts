@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Objekat } from '../models/objekat';
 import { Rezervacija } from '../models/rezervacija';
 import { Termin } from '../models/termin';
+import { SportskiProstor } from '../models/sportski_prostor';
 
 @Injectable({
   providedIn: 'root',
@@ -29,7 +30,7 @@ export class ObjekatServis {
       sport: sport, tip: tip, samo_danas: samoDanas})
   }
 
-  ucitajNedelju(pib: Number, id_prostora: Number, nedelja_pomeraj: Number){
+  ucitajNedelju(pib: Number, id_prostora: string, nedelja_pomeraj: Number){
     return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
       {pib: pib, id_prostora: id_prostora, nedelja_pomeraj: nedelja_pomeraj})
   }
@@ -44,5 +45,13 @@ export class ObjekatServis {
 
   noviKomentar(pib: number, komentar: {autor: string, tekst: string, vreme: Date}){
     return this.http.post<boolean>(`${this.url}/noviKomentar`, {pib: pib, komentar: komentar})
+  }
+
+  novi(objekat: Objekat){
+    return this.http.post<boolean>(`${this.url}/novi`, {objekat: objekat})
+  }
+
+  dodajProstor(pib: number, sp: SportskiProstor){
+    return this.http.post<boolean>(`${this.url}/dodajProstor`, {pib: pib, sportski_prostor: sp})
   }
 }

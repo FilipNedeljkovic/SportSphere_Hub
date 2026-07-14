@@ -15,4 +15,6 @@ export class Objekat {
     pocetak_radnog = 0
     kraj_radnog = 0
     komentari: {autor: string, tekst: string, vreme: Date}[] = []
+    status: "nov" | "odobren" | "odbijen" = "nov" 
+    br_nedozvoljenih = 0
 }

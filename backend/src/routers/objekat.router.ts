@@ -19,4 +19,8 @@ objekatRouter.route("/svidjanje").post((req, res) => {new ObjekatController().sv
 
 objekatRouter.route("/noviKomentar").post((req, res) => {new ObjekatController().noviKomentar(req, res)})
 
+objekatRouter.route("/novi").post((req, res) => {new ObjekatController().novi(req, res)})
+
+objekatRouter.route("/dodajProstor").post((req, res) => {new ObjekatController().dodajProstor(req, res)})
+
 export default objekatRouter

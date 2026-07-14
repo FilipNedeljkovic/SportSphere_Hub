@@ -1,30 +1,31 @@
 import express from 'express'
 import ObjekatModel from '../models/objekat.js'
 import { KorisnikController } from './korisnik.controller.js';
+import mongoose from 'mongoose';
 
 export class ObjekatController {
     brObj = (req: express.Request, res: express.Response) => {
-        ObjekatModel.countDocuments()
+        ObjekatModel.countDocuments({status: "odobren"})
             .then(br => res.json(br))
             .catch(err => {console.log(err); res.json(0)})
     }
 
     dohvati = (req: express.Request, res: express.Response) => {
         let broj = req.body.broj == undefined ? Number.MAX_SAFE_INTEGER : req.body.broj
-        ObjekatModel.find(req.body.filter, req.body.projekcija)
+        ObjekatModel.find({...req.body.filter, status: "odobren"}, req.body.projekcija)
             .sort(req.body.sortiraj).limit(broj)
             .then(objekti => res.json(objekti))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     dohvatiAtribut = (req: express.Request, res: express.Response) => {
-        ObjekatModel.distinct(req.body.atribut)
+        ObjekatModel.distinct(req.body.atribut, {status: "odobren"})
             .then(niz => res.json(niz))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     pretrazi = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({naziv: req.body.naziv, grad: req.body.grad, 
+        ObjekatModel.find({status: "odobren",naziv: req.body.naziv, grad: req.body.grad, 
             dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}})
             .then(objekti => {
                 if (req.body.samo_danas) {
@@ -32,7 +33,7 @@ export class ObjekatController {
                         .then(rezervacije => {
                             let niz: any = []
                             objekti.forEach(obj => {
-                                let o = obj.toObject()
+                                let o: any = obj.toObject()
                                 o.dostupni_prostori = []
 
                                 obj.dostupni_prostori.forEach(prostor => {
@@ -94,7 +95,7 @@ export class ObjekatController {
                     dani.push(d.toISOString().split('T')[0]!)
                 }
 
-                new KorisnikController().rezervacije(objekat!.naziv!, objekat!.grad!, prostor.sport, prostor.tip, ponedeljak, nedelja)
+                new KorisnikController().rezervacije(objekat!.naziv!, objekat!.grad!, prostor.sport!, prostor.tip!, ponedeljak, nedelja)
                     .then(rezervacije => {
                         const termini: {datum: string; vreme: string; status: string}[] = []
 
@@ -134,8 +135,34 @@ export class ObjekatController {
     }
 
     noviKomentar = (req: express.Request, res: express.Response) => {
-        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$push: {komentari: req.body.komentar}})
+        ObjekatModel.findOneAndUpdate({status: "odobren", PIB: req.body.pib}, {$push: {komentari: req.body.komentar}})
             .then(obj => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    novi = (req: express.Request, res: express.Response) => {
+        new ObjekatModel(req.body.objekat).save()
+            .then(obj => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    dodajProstor = (req: express.Request, res: express.Response) => {
+        const sp = req.body.sportski_prostor
+        sp.id = new mongoose.Types.ObjectId().toString()
+        ObjekatModel.findOne({PIB: req.body.pib})
+            .then(obj => {
+                for (const dp of obj?.dostupni_prostori!) {
+                    if (dp.naziv == req.body.sportski_prostor.naziv) {
+                        res.json(false)
+                        return
+                    }
+                }
+
+                obj?.dostupni_prostori.push(req.body.sportski_prostor)
+                obj?.save()
+                    .then(ok => res.json(true))
+                    .catch(err => {console.log(err); res.json(false)})
+            })
             .catch(err => {console.log(err); res.json(false)})
     }
 }

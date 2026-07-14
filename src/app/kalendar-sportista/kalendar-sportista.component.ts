@@ -13,9 +13,10 @@ import { CommonModule, DatePipe } from '@angular/common';
 })
 export class KalendarSportista implements OnChanges {
   @Input({required: true}) prostor!: SportskiProstor
+  @Input({required: true}) objekat!: Objekat
   @Input({required: true}) prostori: SportskiProstor[] = []
 
-  @Output() terminiIzabrani = new EventEmitter<{prostorId: number; termini: Termin[]}>()
+  @Output() terminiIzabrani = new EventEmitter<{prostorId: string; termini: Termin[]}>()
   @Output() prostorPromenjen = new EventEmitter<SportskiProstor>()
 
   daniOznake: string[] = ['PON', 'UTO', 'SRE', 'CET', 'PET', 'SUB', 'NED']
@@ -38,13 +39,13 @@ export class KalendarSportista implements OnChanges {
 
   generisiSate(): void {
     this.sati = [];
-    for (let h = this.prostor.objekat.pocetak_radnog; h < this.prostor.objekat.kraj_radnog; h++) {
+    for (let h = this.objekat.pocetak_radnog; h < this.objekat.kraj_radnog; h++) {
       this.sati.push(`${h.toString().padStart(2, '0')}:00`);
     }
   }
 
   ucitajNedelju(): void {
-    this.objekatServis.ucitajNedelju(this.prostor.objekat.PIB, this.prostor.id, this.nedeljaPomeraj)
+    this.objekatServis.ucitajNedelju(this.objekat.PIB, this.prostor.id, this.nedeljaPomeraj)
     .subscribe(data => {
       this.dani = data.dani
       this.kalendarMapa.clear();

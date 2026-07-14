@@ -1,0 +1,102 @@
+<form>
+    <table>
+        <tr>
+            <td>Naziv: </td>
+            <td><input type="text" [(ngModel)]="naziv_objekta"></td>
+        </tr>
+        <tr>
+            <td>Grad: </td>
+            <td><input type="text" [(ngModel)]="grad"></td>
+        </tr>
+        <tr>
+            <td>Adresa: </td>
+            <td><input type="text" [(ngModel)]="adresa"></td>
+        </tr>
+        <tr>
+            <td>Matični broj: </td>
+            <td><input type="text" [(ngModel)]="mb"></td>
+        </tr>
+        <tr>
+            <td>PIB: </td>
+            <td><input type="text" [(ngModel)]="pib"></td>
+        </tr>
+        <tr>
+            <td>Broj nedozvoljenih nepojavljivanja: </td>
+            <td><input type="text" [(ngModel)]="br_nedozvoljenih"></td>
+        </tr>
+        <tr>
+            <td>Geografska širina: </td>
+            <td><input type="text" [(ngModel)]="g_sirina"></td>
+        </tr>
+        <tr>
+            <td>Geografska dužina: </td>
+            <td><input type="text" [(ngModel)]="g_duzina"></td>
+        </tr>
+        <tr>
+            <td>Radno vreme: </td>
+            <td><select [(ngModel)]="pocetak">
+                @for (sat of sati; track $index) {
+                    <option value="{{$index}}">{{sat}}</option>
+                }
+                </select>
+                <select [(ngModel)]="kraj">
+                @for (sat of sati; track $index) {
+                    <option value="{{$index}}">{{sat}}</option>
+                }
+                </select></td>
+        </tr>
+        <tr>
+            <td>Galerija: </td>
+            <td><input type="file" (change)="selektovan($event)"></td>
+        </tr>
+    </table>
+    <button (click)="unesi()">Potvrdi</button>
+    {{poruka}}
+</form>
+Dodaj preko JSON-a: 
+<input type="file" (change)="novi_json($event)">
+<button (click)="unesi_json()">Potvrdi</button><br>
+<hr>
+Dodaj halu/teren:
+<select [(ngModel)]="indeks">
+    @for (obj of objekti; track $index) {
+        <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
+    }
+</select>
+<form>
+    <table>
+        <tr>
+            <td>Naziv: </td>
+            <td><input type="text" [(ngModel)]="naziv_terena"></td>
+        </tr> 
+        <tr>
+            <td>Sport: </td>
+            <td><input type="text" [(ngModel)]="sport"></td>
+        </tr> 
+        <tr>
+            <td>Kapacitet: </td>
+            <td><input type="text" [(ngModel)]="kapacitet"></td>
+        </tr> 
+        <tr>
+            <td>Tip: </td>
+            <td><select [(ngModel)]="tip_terena">
+                <option value="otvoren">otvoren</option>
+                <option value="zatvoren">zatvoren</option>
+            </select></td>
+        </tr> 
+        <tr>
+            <td>Cena po satu: </td>
+            <td><input type="text" [(ngModel)]="cena"></td>
+        </tr> 
+        <tr>
+            <td>Opis opreme: </td>
+            <td><input type="text" [(ngModel)]="opis"></td>
+        </tr> 
+        <tr>
+            <td>Slika: </td>
+            <td><input type="file" (change)="slika_prostora($event)"></td>
+        </tr> 
+    </table>
+    <button (click)="noviProstor()">Potrvrdi</button>
+    {{porukaPr}}
+</form>

@@ -40,7 +40,6 @@ export class PretragaRezervacija implements OnInit {
     this.objekatServis.pretrazi(this.naziv, this.grad, this.sport, this.tip_terena, this.samoSlobodniDanas)
       .subscribe(data => data.forEach(objekat => {
         objekat.dostupni_prostori.forEach(prostor => {
-          prostor.objekat = objekat
           this.prostori.push(prostor)
         })
       }))
@@ -56,7 +55,7 @@ export class PretragaRezervacija implements OnInit {
 
     let f: (a: SportskiProstor, b: SportskiProstor) => number
     if (atribut == "grad") {
-      f = (a: SportskiProstor, b: SportskiProstor) => c * (a.objekat.grad.localeCompare(b.objekat.grad))
+      f = (a: SportskiProstor, b: SportskiProstor) => c * (a.grad.localeCompare(b.grad))
     }
     else {
       f = (a: SportskiProstor, b: SportskiProstor) => c * (a[atribut].localeCompare(b[atribut]))
