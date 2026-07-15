@@ -34,14 +34,6 @@ export class KorisnikServis {
     return this.http.post<Korisnik>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, atributi: atributi})
   }
 
-  ukloniRezervaciju(kor_ime: string, rez: Rezervacija){
-    return this.http.post<boolean>(`${this.url}/ukloniRezervaciju`, {korisnicko_ime: kor_ime, rezervacija_id: rez.id})
-  }
-
-  rezervisi(kor_ime: string, rezervacije: Rezervacija[]){
-    return this.http.post<boolean>(`${this.url}/rezervisi`, {korisnicko_ime: kor_ime, rezervacije: rezervacije})
-  }
-
   ukloniOglas(kor_ime: string, id_oglasa: string){
     return this.http.post<boolean>(`${this.url}/ukloniOglas`, {korisnicko_ime: kor_ime, id_oglasa: id_oglasa})
   }

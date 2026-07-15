@@ -26,6 +26,7 @@ export class PretragaRezervacija implements OnInit {
   prostori: SportskiProstor[] = []
   gradovi: string[] = []
   sportovi: string[] = []
+  objekti = new Map<number, Objekat>()
 
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
@@ -39,6 +40,7 @@ export class PretragaRezervacija implements OnInit {
   pretrazi(){
     this.objekatServis.pretrazi(this.naziv, this.grad, this.sport, this.tip_terena, this.samoSlobodniDanas)
       .subscribe(data => data.forEach(objekat => {
+        this.objekti.set(objekat.PIB, objekat)
         objekat.dostupni_prostori.forEach(prostor => {
           this.prostori.push(prostor)
         })
@@ -64,7 +66,7 @@ export class PretragaRezervacija implements OnInit {
   }
   
   detalji(prostor: SportskiProstor){
-    localStorage.setItem("objekat", JSON.stringify(prostor.objekat))
+    localStorage.setItem("objekti", JSON.stringify(Array.from(this.objekti)))
     localStorage.setItem("prostor", JSON.stringify(prostor))
     localStorage.setItem("prostori", JSON.stringify(this.prostori))
     this.router.navigate(["detalji"])

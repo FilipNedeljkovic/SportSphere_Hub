@@ -91,32 +91,6 @@ export class KorisnikController {
             .catch(err => {console.log(err); res.json(null)})
     }
 
-    ukloniRezervaciju = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
-            {$pull: {rezervacije: {id: req.body.rezervacija_id}}})
-            .then(korisnik => res.json(korisnik))
-            .catch(err => {console.log(err); res.json(null)})
-    }
-
-    rezervacije = async (objekat: string, grad: string, sport: string, tip: string, pocetni?: Date, krajni?: Date) => {
-        const pocetak = pocetni ? pocetni : new Date()
-        pocetak.setHours(0, 0, 0, 0)
-        const kraj = krajni ? krajni : new Date()
-        kraj.setHours(23, 59, 59, 999)
-
-        return await KorisnikModel.aggregate([{$unwind: "$rezervacije"},
-            {$match: {"rezervacije.objekat": objekat, "rezervacije.grad": grad, "rezervacije.sport": sport,
-                    "rezervacije.tip": tip, "rezervacije.od": {$gte: pocetak,$lt: kraj}}},
-            {$replaceRoot: {newRoot: "$rezervacije"}}])
-    }
-
-    rezervisi = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
-            {$push: {rezervacije: {$each: req.body.rezervacije}}})
-            .then(rezervacije => res.json(true))
-            .catch(err => {console.log(err); res.json(false)})
-    }
-
     ukloniOglas = (req: express.Request, res: express.Response) => {
         KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
             {$pull: {odabrani_oglasi: {id: req.body.id_oglasa}}})

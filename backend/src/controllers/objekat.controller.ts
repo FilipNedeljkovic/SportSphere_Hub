@@ -1,7 +1,7 @@
 import express from 'express'
 import ObjekatModel from '../models/objekat.js'
-import { KorisnikController } from './korisnik.controller.js';
 import mongoose from 'mongoose';
+import { RezervacijaController } from './rezervacija.controller.js';
 
 export class ObjekatController {
     brObj = (req: express.Request, res: express.Response) => {
@@ -29,7 +29,7 @@ export class ObjekatController {
             dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}})
             .then(objekti => {
                 if (req.body.samo_danas) {
-                    new KorisnikController().rezervacije(req.body.naziv, req.body.grad, req.body.sport, req.body.tip)
+                    new RezervacijaController().rezervacije(req.body.naziv, req.body.grad, req.body.sport, req.body.tip)
                         .then(rezervacije => {
                             let niz: any = []
                             objekti.forEach(obj => {
@@ -44,8 +44,8 @@ export class ObjekatController {
                                             return
                                         }
 
-                                        let pocetak = new Date(rez.od).getHours();
-                                        let kraj = new Date(rez.do).getHours();
+                                        let pocetak = new Date(rez.od!).getHours();
+                                        let kraj = new Date(rez.do!).getHours();
 
                                         for (let h = pocetak; h < kraj; h++) {
                                             if (h >= obj.pocetak_radnog! && h < obj.kraj_radnog!) {
@@ -67,57 +67,6 @@ export class ObjekatController {
                 else {
                     res.json(objekti)
                 }
-            })
-            .catch(err => {console.log(err); res.json(null)})
-    }
-
-    ucitajNedelju = (req: express.Request, res: express.Response) => {
-        ObjekatModel.findOne({PIB: req.body.pib})
-            .then(objekat => {
-                const prostor = objekat?.dostupni_prostori.find(p => p.id == req.body.id_prostora)
-                if (!prostor) {
-                    res.json(null)
-                    return
-                }
-
-                const danas = new Date()
-                const danUNedelji = danas.getDay() === 0 ? 7 : danas.getDay()
-                const ponedeljak = new Date(danas)
-                ponedeljak.setHours(0, 0, 0, 0)
-                ponedeljak.setDate(danas.getDate() - (danUNedelji - 1) + req.body.nedelja_pomeraj * 7)
-                let nedelja = new Date(ponedeljak)
-                nedelja.setDate(ponedeljak.getDate() + 6)
-
-                const dani: string[] = []
-                for (let i = 0; i < 7; i++) {
-                    const d = new Date(ponedeljak)
-                    d.setDate(ponedeljak.getDate() + i)
-                    dani.push(d.toISOString().split('T')[0]!)
-                }
-
-                new KorisnikController().rezervacije(objekat!.naziv!, objekat!.grad!, prostor.sport!, prostor.tip!, ponedeljak, nedelja)
-                    .then(rezervacije => {
-                        const termini: {datum: string; vreme: string; status: string}[] = []
-
-                        dani.forEach(datum => {
-                            for (let h = objekat!.pocetak_radnog!; h < objekat!.kraj_radnog!; h++) {
-                                const zauzet = rezervacije.some(rez => {
-                                    if (rez.teren != prostor.naziv) 
-                                        return false
-                    
-                                    const od = new Date(rez.od)
-                                    const datumRezervacije = od.toISOString().split('T')[0]
-                                    return datumRezervacije == datum
-                                })
-                    
-                                termini.push({datum, vreme: `${h.toString().padStart(2, '0')}:00`,
-                                    status: zauzet ? 'zauzet' : 'slobodan',});
-                            }
-                        })
-
-                        res.json({dani, termini})
-                    })
-                    .catch(err => {console.log(err); res.json(null)})
             })
             .catch(err => {console.log(err); res.json(null)})
     }

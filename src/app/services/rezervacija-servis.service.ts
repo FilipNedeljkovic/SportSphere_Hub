@@ -1,0 +1,29 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Rezervacija } from '../models/rezervacija';
+import { Termin } from '../models/termin';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class RezervacijaServis {
+  private http = inject(HttpClient)
+  url = "http://localhost:4000/rezervacije"
+
+  dohvati(kor_ime: string){
+    return this.http.post<Rezervacija[]>(`${this.url}/dohvati`, {korisnicko_ime: kor_ime})
+  }
+  
+  ukloniRezervaciju(rezervacija_id: string){
+    return this.http.post<boolean>(`${this.url}/ukloniRezervaciju`, {rezervacija_id: rezervacija_id})
+  }
+
+  rezervisi(rezervacija: Rezervacija){
+    return this.http.post<boolean>(`${this.url}/rezervisi`, {rezervacija: rezervacija})
+  }
+
+  ucitajNedelju(pib: Number, naziv_prostora: string, nedelja_pomeraj: Number){
+    return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
+      {pib: pib, naziv_prostora: naziv_prostora, nedelja_pomeraj: nedelja_pomeraj})
+  }
+}

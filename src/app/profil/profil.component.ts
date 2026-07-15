@@ -7,6 +7,7 @@ import { Rezervacija } from '../models/rezervacija';
 import { FormsModule } from '@angular/forms';
 import { Trening } from '../models/trening';
 import { TreningServis } from '../services/trening-servis.service';
+import { RezervacijaServis } from '../services/rezervacija-servis.service';
 
 @Component({
   selector: 'app-profil',
@@ -17,6 +18,7 @@ import { TreningServis } from '../services/trening-servis.service';
 export class Profil {
   korisnik = new Korisnik()
   treninzi: Trening[] = []
+  rezervacije: Rezervacija[] = []
 
   uredi = {
     ime: false,
@@ -37,12 +39,14 @@ export class Profil {
   private korisnikServis = inject(KorisnikServis)
   private objekatServis = inject(ObjekatServis)
   private treningServis = inject(TreningServis)
+  private rezervacijaServis = inject(RezervacijaServis)
   
   ngOnInit(): void {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
       this.objekatServis.dohvatiAtribut("dostupni_sportovi.sport").subscribe(data => this.dostupni_sportovi = data)
       this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.treninzi = data)
+      this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.rezervacije = data)
     }
     else {
       this.router.navigate([""])
@@ -80,9 +84,9 @@ export class Profil {
 
   otkazi(rez: Rezervacija){
     this.porukaRez = ""
-    this.korisnikServis.ukloniRezervaciju(this.korisnik.korisnicko_ime, rez).subscribe(uspeh => {
+    this.rezervacijaServis.ukloniRezervaciju(rez.id).subscribe(uspeh => {
       if (uspeh) {
-        this.korisnik.rezervacije.splice(this.korisnik.rezervacije.findIndex(r => r.id = rez.id), 1)
+        this.rezervacije.splice(this.rezervacije.findIndex(r => r.id = rez.id), 1)
       }
       else {
         this.porukaRez = "Uklanjanje rezervacije nije uspelo"
@@ -105,6 +109,6 @@ export class Profil {
     else {
       f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].localeCompare(b[atribut]))
     }
-    this.korisnik.rezervacije.sort(f)
+    this.rezervacije.sort(f)
   }
 }

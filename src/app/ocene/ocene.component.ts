@@ -4,6 +4,7 @@ import { Objekat } from '../models/objekat';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { FormsModule } from '@angular/forms';
 import { KorisnikServis } from '../services/korisnik-servis.service';
+import { RezervacijaServis } from '../services/rezervacija-servis.service';
 
 @Component({
   selector: 'app-ocene',
@@ -23,16 +24,19 @@ export class Ocene implements OnInit {
 
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
+  private rezervacijaServis = inject(RezervacijaServis)
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
     const pibovi = new Set<number>()
-    this.korisnik.rezervacije.forEach(rez => {
-      if (rez.status == "odobrena") {
-        pibovi.add(rez.pib)
-      }
+    this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+      data.forEach(rez => {
+        if (rez.status == "odobrena") {
+          pibovi.add(rez.pib)
+        }
+      })
+      this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
     })
-    this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
   }
 
   svidjanje(pozitivno = true){

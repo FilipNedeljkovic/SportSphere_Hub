@@ -46,7 +46,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
-    const pibovi = this.korisnik.objekti.map(obj => obj.PIB)
+    const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
     this.objekatServis.dohvati({PIB: {$in: pibovi}}).subscribe(data => this.objekti = data)
     this.generisiSate()
   }
@@ -134,6 +134,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
       sp.tip = this.tip_terena
       sp.grad = this.objekti[this.indeks].grad
       sp.objekat = this.objekti[this.indeks].naziv
+      sp.pib = this.objekti[this.indeks].PIB
 
       this.objekatServis.dodajProstor(this.objekti[this.indeks].PIB, sp).subscribe(uspeh => {
         if (!uspeh) {

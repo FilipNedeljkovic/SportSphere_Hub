@@ -2,6 +2,7 @@ import { Objekat } from "./objekat"
 
 export class SportskiProstor {
     id = ""
+    pib = 0
     naziv = ""
     sport = ""
     objekat = ""

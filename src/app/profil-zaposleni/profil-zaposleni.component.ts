@@ -37,7 +37,7 @@ export class ProfilZaposleni implements OnInit {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
       this.objekatServis.dohvatiAtribut("dostupni_sportovi.sport").subscribe(data => this.dostupni_sportovi = data)
-      const pibovi = this.korisnik.objekti.map(obj => obj.PIB)
+      const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
       this.objekatServis.dohvati({PIB: {$in: pibovi}}).subscribe(data => this.objekti = data)
     }
     else {

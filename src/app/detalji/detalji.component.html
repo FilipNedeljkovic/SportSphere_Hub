@@ -25,7 +25,8 @@
     <div #mapaContainer class="mapa"></div>
 </div>
 
-<app-kalendar-sportista [prostor]="prostor" [prostori]="prostori"
+<app-kalendar-sportista [objekat]="objekat" [prostor]="prostor" [prostori]="prostori"
     (prostorPromenjen)="prostorPromenjen($event)" 
     (terminiIzabrani)="terminIzabran($event)">
 </app-kalendar-sportista>
+{{poruka}}

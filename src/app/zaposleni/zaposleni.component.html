@@ -1,6 +1,8 @@
 <header>
     <b>SportSphere </b> 
     <span (click)="prikaz = 'Profil'">Profil</span>
+    <span (click)="prikaz = 'Dodavanje i ažuriranje objekta'">Dodavanje i ažuriranje objekta</span>
+    <span (click)="prikaz = 'Rezervacije i treninzi'">Rezervacije i treninzi</span>
 </header>
 <div>
     @switch (prikaz) {
@@ -9,6 +11,9 @@
         }
         @case ("Dodavanje i ažuriranje objekta") {
             <app-dodavanje-azuriranje-objekta></app-dodavanje-azuriranje-objekta>
+        }
+        @case ("Rezervacije i treninzi") {
+            <app-rezervacije-treninzi></app-rezervacije-treninzi>
         }
         @default {}
     }

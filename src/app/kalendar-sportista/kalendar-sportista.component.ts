@@ -4,6 +4,7 @@ import { Termin } from '../models/termin';
 import { Objekat } from '../models/objekat';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { CommonModule, DatePipe } from '@angular/common';
+import { RezervacijaServis } from '../services/rezervacija-servis.service';
 
 @Component({
   selector: 'app-kalendar-sportista',
@@ -28,6 +29,7 @@ export class KalendarSportista implements OnChanges {
   izabraniTermini = new Map<string, Termin>()
 
   private objekatServis = inject(ObjekatServis)
+  private rezervacijaServis = inject(RezervacijaServis)
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['prostor'] && this.prostor) {
@@ -45,13 +47,12 @@ export class KalendarSportista implements OnChanges {
   }
 
   ucitajNedelju(): void {
-    this.objekatServis.ucitajNedelju(this.objekat.PIB, this.prostor.id, this.nedeljaPomeraj)
-    .subscribe(data => {
+    this.rezervacijaServis.ucitajNedelju(this.objekat.PIB, this.prostor.naziv, this.nedeljaPomeraj).subscribe(data => {
       this.dani = data.dani
-      this.kalendarMapa.clear();
-      data.termini.forEach(t => this.kalendarMapa.set(`${t.datum}_${t.vreme}`, t));
-      this.izabraniTermini.clear();
-    });
+      this.kalendarMapa.clear()
+      data.termini.forEach(t => this.kalendarMapa.set(`${t.datum}_${t.vreme}`, t))
+      this.izabraniTermini.clear()
+    })
   }
 
   sledecaNedelja(): void {
@@ -96,10 +97,42 @@ export class KalendarSportista implements OnChanges {
     const termin = this.kalendarMapa.get(key)
     if (!termin) 
       this.izabraniTermini.set(key, {datum, vreme, status: 'izabran'})
-    else if (termin.status == 'slobodan')
-      termin.status = 'izabran'
-    else if (termin.status == 'izabran') 
+    else if (termin.status == 'slobodan') {
+      termin.status = 'izabran' 
+      if (!this.susedan(termin)) {
+        this.izabraniTermini.clear()
+        this.izabraniTermini.set(key, termin)
+      }
+    }
+    else if (termin.status == 'izabran')  {
       termin.status = 'slobodan'
+      this.izabraniTermini.delete(key)
+      if (this.izmedju(termin)) {
+        this.izabraniTermini.clear()
+      }
+    }
+  }
+
+  susedan(t: Termin){
+    let sat = Number.parseInt(t.vreme.substring(0,2))
+    let iznad = `${(sat - 1).toString().padStart(2, '0')}:00`
+    let ispod = `${(sat + 1).toString().padStart(2, '0')}:00`
+
+    if (this.izabraniTermini.has(`${t.datum}_${iznad}`) || this.izabraniTermini.has(`${t.datum}_${ispod}`)) {
+      return true
+    }
+    return false
+  }
+
+  izmedju(t: Termin){
+    let sat = Number.parseInt(t.vreme.substring(0,2))
+    let iznad = `${(sat - 1).toString().padStart(2, '0')}:00`
+    let ispod = `${(sat + 1).toString().padStart(2, '0')}:00`
+
+    if (this.izabraniTermini.has(`${t.datum}_${iznad}`) && this.izabraniTermini.has(`${t.datum}_${ispod}`)) {
+      return true
+    }
+    return false
   }
 
   potvrdiRezervaciju(): void {

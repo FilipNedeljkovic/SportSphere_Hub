@@ -86,7 +86,7 @@
         <th (click)="sortiraj('od')">Termin</th>
         <th (click)="sortiraj('status')">Status</th>
     </tr>
-    @for (rez of korisnik.rezervacije; track $index) {
+    @for (rez of rezervacije; track $index) {
         <tr>
             <td>{{rez.objekat}}</td>
             <td>{{rez.grad}}</td>

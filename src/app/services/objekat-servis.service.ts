@@ -30,11 +30,6 @@ export class ObjekatServis {
       sport: sport, tip: tip, samo_danas: samoDanas})
   }
 
-  ucitajNedelju(pib: Number, id_prostora: string, nedelja_pomeraj: Number){
-    return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
-      {pib: pib, id_prostora: id_prostora, nedelja_pomeraj: nedelja_pomeraj})
-  }
-
   saRezervacijom(pibovi: number[]){
     return this.http.post<Objekat[]>(`${this.url}/saRezervacijom`, {pibovi: pibovi})
   }

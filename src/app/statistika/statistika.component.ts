@@ -3,6 +3,7 @@ import { Korisnik } from '../models/korisnik';
 import { TreningServis } from '../services/trening-servis.service';
 import { Chart } from 'chart.js';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
+import { RezervacijaServis } from '../services/rezervacija-servis.service';
 
 @Component({
   selector: 'app-statistika',
@@ -24,6 +25,7 @@ export class Statistika implements OnInit, AfterViewInit {
   potrosnja_po_sportu = new Map<string, number>()
 
   private porudzbinaServis = inject(PorudzbinaServis)
+  private rezervacijaServis = inject(RezervacijaServis)
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
@@ -35,22 +37,24 @@ export class Statistika implements OnInit, AfterViewInit {
       this.termina_po_danu.push({dan: i + 1, broj: 0})
     }
 
-    this.korisnik.rezervacije.forEach(rez => {
-      if (rez.status != 'nova' && rez.status != 'odbijena') {
-        let br = this.rezervisani.get(rez.sport)
-        br ? this.rezervisani.set(rez.sport, br+1) : this.rezervisani.set(rez.sport, 1)
-      }
-      if (rez.status == 'odrzana') {
-        let br = this.odrzani.get(rez.sport)
-        br ? this.odrzani.set(rez.sport, br+1) : this.odrzani.set(rez.sport, 1)
-
-        if (rez.od.getFullYear() == sada.getFullYear() && rez.od.getMonth() == sada.getMonth()) {
-          this.termina_po_danu[rez.od.getDate() - 1].broj++ 
-        }    
-      }
+    this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+      data.forEach(rez => {
+        if (rez.status != 'nova' && rez.status != 'odbijena') {
+          let br = this.rezervisani.get(rez.sport)
+          br ? this.rezervisani.set(rez.sport, br+1) : this.rezervisani.set(rez.sport, 1)
+        }
+        if (rez.status == 'odrzana') {
+          let br = this.odrzani.get(rez.sport)
+          br ? this.odrzani.set(rez.sport, br+1) : this.odrzani.set(rez.sport, 1)
+  
+          if (rez.od.getFullYear() == sada.getFullYear() && rez.od.getMonth() == sada.getMonth()) {
+            this.termina_po_danu[rez.od.getDate() - 1].broj++ 
+          }    
+        }
+      })
+      this.sportovi = Array.from(this.rezervisani.keys())
     })
-    this.sportovi = Array.from(this.rezervisani.keys())
-
+  
     this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
       data.forEach(por => {
         if (por.status == 'preuzeto') {
