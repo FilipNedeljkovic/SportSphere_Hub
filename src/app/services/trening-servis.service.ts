@@ -16,4 +16,12 @@ export class TreningServis {
   dohvati(kor_ime: string){
     return this.http.post<Trening[]>(`${this.url}/dohvati`, {korisnicko_ime: kor_ime})
   }
+
+  dohvatiZaObjekte(pibovi: Number[]){
+    return this.http.post<Trening[]>(`${this.url}/dohvatiZaObjekte`, {pibovi: pibovi})
+  }
+
+  postaviStatus(tr: Trening, status: Trening["status"]){
+    return this.http.post<boolean>(`${this.url}/postaviStatus`, {id_treninga: tr.id, status: status})
+  }
 }

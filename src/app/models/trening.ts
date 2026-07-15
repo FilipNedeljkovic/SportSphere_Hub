@@ -1,4 +1,5 @@
 export class Trening {
+    id = ""
     id_trenera = ""
     pib_objekta = 0
     datum = ""

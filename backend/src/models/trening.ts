@@ -3,6 +3,10 @@ import mongoose from "mongoose";
 const Schema = mongoose.Schema
 
 let TreningSchema = new Schema({
+    id: {
+        type: String,
+        unique: true
+    },
     id_trenera: String,
     pib_objekta: Number,
     datum: String,

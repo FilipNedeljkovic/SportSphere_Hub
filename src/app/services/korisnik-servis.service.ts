@@ -41,4 +41,12 @@ export class KorisnikServis {
   novaOcena(kor_ime: string, pib: number, atribut: string){
     return this.http.post<boolean>(`${this.url}/novaOcena`, {korisnicko_ime: kor_ime, pib: pib, atribut: atribut})
   }
+
+  uvecajBrOcena(kor_ime: string, pib: number){
+    return this.http.post<boolean>(`${this.url}/uvecajBrOcena`, {korisnicko_ime: kor_ime, pib: pib})
+  }
+
+  uvecajBrPropusta(kor_ime: string, pib: number){
+    return this.http.post<boolean>(`${this.url}/uvecajBrPropusta`, {korisnicko_ime: kor_ime, pib: pib})
+  }
 }

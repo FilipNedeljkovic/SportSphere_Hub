@@ -49,7 +49,11 @@ let KorisnikSchema = new Schema({
         pib: Number, 
         maks: Number, 
         svidjanja: Number, 
-        komentara: Number}]
+        komentara: Number}],
+    br_propusta_po_objektu: [{
+        pib: Number, 
+        broj: Number}]
+
 })
 
 export default mongoose.model("KorisnikModel", KorisnikSchema, "korisnici")

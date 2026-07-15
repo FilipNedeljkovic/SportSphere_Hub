@@ -11,4 +11,8 @@ rezervacijaRouter.route("/rezervisi").post((req, res) => {new RezervacijaControl
 
 rezervacijaRouter.route("/ucitajNedelju").post((req, res) => {new RezervacijaController().ucitajNedelju(req, res)})
 
+rezervacijaRouter.route("/dohvatiZaObjekte").post((req, res) => {new RezervacijaController().dohvatiZaObjekte(req, res)})
+
+rezervacijaRouter.route("/postaviStatus").post((req, res) => {new RezervacijaController().postaviStatus(req, res)})
+
 export default rezervacijaRouter

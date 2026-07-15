@@ -1,0 +1,32 @@
+Rezervacije: <br>
+<table>
+    @for (rez of rezervacije; track $index) {
+        <tr>
+            <td>{{rez.sportista}}</td>
+            <td>{{rez.objekat}}</td>
+            <td>{{rez.grad}}</td>
+            <td>{{rez.teren}}</td>
+            <td>{{rez.od}}</td>
+        </tr>
+        @if (proslo10Rez(rez)) {
+            <button (click)="postaviStatusRez(rez, 'odrzana')">Potvrdi</button>
+            <button (click)="postaviStatusRez(rez, 'propustena')">Odjavi</button>
+        }
+    }
+</table>
+<hr>
+Treninzi: <br>
+<table>
+    @for (tr of treninzi; track $index) {
+        <tr>
+            <td>{{tr.sportista}}</td>
+            <td>{{tr.objekat}}</td>
+            <td>{{tr.grad}}</td>
+            <td>{{tr.vreme}}</td>
+        </tr>
+        @if (proslo10Tr(tr)) {
+            <button (click)="postaviStatusTr(tr, 'odradjen')">Potvrdi</button>
+            <button (click)="postaviStatusTr(tr, 'propusten')">Odjavi</button>
+        }
+    }
+</table>

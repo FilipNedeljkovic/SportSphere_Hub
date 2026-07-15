@@ -111,4 +111,38 @@ export class KorisnikController {
             .then(kor => res.json(true))
             .catch(err => {console.log(err); res.json(false)})
     }
+
+    uvecajBrOcena = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+            .then(kor => {
+                let indeks = kor?.br_ocena_po_objektu.findIndex(el => el.pib == req.body.pib)
+                if (indeks) {
+                    kor!.br_ocena_po_objektu[indeks]!.maks! += 1
+                }
+                else {
+                    kor!.br_ocena_po_objektu.push({pib: req.body.pib, maks: 1, svidjanja: 0, komentara: 0})
+                }
+                kor!.save()
+                    .then(k => res.json(true))
+                    .catch(err => {console.log(err); res.json(false)})
+            })
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    uvecajBrPropusta = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+            .then(kor => {
+                let indeks = kor?.br_propusta_po_objektu.findIndex(el => el.pib == req.body.pib)
+                if (indeks) {
+                    kor!.br_propusta_po_objektu[indeks]!.broj! += 1
+                }
+                else {
+                    kor!.br_propusta_po_objektu.push({pib: req.body.pib, broj: 1})
+                }
+                kor!.save()
+                    .then(k => res.json(true))
+                    .catch(err => {console.log(err); res.json(false)})
+            })
+            .catch(err => {console.log(err); res.json(false)})
+    }
 }

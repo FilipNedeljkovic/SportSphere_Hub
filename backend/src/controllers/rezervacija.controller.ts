@@ -63,4 +63,16 @@ export class RezervacijaController {
         return await RezervacijaModel.find(
             {objekat: objekat, grad: grad, sport: sport, tip: tip, od: {$gte: pocetak, $lt: kraj}})
     }
+
+    dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
+        RezervacijaModel.find({pib: {$in: req.body.pibovi}})
+            .then(rezervacije => res.json(rezervacije))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    postaviStatus = (req: express.Request, res: express.Response) => {
+        RezervacijaModel.findOneAndUpdate({id: req.body.id_rezervacije}, {status: req.body.status})
+            .then(rez => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
 }
