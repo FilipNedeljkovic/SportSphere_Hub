@@ -7,15 +7,18 @@ import { Objekat } from '../models/objekat';
 import { Korisnik } from '../models/korisnik';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Router } from '@angular/router';
+import { KalendarZaposleni } from '../kalendar-zaposleni/kalendar-zaposleni.component';
 
 @Component({
   selector: 'app-zaposleni',
-  imports: [ProfilZaposleni, DodavanjeAzuriranjeObjekta, RezervacijeTreninzi, PromocijeOprema],
+  imports: [ProfilZaposleni, DodavanjeAzuriranjeObjekta, RezervacijeTreninzi, 
+      PromocijeOprema, KalendarZaposleni],
   templateUrl: './zaposleni.component.html',
   styleUrl: './zaposleni.component.css',
 })
 export class Zaposleni implements OnInit {
-  prikaz: "Profil" | "Dodavanje i ažuriranje objekta" | "Rezervacije i treninzi" | "Promocije i oprema" = "Profil"
+  prikaz: "Profil" | "Dodavanje i ažuriranje objekta" | "Rezervacije i treninzi" 
+      | "Promocije i oprema" | "Interaktivni kalendar" = "Profil"
   objekti: Objekat[] = []
   korisnik!: Korisnik
 
@@ -25,6 +28,8 @@ export class Zaposleni implements OnInit {
   ngOnInit(): void {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+      const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
+      this.objekatServis.dohvati({PIB: {$in: pibovi}}).subscribe(data => this.objekti = data)
     }
     else {
       this.router.navigate([""])

@@ -1,0 +1,37 @@
+.kalendar-mreza {
+    position: relative;
+    display:grid;
+    grid-template-columns: 70px repeat(7, 1fr);
+}
+
+
+.rezervacije {
+    position:absolute;
+    top:0;
+    left:70px;
+    right:0;
+    bottom:0;
+    pointer-events:none;
+}
+
+
+.rezervacija {
+    position:absolute;
+    background:#a8e6a3;
+    color:white;
+    border-radius:5px;
+    padding:5px;
+    cursor:move;
+    pointer-events:auto;
+}
+
+.legenda-stavka {
+    display: inline-block;
+    width: 14px; height: 14px;
+    margin-right: 4px;
+    border-radius: 3px;
+  
+    &.slobodno    { background: #fff; border: 1px solid #ccc; }
+    &.rezervisano { background: #a8e6a3; }
+    &.trening     { background: #9ecbff; }
+  }

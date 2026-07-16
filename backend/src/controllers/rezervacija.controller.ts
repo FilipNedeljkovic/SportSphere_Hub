@@ -54,6 +54,36 @@ export class RezervacijaController {
             .catch(err => {console.log(err); res.json(null)})
     }
 
+    dohvatiZaNedelju = (req: express.Request, res: express.Response) => {
+        RezervacijaModel.find({pib: req.body.pib, teren: req.body.naziv_prostora})
+            .then(rezervacije => {
+                const danas = new Date()
+                const danUNedelji = danas.getDay() === 0 ? 7 : danas.getDay()
+                const ponedeljak = new Date(danas)
+                ponedeljak.setHours(0, 0, 0, 0)
+                ponedeljak.setDate(danas.getDate() - (danUNedelji - 1) + req.body.nedelja_pomeraj * 7)
+                let nedelja = new Date(ponedeljak)
+                nedelja.setDate(ponedeljak.getDate() + 6)
+
+                const dani: string[] = []
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(ponedeljak)
+                    d.setDate(ponedeljak.getDate() + i)
+                    dani.push(d.toISOString().split('T')[0]!)
+                }
+
+                const trazene: any[] = []
+                rezervacije.forEach(rez => {
+                    if (rez.od?.getTime()! > ponedeljak.getTime() && rez.od?.getTime()! < nedelja.getTime()) {
+                        trazene.push(rez.toObject())
+                    }
+                })
+
+                res.json({dani, trazene})
+            })
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
     rezervacije = (objekat: string, grad: string, sport: string, tip: string) => {
         const pocetak = new Date()
         pocetak.setHours(0, 0, 0, 0)
@@ -72,6 +102,12 @@ export class RezervacijaController {
 
     postaviStatus = (req: express.Request, res: express.Response) => {
         RezervacijaModel.findOneAndUpdate({id: req.body.id_rezervacije}, {status: req.body.status})
+            .then(rez => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    promeniVreme = (req: express.Request, res: express.Response) => {
+        RezervacijaModel.findOneAndUpdate({id: req.body.id_rezervacije}, {od: req.body.pocetak, do: req.body.kraj})
             .then(rez => res.json(true))
             .catch(err => {console.log(err); res.json(false)})
     }

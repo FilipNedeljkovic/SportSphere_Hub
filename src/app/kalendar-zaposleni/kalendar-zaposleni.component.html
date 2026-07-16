@@ -1,0 +1,54 @@
+<div class="kalendar-header">
+    <select [(ngModel)]="indeks" (change)="ucitajNedelju()">
+        @for (obj of objekti; track $index) {
+            <option value="{{obj.PIB}}">{{obj.naziv}}</option>
+        }
+    </select>
+  
+    <select [(ngModel)]="indeks2" (ngModelChange)="ucitajNedelju()">
+        @for (sp of objekti[indeks].dostupni_prostori; track $index) {
+            <option value="{{$index}}">{{sp.naziv}}</option>
+        }
+    </select>
+  
+    <div class="nedelja-navigacija">
+        <button (click)="danas()">Danas</button>
+        <button (click)="prethodnaNedelja()">&lt;</button>
+        <button (click)="sledecaNedelja()">&gt;</button>
+        <span>{{dani[0] | date:'dd.MM.'}} - {{dani[6] | date:'dd.MM.yyyy'}}</span>
+    </div>
+</div>
+
+<div class="kalendar-mreza">
+    <div class="cell header">Vreme</div>
+    @for (dan of dani; track $index) {
+        <div class="celija header">{{dan | date:'EEE dd.MM.'}}</div>
+    }
+
+    @for (sat of sati; track $index) {
+        <div class="celija vreme-oznaka">{{sat}}</div>
+        @for (dan of dani; track $index) {
+            <div class="celija" [attr.data-dan]="$index"  [attr.data-sat]="sat"></div>
+        }
+    }
+
+    <div class="rezervacije">
+        @for (rez of rezervacije; track rez.id) {
+            <div class="rezervacija" 
+                cdkDrag
+                (cdkDragMoved)="pomeri($event, rez)"
+                (cdkDragEnded)="zavrsi($event, rez)"
+                [style.left.px]="pozicijaDana(rez)"
+                [style.top.px]="pozicijaSata(rez)"
+                [style.height.px]="visinaRezervacije(rez)">
+                Rezervacija <br> {{rez.od}} - {{rez.do}} 
+            </div>
+        }
+    </div>
+</div>
+
+<div class="legenda">
+    <span class="legenda-stavka slobodno"></span> Slobodno
+    <span class="legenda-stavka rezervisano"></span> Rezervisano
+    <span class="legenda-stavka trening"></span> Trening
+  </div>

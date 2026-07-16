@@ -47,6 +47,7 @@ export class KalendarSportista implements OnChanges {
   }
 
   ucitajNedelju(): void {
+    this.generisiSate()
     this.rezervacijaServis.ucitajNedelju(this.objekat.PIB, this.prostor.naziv, this.nedeljaPomeraj).subscribe(data => {
       this.dani = data.dani
       this.kalendarMapa.clear()

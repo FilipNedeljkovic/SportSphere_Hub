@@ -35,4 +35,14 @@ export class RezervacijaServis {
   postaviStatus(rez: Rezervacija, status: Rezervacija["status"]){
     return this.http.post<boolean>(`${this.url}/postaviStatus`, {id_rezervacije: rez.id, status: status})
   }
+
+  dohvatiZaNedelju(pib: Number, naziv_prostora: string, nedelja_pomeraj: Number){
+    return this.http.post<{dani: string[], rezervacije: Rezervacija[]}>(`${this.url}/ucitajNedelju`, 
+      {pib: pib, naziv_prostora: naziv_prostora, nedelja_pomeraj: nedelja_pomeraj})
+  }
+
+  promeniVreme(id_rezervacije: string, pocetak: Date, kraj: Date){
+    return this.http.post<boolean>(`${this.url}/promeniVreme`, 
+      {id_rezervacije: id_rezervacije, pocetak: pocetak, kraj: kraj})
+  }
 }
