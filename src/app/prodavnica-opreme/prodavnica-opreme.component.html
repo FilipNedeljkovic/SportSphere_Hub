@@ -1,9 +1,13 @@
-<select [(ngModel)]="sport">
+<select [(ngModel)]="indeks" (change)="pretrazi(true)">
+    @for (obj of objekti; track $index) {
+        <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
+    }
+</select>
+<select [(ngModel)]="sport" (change)="pretrazi()">
     @for (sp of sportovi; track $index) {
         <option value="{{sp}}">{{sp}}</option>
     }
 </select>
-<button (click)="pretrazi()">Potrvrdi</button>
 @for (op of oprema; track $index) {
     <div>
         <img src="{{op.slika}}" alt="">

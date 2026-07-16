@@ -1,0 +1,195 @@
+Nova promocija:
+<form>
+    <select [(ngModel)]="indeks">
+        @for (obj of objekti; track $index) {
+            <option value="{{$index}}">{{obj.naziv}}</option>
+        }
+    </select> <br>
+    <table>
+        <tr>
+            <td>Naziv promocije:</td>
+            <td><input type="text" [(ngModel)]="naziv_promocije"></td>
+        </tr>
+        <tr>
+            <td>Period trajanja:</td>
+            <td><input type="date" [(ngModel)]="pocetak">
+                <input type="date" [(ngModel)]="kraj"></td>
+        </tr>
+        <tr>
+            <td>Sport:</td>
+            <td><select [(ngModel)]="sport_promocija">
+                    @for (sport of sportovi; track $index) {
+                        <option value="{{sport}}">{{sport}}</option>
+                    }
+                </select></td>
+        </tr>
+        <tr>
+            <td>Tip popusta:</td>
+            <td><select [(ngModel)]="tip_popusta">
+                    <option value="fiksni">fiksni</option>
+                    <option value="procenat">procenat</option>
+                </select></td>
+        </tr>
+        <tr>
+            <td>Vrednost popusta:</td>
+            <td><input type="text" [(ngModel)]="vrednost"> 
+                @if (tip_popusta == "fiksni") {%} @else {RSD}</td>
+        </tr>
+    </table>
+    <button (click)="noviPopust()">Potvrdi</button>
+    {{poruka}}
+</form>
+<hr>
+Pregled promocija:
+<select [(ngModel)]="indeks2">
+    @for (pr of promocije; track $index) {
+        <option value="{{$index}}">{{pr.naziv}}</option>
+    }
+</select> <br>
+{{promocije[indeks2].naziv}}
+<table>
+    <tr>
+        <td>Tip promocije: </td>
+        @if (uredi == "tip") {
+            <td><select [(ngModel)]="novaVrednost">
+                    <option value="fiksni">fiksni</option>
+                    <option value="procenat">procenat</option>
+                </select></td>
+            <td><button (click)="postavi('tip')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].tip}}</td>
+            <td><button (click)="uredi = 'tip'">Uredi</button></td>
+        }
+    </tr>
+    <tr>
+        <td>Početak promocije: </td>
+        @if (uredi == "pocetak") {
+            <td><input type="date" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('pocetak')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'pocetak'">Uredi</button></td>
+        }
+    </tr>
+    <tr>
+        <td>Kraj: </td>
+        @if (uredi == "kraj") {
+            <td><input type="date" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('kraj')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'kraj'">Uredi</button></td>
+        }
+    </tr>
+    <tr>
+        <td>Sport: </td>
+        @if (uredi == "sport") {
+            <td><select [(ngModel)]="novaVrednost">
+                    @for (sport of sportovi; track $index) {
+                        <option value="{{sport}}">{{sport}}</option>
+                    }
+                </select></td>
+            <td><button (click)="postavi('sport')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'sport'">Uredi</button></td>
+        }
+    </tr>
+    <tr>
+        <td>Vrednost: </td>
+        @if (uredi == "vrednost") {
+            <td><input type="date" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postavi('popust')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'vrednost'">Uredi</button></td>
+        }
+    </tr>
+</table>
+{{porukaUrediPr}} 
+<hr>
+Nova oprema: 
+<form>
+    <select [(ngModel)]="indeks3">
+        @for (obj of objekti; track $index) {
+            <option value="{{$index}}">{{obj.naziv}}</option>
+        }
+    </select> <br>
+    <table>
+        <tr>
+            <td>Naziv opreme:</td>
+            <td><input type="text" [(ngModel)]="naziv_opreme"></td>
+        </tr>
+        <tr>
+            <td>Sport:</td>
+            <td><select [(ngModel)]="sport_oprema">
+                    @for (sport of sportovi; track $index) {
+                        <option value="{{sport}}">{{sport}}</option>
+                    }
+                </select></td>
+        </tr>
+        <tr>
+            <td>Cena:</td>
+            <td><input type="text" [(ngModel)]="cena">RSD</td>
+        </tr>
+        <tr>
+            <td>Stanje:</td>
+            <td><input type="text" [(ngModel)]="stanje"></td>
+        </tr>
+        <tr>
+            <td>Slika:</td>
+            <td><input type="file" (change)="nova_slika($event)"></td>
+        </tr>
+    </table>
+    <button (click)="novaOprema()">Potvrdi</button>
+    {{porukaNovaOp}}
+</form>
+<hr>
+Katalog: <br>
+<select [(ngModel)]="indeks4">
+    @for (pr of promocije; track $index) {
+        <option value="{{$index}}">{{pr.naziv}}</option>
+    }
+</select> <br>
+{{oprema[indeks4].naziv}}
+<table>
+    <tr>
+        <td>Cena: </td>
+        @if (uredi == "cena") {
+            <td><input type="date" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postaviOprema('cena')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'cena'">Uredi</button></td>
+        }
+        <td>Zalihe: </td>
+        @if (uredi == "stanje") {
+            <td><input type="date" [(ngModel)]="novaVrednost"></td>
+            <td><button (click)="postaviOprema('stanje')">Potvrdi</button></td>
+        }
+        @else {
+            <td>{{promocije[indeks2].pocetak}}</td>
+            <td><button (click)="uredi = 'cena'">Uredi</button></td>
+        }
+    </tr>
+</table>
+{{porukaUrediO}}
+<hr>
+Narudžbine:
+<table>
+    @for (por of porudzbine; track $index) {
+        <tr>
+            <td>{{por.narucilac}}</td>
+            <td>{{formatiraj(por)}}</td>
+            <td>{{suma(por)}}</td>
+        </tr>
+        <button (click)="postaviStatus(por, 'otkazano')">Odbij</button>
+        <button (click)="postaviStatus(por, 'preuzeto')">Preuzeta</button>
+    }
+</table>

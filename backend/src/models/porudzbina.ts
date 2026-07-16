@@ -9,7 +9,8 @@ let PorudzbinaSchema = new Schema({
     },
     oprema: [{naziv: String, kolicina: Number, cena: Number}],
     status: String,
-    narucilac: String
+    narucilac: String,
+    pib_objekta: Number
 })
 
 export default mongoose.model("PorudzbinaModel", PorudzbinaSchema, "porudzbine")

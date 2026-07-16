@@ -67,7 +67,6 @@ export class PocetnaStrana implements OnInit {
         dostupni_prostori: {$elemMatch: {sport: this.sport, tip: this.tip_terena}}})
       .subscribe(data => data.forEach(objekat => {
         objekat.dostupni_prostori.forEach(prostor => {
-          prostor.objekat = objekat
           this.prostori.push(prostor)
         })
       }))
@@ -79,14 +78,14 @@ export class PocetnaStrana implements OnInit {
         this.sortiranje.naziv = !this.sortiranje.naziv
         this.prostori.sort(
           (a, b) => this.sortiranje.naziv ? 
-            a.objekat.naziv.localeCompare(b.objekat.naziv) : b.objekat.naziv.localeCompare(a.objekat.naziv))
+            a.objekat.localeCompare(b.objekat) : b.objekat.localeCompare(a.objekat))
         break
       }
       case "grad": {
         this.sortiranje.grad = !this.sortiranje.grad
         this.prostori.sort(
           (a, b) => this.sortiranje.grad ? 
-            a.objekat.grad.localeCompare(b.objekat.grad) : b.objekat.grad.localeCompare(a.objekat.grad))
+            a.grad.localeCompare(b.grad) : b.objekat.localeCompare(a.grad))
         break
       }
       case "sport": {

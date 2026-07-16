@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { Korisnik } from '../models/korisnik';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,7 @@ import { Objekat } from '../models/objekat';
 })
 export class ProfilZaposleni implements OnInit {
   korisnik!: Korisnik
-  objekti: Objekat[] = []
+  @Input({required: true}) objekti: Objekat[] = []
   
   uredi = {
     ime: false,

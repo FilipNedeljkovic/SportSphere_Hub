@@ -29,12 +29,9 @@
         <div>
             {{promocija.naziv}} <br>
             {{promocija.objekat}} <br>
+            {{promocija.sport}} <br>
             {{promocija.pocetak}} - {{promocija.kraj}} <br>
-            popust: @if (promocija.popust_fiksni > 0) {
-                        {{promocija.popust_fiksni}} RSD
-                    } @else {
-                    {{promocija.popust_procenat}} % 
-                    }
+            popust: {{promocija.popust}} @if (promocija.tip == "fiksni") {RSD} @else {%}
         </div>
     }
 
@@ -67,8 +64,8 @@
         </tr>
         @for (pr of prostori; track $index) {
             <tr>
-                <td>{{pr.objekat.naziv}}</td>
-                <td>{{pr.objekat.grad}}</td>
+                <td>{{pr.objekat}}</td>
+                <td>{{pr.grad}}</td>
                 <td>{{pr.sport}}</td>
                 <td>{{pr.tip}}</td>
             </tr>

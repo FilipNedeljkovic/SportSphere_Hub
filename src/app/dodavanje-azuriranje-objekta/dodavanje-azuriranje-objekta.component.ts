@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Objekat } from '../models/objekat';
 import { ObjekatServis } from '../services/objekat-servis.service';
@@ -13,6 +13,7 @@ import { SportskiProstor } from '../models/sportski_prostor';
 })
 export class DodavanjeAzuriranjeObjekta implements OnInit {
   korisnik!: Korisnik
+  @Input({required: true}) objekti: Objekat[] = []
 
   naziv_objekta = ""
   grad = ""
@@ -30,7 +31,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   poruka = ""
 
   indeks = 0
-  objekti: Objekat[] = []
   json_fajl!: File
 
   naziv_terena = ""
@@ -46,8 +46,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
-    const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
-    this.objekatServis.dohvati({PIB: {$in: pibovi}}).subscribe(data => this.objekti = data)
     this.generisiSate()
   }
 

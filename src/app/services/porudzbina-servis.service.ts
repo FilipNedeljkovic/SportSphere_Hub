@@ -18,6 +18,14 @@ export class PorudzbinaServis {
   } 
 
   otkazi(id_porudzbine: string){
-    return this.http.post<boolean>(`${this.url}/dohvati`, {id_porudzbine: id_porudzbine})
+    return this.http.post<boolean>(`${this.url}/otkazi`, {id_porudzbine: id_porudzbine})
   } 
+
+  dohvatiZaObjekte(pibovi: number[]){
+    return this.http.post<Porudzbina[]>(`${this.url}/dohvatiZaObjekte`, {pibovi: pibovi})
+  } 
+
+  postaviStatus(id_porudzbine: string, status: Porudzbina["status"]){
+    return this.http.post<boolean>(`${this.url}/postaviStatus`, {id_porudzbine: id_porudzbine, status: status})
+  }
 }

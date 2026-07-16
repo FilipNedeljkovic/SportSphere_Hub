@@ -1,9 +1,11 @@
 export class Promocija {
+    id = ""
     naziv = ""
     objekat = ""
-    mb_objekta = 0
+    pib_objekta = 0
+    sport = ""
     pocetak = new Date()
     kraj = new Date()
-    popust_procenat = 0
-    popust_fiksni = 0
+    popust = 0
+    tip: "fiksni" | "procenat" = "fiksni"
 }

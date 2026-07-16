@@ -3,13 +3,18 @@ import mongoose from "mongoose";
 const Schema = mongoose.Schema
 
 let PromocijaSchema = new Schema({
+    id: {
+        type: String,
+        unique: true
+    },
     naziv: String,
     objekat: String,
-    mb_objekta: Number,
+    pib_objekta: Number,
+    sport: String,
     pocetak: Date,
     kraj: Date,
-    popust_procenat: Number,
-    popust_fiksni: Number
+    tip: String,
+    popust: Number
 })
 
 export default mongoose.model("PromocijaModel", PromocijaSchema, "promocije")

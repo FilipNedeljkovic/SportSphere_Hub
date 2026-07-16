@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { Korisnik } from '../models/korisnik';
 import { Rezervacija } from '../models/rezervacija';
 import { Trening } from '../models/trening';
@@ -15,10 +15,10 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
   styleUrl: './rezervacije-treninzi.component.css',
 })
 export class RezervacijeTreninzi implements OnInit {
+  @Input({required: true}) objekti: Objekat[] = []
   korisnik!: Korisnik
   rezervacije: Rezervacija[] = []
   treninzi: Trening[] = []
-  objekti: Objekat[] = []
 
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
@@ -28,11 +28,8 @@ export class RezervacijeTreninzi implements OnInit {
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
     const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
-    this.objekatServis.dohvati({PIB: {$in: pibovi}}).subscribe(data => {
-      this.objekti = data
-      this.rezervacijaServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.rezervacije = data2)
-      this.treningServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.treninzi = data2)
-    })
+    this.rezervacijaServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.rezervacije = data2)
+    this.treningServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.treninzi = data2)
   }
 
   proslo10Tr(tr: Trening){

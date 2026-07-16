@@ -6,6 +6,7 @@ import { OpremaServis } from '../services/oprema-servis.service';
 import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { Korisnik } from '../models/korisnik';
+import { Objekat } from '../models/objekat';
 
 @Component({
   selector: 'app-prodavnica-opreme',
@@ -17,8 +18,10 @@ export class ProdavnicaOpreme implements OnInit {
   korisnik = new Korisnik
   sportovi: string[] = []
   sport = ""
+  indeks = 0
   oprema: Oprema[] = []
   slikeUrl: string[] = []
+  objekti: Objekat[] = []
 
   korpa!: Porudzbina
   prikaziKorpu = false
@@ -34,6 +37,7 @@ export class ProdavnicaOpreme implements OnInit {
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
     this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.sportovi = data)
+    this.objekatServis.dohvati().subscribe(data => this.objekti = data)
     this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
       this.sve_porudzbine = data
       data.forEach(el => {
@@ -44,9 +48,13 @@ export class ProdavnicaOpreme implements OnInit {
     })
   }
 
-  pretrazi(){
+  pretrazi(resetuj = false){
+    if (resetuj) {
+      this.korpa.oprema = []
+    }
+
     if (this.sport != "") {
-      this.opremaServis.pretrazi(this.sport).subscribe(data => {this.oprema = data
+      this.opremaServis.pretrazi(this.objekti[this.indeks].PIB, this.sport).subscribe(data => {this.oprema = data
         data.forEach(el => {
           this.slikeUrl.push(URL.createObjectURL(el.slika!))
         });
@@ -96,6 +104,7 @@ export class ProdavnicaOpreme implements OnInit {
     if (this.korpa.oprema.length == 0)
       return
 
+    this.korpa.pib_objekta = this.objekti[this.indeks].PIB
     this.porudzbinaServis.nova(this.korpa).subscribe(uspeh => {
       if (!uspeh) {
         this.poruka = "Greška prilikom naručivanja"

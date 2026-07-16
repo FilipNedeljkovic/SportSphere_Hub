@@ -3,17 +3,21 @@
     <span (click)="prikaz = 'Profil'">Profil</span>
     <span (click)="prikaz = 'Dodavanje i ažuriranje objekta'">Dodavanje i ažuriranje objekta</span>
     <span (click)="prikaz = 'Rezervacije i treninzi'">Rezervacije i treninzi</span>
+    <span (click)="prikaz = 'Promocije i oprema'">Promocije i oprema</span>
 </header>
 <div>
     @switch (prikaz) {
         @case ("Profil") {
-            <app-profil-zaposleni></app-profil-zaposleni>
+            <app-profil-zaposleni [objekti]="objekti"></app-profil-zaposleni>
         }
         @case ("Dodavanje i ažuriranje objekta") {
-            <app-dodavanje-azuriranje-objekta></app-dodavanje-azuriranje-objekta>
+            <app-dodavanje-azuriranje-objekta [objekti]="objekti"></app-dodavanje-azuriranje-objekta>
         }
         @case ("Rezervacije i treninzi") {
-            <app-rezervacije-treninzi></app-rezervacije-treninzi>
+            <app-rezervacije-treninzi [objekti]="objekti"></app-rezervacije-treninzi>
+        }
+        @case ("Promocije i oprema") {
+            <app-promocije-oprema [objekti]="objekti"></app-promocije-oprema>
         }
         @default {}
     }

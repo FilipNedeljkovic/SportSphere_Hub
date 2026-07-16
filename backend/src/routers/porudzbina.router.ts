@@ -9,4 +9,8 @@ porudzbinaRouter.route("/dohvati").post((req, res) => {new PorudzbinaController(
 
 porudzbinaRouter.route("/otkazi").post((req, res) => {new PorudzbinaController().otkazi(req, res)})
 
+porudzbinaRouter.route("/dohvatiZaObjekte").post((req, res) => {new PorudzbinaController().dohvatiZaObjekte(req, res)})
+
+porudzbinaRouter.route("/postaviStatus").post((req, res) => {new PorudzbinaController().postaviStatus(req, res)})
+
 export default porudzbinaRouter
