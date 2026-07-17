@@ -5,6 +5,7 @@
     <span (click)="prikaz = 'Rezervacije i treninzi'">Rezervacije i treninzi</span>
     <span (click)="prikaz = 'Promocije i oprema'">Promocije i oprema</span>
     <span (click)="prikaz = 'Interaktivni kalendar'">Interaktivni kalendar</span>
+    <span (click)="prikaz = 'Izveštaji'">Izveštaji</span>
 </header>
 <div>
     @switch (prikaz) {
@@ -22,6 +23,9 @@
         }
         @case ("Interaktivni kalendar") {
             <app-kalendar-zaposleni [objekti]="objekti"></app-kalendar-zaposleni>
+        }
+        @case ("Izveštaji") {
+            <app-izvestaji [objekti]="objekti"></app-izvestaji>
         }
         @default {}
     }

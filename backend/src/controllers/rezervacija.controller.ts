@@ -111,4 +111,13 @@ export class RezervacijaController {
             .then(rez => res.json(true))
             .catch(err => {console.log(err); res.json(false)})
     }
+
+    odradjeneZaMesec = (req: express.Request, res: express.Response) => {
+        const sada = new Date()
+        const prvi = new Date(sada.getFullYear(), sada.getMonth() - req.body.mesec_pomeraj, 1) 
+        const zadnji = new Date(sada.getFullYear(), sada.getMonth() - req.body.mesec_pomeraj + 1, 1) 
+        RezervacijaModel.find({pib: req.body.pib, status: "odrzana", od: {$gte: prvi, $lt: zadnji}})
+            .then(rezervacije => res.json(rezervacije))
+            .catch(err => {console.log(err); res.json(null)})
+    }
 }

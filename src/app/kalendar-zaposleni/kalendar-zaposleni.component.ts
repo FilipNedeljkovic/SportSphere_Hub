@@ -13,7 +13,7 @@ import { DragDropModule, CdkDragMove, CdkDragEnd } from '@angular/cdk/drag-drop'
   styleUrl: './kalendar-zaposleni.component.css',
 })
 export class KalendarZaposleni {
-  @Input({required: true}) objekti: Objekat[] = []
+  @Input({required: true}) objekti!: Objekat[]
   rezervacije: Rezervacija[] = []
 
   daniOznake: string[] = ['PON', 'UTO', 'SRE', 'CET', 'PET', 'SUB', 'NED']

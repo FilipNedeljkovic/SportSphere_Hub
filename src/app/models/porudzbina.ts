@@ -4,4 +4,5 @@ export class Porudzbina {
     status: "naruceno" | "preuzeto" | "otkazano" = "naruceno"
     narucilac = "" 
     pib_objekta = 0
+    datum_narucivanja = new Date()
 }

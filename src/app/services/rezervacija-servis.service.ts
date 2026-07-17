@@ -45,4 +45,8 @@ export class RezervacijaServis {
     return this.http.post<boolean>(`${this.url}/promeniVreme`, 
       {id_rezervacije: id_rezervacije, pocetak: pocetak, kraj: kraj})
   }
+
+  odradjeneZaMesec(pib: number, mesec_pomeraj: number){
+    return this.http.post<Rezervacija[]>(`${this.url}/odradjeneZaMesec`, {pib: pib, mesec_pomeraj: mesec_pomeraj})
+  }
 }

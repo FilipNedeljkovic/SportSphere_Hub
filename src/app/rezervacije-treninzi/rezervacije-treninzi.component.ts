@@ -15,7 +15,7 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
   styleUrl: './rezervacije-treninzi.component.css',
 })
 export class RezervacijeTreninzi implements OnInit {
-  @Input({required: true}) objekti: Objekat[] = []
+  @Input({required: true}) objekti!: Objekat[]
   korisnik!: Korisnik
   rezervacije: Rezervacija[] = []
   treninzi: Trening[] = []

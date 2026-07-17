@@ -14,7 +14,7 @@ import { Objekat } from '../models/objekat';
 })
 export class ProfilZaposleni implements OnInit {
   korisnik!: Korisnik
-  @Input({required: true}) objekti: Objekat[] = []
+  @Input({required: true}) objekti!: Objekat[]
   
   uredi = {
     ime: false,

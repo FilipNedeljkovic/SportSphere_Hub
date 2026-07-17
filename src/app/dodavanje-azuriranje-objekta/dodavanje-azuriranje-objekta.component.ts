@@ -13,7 +13,7 @@ import { SportskiProstor } from '../models/sportski_prostor';
 })
 export class DodavanjeAzuriranjeObjekta implements OnInit {
   korisnik!: Korisnik
-  @Input({required: true}) objekti: Objekat[] = []
+  @Input({required: true}) objekti!: Objekat[]
 
   naziv_objekta = ""
   grad = ""

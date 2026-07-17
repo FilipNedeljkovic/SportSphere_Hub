@@ -13,4 +13,6 @@ porudzbinaRouter.route("/dohvatiZaObjekte").post((req, res) => {new PorudzbinaCo
 
 porudzbinaRouter.route("/postaviStatus").post((req, res) => {new PorudzbinaController().postaviStatus(req, res)})
 
+porudzbinaRouter.route("/preuzeteZaMesec").post((req, res) => {new PorudzbinaController().preuzeteZaMesec(req, res)})
+
 export default porudzbinaRouter

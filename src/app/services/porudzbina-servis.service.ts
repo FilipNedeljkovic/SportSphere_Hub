@@ -28,4 +28,8 @@ export class PorudzbinaServis {
   postaviStatus(id_porudzbine: string, status: Porudzbina["status"]){
     return this.http.post<boolean>(`${this.url}/postaviStatus`, {id_porudzbine: id_porudzbine, status: status})
   }
+
+  preuzeteZaMesec(pib: number, mesec_pomeraj: number){
+    return this.http.post<Porudzbina[]>(`${this.url}/preuzeteZaMesec`, {pib: pib, mesec_pomeraj: mesec_pomeraj})
+  }
 }

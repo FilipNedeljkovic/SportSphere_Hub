@@ -19,4 +19,6 @@ rezervacijaRouter.route("/dohvatiZaNedelju").post((req, res) => {new Rezervacija
 
 rezervacijaRouter.route("/promeniVreme").post((req, res) => {new RezervacijaController().promeniVreme(req, res)})
 
+rezervacijaRouter.route("/odradjeneZaMesec").post((req, res) => {new RezervacijaController().odradjeneZaMesec(req, res)})
+
 export default rezervacijaRouter

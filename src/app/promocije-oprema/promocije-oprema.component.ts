@@ -16,7 +16,7 @@ import { PorudzbinaServis } from '../services/porudzbina-servis.service';
   styleUrl: './promocije-oprema.component.css',
 })
 export class PromocijeOprema implements OnInit {
-  @Input({required: true}) objekti: Objekat[] = []
+  @Input({required: true}) objekti!: Objekat[]
   sportovi: string[] = []
   promocije: Promocija[] = []
   oprema: Oprema[] = []

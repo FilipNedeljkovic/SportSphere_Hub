@@ -1,0 +1,16 @@
+<select [(ngModel)]="indeks">
+    @for (obj of objekti; track $index) {
+        <option value="{{$index}}">{{obj.naziv}}</option>
+    }
+</select>
+<select [(ngModel)]="pomeraj">
+    @for (m of meseci; track $index) {
+        <option value="{{m.pomeraj}}">{{m.vrednost | date: 'MM.yyyy'}}</option>
+    }
+</select>
+<select [(ngModel)]="tip_izvestaja">
+    <option value="popunjenost">Izveštaj o popunjenosti terena </option>
+    <option value="promet">Izveštaj o prometu opreme </option>
+</select>
+<button (click)="generisiPdf()">Generiši izveštaj</button> <br>
+<iframe [src]="pdfUrl" width="100%" height="700px"></iframe>

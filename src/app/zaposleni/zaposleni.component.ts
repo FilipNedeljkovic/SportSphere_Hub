@@ -8,17 +8,18 @@ import { Korisnik } from '../models/korisnik';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Router } from '@angular/router';
 import { KalendarZaposleni } from '../kalendar-zaposleni/kalendar-zaposleni.component';
+import { Izvestaji } from '../izvestaji/izvestaji.component';
 
 @Component({
   selector: 'app-zaposleni',
   imports: [ProfilZaposleni, DodavanjeAzuriranjeObjekta, RezervacijeTreninzi, 
-      PromocijeOprema, KalendarZaposleni],
+      PromocijeOprema, KalendarZaposleni, Izvestaji],
   templateUrl: './zaposleni.component.html',
   styleUrl: './zaposleni.component.css',
 })
 export class Zaposleni implements OnInit {
   prikaz: "Profil" | "Dodavanje i ažuriranje objekta" | "Rezervacije i treninzi" 
-      | "Promocije i oprema" | "Interaktivni kalendar" = "Profil"
+      | "Promocije i oprema" | "Interaktivni kalendar" | "Izveštaji" = "Profil"
   objekti: Objekat[] = []
   korisnik!: Korisnik
 
