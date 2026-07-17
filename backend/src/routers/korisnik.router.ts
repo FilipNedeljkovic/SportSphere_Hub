@@ -23,4 +23,8 @@ korisnikRouter.route("/uvecajBrOcena").post((req, res) => {new KorisnikControlle
 
 korisnikRouter.route("/uvecajBrPropusta").post((req, res) => {new KorisnikController().uvecajBrPropusta(req, res)})
 
+korisnikRouter.route("/dohvati").post((req, res) => {new KorisnikController().dohvati(req, res)})
+
+korisnikRouter.route("/obrisi").post((req, res) => {new KorisnikController().obrisi(req, res)})
+
 export default korisnikRouter

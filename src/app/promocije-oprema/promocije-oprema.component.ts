@@ -8,6 +8,7 @@ import { Oprema } from '../models/oprema';
 import { OpremaServis } from '../services/oprema-servis.service';
 import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-promocije-oprema',
@@ -52,9 +53,10 @@ export class PromocijeOprema implements OnInit {
   private opremaServis = inject(OpremaServis)
   private objekatServis = inject(ObjekatServis)
   private porudzbinaServis = inject(PorudzbinaServis)
+  private podaciServis = inject(PodaciServis)
 
   ngOnInit(): void {
-    this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.sportovi = data)
+    this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     const pibovi = this.objekti.map(obj => obj.PIB)
     this.promocijaServis.dohvatiZaObjekte(pibovi).subscribe(data => this.promocije = data)
     this.opremaServis.dohvatiZaObjekte(pibovi).subscribe(data => this.oprema = data)

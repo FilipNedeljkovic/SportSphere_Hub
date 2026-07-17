@@ -18,6 +18,12 @@ export class ObjekatController {
             .catch(err => {console.log(err); res.json(null)})
     }
 
+    dohvatiNove = (req: express.Request, res: express.Response) => {
+        ObjekatModel.find({status: "nov"})
+            .then(objekti => res.json(objekti))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
     dohvatiAtribut = (req: express.Request, res: express.Response) => {
         ObjekatModel.distinct(req.body.atribut, {status: "odobren"})
             .then(niz => res.json(niz))
@@ -113,5 +119,11 @@ export class ObjekatController {
                     .catch(err => {console.log(err); res.json(false)})
             })
             .catch(err => {console.log(err); res.json(false)})
+    }
+
+    postavi = (req: express.Request, res: express.Response) => {
+        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$set: req.body.atributi})
+            .then(obj => res.json(obj))
+            .catch(err => {console.log(err); res.json(null)})
     }
 }

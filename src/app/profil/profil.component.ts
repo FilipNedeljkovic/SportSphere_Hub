@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { Trening } from '../models/trening';
 import { TreningServis } from '../services/trening-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-profil',
@@ -40,11 +41,12 @@ export class Profil {
   private objekatServis = inject(ObjekatServis)
   private treningServis = inject(TreningServis)
   private rezervacijaServis = inject(RezervacijaServis)
-  
+  private podaciServis = inject(PodaciServis)
+
   ngOnInit(): void {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
-      this.objekatServis.dohvatiAtribut("dostupni_sportovi.sport").subscribe(data => this.dostupni_sportovi = data)
+      this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
       this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.treninzi = data)
       this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.rezervacije = data)
     }

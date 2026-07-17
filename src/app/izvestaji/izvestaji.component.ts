@@ -95,9 +95,10 @@ export class Izvestaji implements OnInit {
         const d = new Date()
         d.setMonth(d.getMonth() - this.pomeraj)
 
-        const podaci: {naziv: string, sport: string, kolicina: string, zarada: string}[] = [] 
-        for (const p of podaci) {
-          podaci.push(p)
+        const podaci: {naziv: string, sport: string, kolicina: number, zarada: number}[] = [] 
+        for (const p of promet) {
+          const kljuc = p[0].split('|')
+          podaci.push({naziv: kljuc[1], sport: kljuc[0], kolicina: p[1].kolicina, zarada: p[1].zarada})
         }
 
         const pdf = new jsPDF()

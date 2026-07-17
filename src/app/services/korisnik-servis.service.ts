@@ -49,4 +49,12 @@ export class KorisnikServis {
   uvecajBrPropusta(kor_ime: string, pib: number){
     return this.http.post<boolean>(`${this.url}/uvecajBrPropusta`, {korisnicko_ime: kor_ime, pib: pib})
   }
+
+  dohvati(status: Korisnik["status"]){
+    return this.http.post<Korisnik[]>(`${this.url}/dohvati`, {status: status})
+  }
+
+  obrisi(kor_ime: string){
+    return this.http.post<Korisnik[]>(`${this.url}/obrisi`, {korisnicko_ime: kor_ime})
+  }
 }

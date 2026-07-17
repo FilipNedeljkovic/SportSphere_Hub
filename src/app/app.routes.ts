@@ -6,6 +6,7 @@ import { NovaLozinka } from './nova-lozinka/nova-lozinka.component';
 import { Detalji } from './detalji/detalji.component';
 import { Sportista } from './sportista/sportista.component';
 import { Zaposleni } from './zaposleni/zaposleni.component';
+import { AdminStrana } from './admin-strana/admin-strana.component';
 
 export const routes: Routes = [
     {path: "", component: PocetnaStrana},
@@ -15,4 +16,5 @@ export const routes: Routes = [
     {path: "detalji", component: Detalji},
     {path: "sportista", component: Sportista},
     {path: "zaposleni", component: Zaposleni},
+    {path: "admin-xQ7v6-59hFs", component: AdminStrana}
 ];

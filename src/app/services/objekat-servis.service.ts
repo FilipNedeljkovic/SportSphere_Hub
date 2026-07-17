@@ -10,7 +10,7 @@ import { SportskiProstor } from '../models/sportski_prostor';
 })
 export class ObjekatServis {
   private http = inject(HttpClient)
-  url = "http://localhost:4000/objekat"
+  url = "http://localhost:4000/objekti"
 
   brojObjekata(){
     return this.http.get<number>(`${this.url}/brObj`)
@@ -19,6 +19,10 @@ export class ObjekatServis {
   dohvati(filter?: any, projekcija?: any, sortiraj?: any, broj?: number){
     return this.http.post<Objekat[]>(`${this.url}/dohvati`, 
       {filter: filter, projekcija: projekcija, sortiraj: sortiraj, broj: broj})
+  }
+
+  dohvatiNove(){
+    return this.http.get<Objekat[]>(`${this.url}/dohvatiAtribut`)
   }
 
   dohvatiAtribut(atr: string){
@@ -48,5 +52,9 @@ export class ObjekatServis {
 
   dodajProstor(pib: number, sp: SportskiProstor){
     return this.http.post<boolean>(`${this.url}/dodajProstor`, {pib: pib, sportski_prostor: sp})
+  }
+
+  postavi(pib: number, atributi: any){
+    return this.http.post<Objekat>(`${this.url}/postavi`, {pib: pib, atributi: atributi})
   }
 }

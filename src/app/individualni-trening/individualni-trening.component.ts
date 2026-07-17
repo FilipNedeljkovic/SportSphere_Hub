@@ -7,6 +7,7 @@ import { Trener } from '../models/trener';
 import { Trening } from '../models/trening';
 import { TreningServis } from '../services/trening-servis.service';
 import { Korisnik } from '../models/korisnik';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-individualni-trening',
@@ -33,9 +34,10 @@ export class IndividualniTrening implements OnInit {
   private objekatServis = inject(ObjekatServis)
   private trenerServis = inject(TrenerServis)
   private treningServis = inject(TreningServis)
+  private podaciServis = inject(PodaciServis)
 
   ngOnInit(): void {
-    this.objekatServis.dohvatiAtribut("dostupni_tereni.sport").subscribe(data => this.sportovi = data)
+    this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
   }
 

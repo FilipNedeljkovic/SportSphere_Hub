@@ -7,6 +7,7 @@ import { toPng } from '@dicebear/converter';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { Korisnik } from '../models/korisnik';
 import { ObjekatServis } from '../services/objekat-servis.service';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-registracija',
@@ -40,10 +41,11 @@ export class Registracija implements OnInit{
 
   private korisnikServis = inject(KorisnikServis)
   private objekatServis = inject(ObjekatServis)
+  private podaciServis = inject(PodaciServis)
   private router = inject(Router)
 
   ngOnInit(): void {
-    this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.dostupni_sportovi = data)
+    this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
   }
 
   selektovan(dogadjaj: Event){
@@ -103,13 +105,13 @@ export class Registracija implements OnInit{
       kor.tip = this.zaposleni? "zaposleni" : "sportista"  
 
       if (this.zaposleni) {
-        kor.objekti.push({
+        kor.objekti = [{
           naziv: this.naziv_objekta,
           adresa: this.adresa,
           grad: this.grad,
           maticni_broj: this.mb,
           PIB: Number.parseInt(this.pib)
-        })
+        }]
       }
       
       this.korisnikServis.registracija(kor, this.lozinka).subscribe(uspeh => {

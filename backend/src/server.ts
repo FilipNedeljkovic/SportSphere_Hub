@@ -10,6 +10,7 @@ import treningRouter from './routers/trening.router.js'
 import porudzbinaRouter from './routers/porudzbina.router.js'
 import opremaRouter from './routers/oprema.router.js'
 import rezervacijaRouter from './routers/rezervacija.router.js'
+import podaciRouter from './routers/podaci.router.js'
 
 const app = express()
 app.use(cors())
@@ -28,6 +29,7 @@ app.use("/treninzi", treningRouter)
 app.use("/porudzbine", porudzbinaRouter)
 app.use("/oprema", opremaRouter)
 app.use("/rezervacije", rezervacijaRouter)
+app.use("/podaci", podaciRouter)
 
 //app.get('/', (req, res)=> {res.send("Hello world!")})
 app.listen(4000, ()=>console.log("Express running on port 4000!"))  

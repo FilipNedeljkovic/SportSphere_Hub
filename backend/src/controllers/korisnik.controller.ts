@@ -145,4 +145,16 @@ export class KorisnikController {
             })
             .catch(err => {console.log(err); res.json(false)})
     }
+
+    dohvati = (req: express.Request, res: express.Response) => {
+        KorisnikModel.find({status: req.body.status})
+            .then(korisnici => res.json(korisnici))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    obrisi = (req: express.Request, res: express.Response) => {
+        KorisnikModel.findOneAndDelete({korisnicko_ime: req.body.korisnicko_ime})
+            .then(kor => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
 }

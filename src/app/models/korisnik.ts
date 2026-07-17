@@ -8,7 +8,7 @@ export class Korisnik {
     email = ""
     profilna: File | null = null
     objekti?: {naziv: string, adresa: string, grad: string, maticni_broj: string, PIB: number}[] = []
-    status = ""
+    status: "cekanje" | "odobren" | "odbijen" = "cekanje"
     tip = ""
     sportovi: string[] = []
     odabrani_oglasi: {id: string, status: 'prihvacen' | 'odbijen' | 'novi'}[] = []

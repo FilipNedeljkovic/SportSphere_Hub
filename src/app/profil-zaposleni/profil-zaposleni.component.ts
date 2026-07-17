@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Objekat } from '../models/objekat';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-profil-zaposleni',
@@ -32,11 +33,12 @@ export class ProfilZaposleni implements OnInit {
   private router = inject(Router)
   private korisnikServis = inject(KorisnikServis)
   private objekatServis = inject(ObjekatServis)
+  private podaciServis = inject(PodaciServis)
 
   ngOnInit(): void {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
-      this.objekatServis.dohvatiAtribut("dostupni_sportovi.sport").subscribe(data => this.dostupni_sportovi = data)
+      this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
     }
     else {
       this.router.navigate([""])

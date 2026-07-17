@@ -7,6 +7,8 @@ objekatRouter.route("/brObj").post((req, res) => {new ObjekatController().brObj(
 
 objekatRouter.route("/dohvati").post((req, res) => {new ObjekatController().dohvati(req, res)})
 
+objekatRouter.route("/dohvatiNove").get((req, res) => {new ObjekatController().dohvatiNove(req, res)})
+
 objekatRouter.route("/dohvatiAtribut").post((req, res) => {new ObjekatController().dohvatiAtribut(req, res)})
 
 objekatRouter.route("/pretrazi").post((req, res) => {new ObjekatController().pretrazi(req, res)})
@@ -20,5 +22,7 @@ objekatRouter.route("/noviKomentar").post((req, res) => {new ObjekatController()
 objekatRouter.route("/novi").post((req, res) => {new ObjekatController().novi(req, res)})
 
 objekatRouter.route("/dodajProstor").post((req, res) => {new ObjekatController().dodajProstor(req, res)})
+
+objekatRouter.route("/postavi").post((req, res) => {new ObjekatController().postavi(req, res)})
 
 export default objekatRouter

@@ -7,6 +7,7 @@ import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { Korisnik } from '../models/korisnik';
 import { Objekat } from '../models/objekat';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-prodavnica-opreme',
@@ -33,10 +34,11 @@ export class ProdavnicaOpreme implements OnInit {
   private objekatServis = inject(ObjekatServis)
   private opremaServis = inject(OpremaServis)
   private porudzbinaServis = inject(PorudzbinaServis)
+  private podaciServis = inject(PodaciServis)
 
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
-    this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.sportovi = data)
+    this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     this.objekatServis.dohvati().subscribe(data => this.objekti = data)
     this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
       this.sve_porudzbine = data

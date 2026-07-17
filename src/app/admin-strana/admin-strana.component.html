@@ -1,0 +1,167 @@
+<header>
+    <b>SportSphere </b> 
+    <span (click)="prikaz = 'Pregled korisnika'">Pregled korisnika</span>
+    <span (click)="prikaz = 'Novi korisnici'">Novi korisnici</span>
+    <span (click)="prikaz = 'Novi objekti'">Sportski objekti</span>
+    <span (click)="prikaz = 'Treneri'">Treneri</span>
+    <span (click)="prikaz = 'Sportovi'">Sportovi</span>
+</header>
+<div>
+    @switch (prikaz) {
+        @case ("Pregled korisnika") {
+            <select [(ngModel)]="indeksKor">
+                @for (kor of aktivni_korisnici; track $index) {
+                    <option value="{{$index}}">{{kor.korisnicko_ime}}</option>
+                }
+            </select>
+
+            <table>
+                <tr>
+                    <td>Ime: </td>
+                    @if (uredi == "ime") {
+                        <td><input type="text" [(ngModel)]="novaVrednost"></td>
+                        <td><button (click)="postavi('ime')">Potvrdi</button></td>
+                    }
+                    @else {
+                        <td>{{aktivni_korisnici[indeksKor].ime}}</td>
+                        <td><button (click)="uredi ='ime'">Uredi</button></td>
+                    }
+                </tr>
+                <tr>
+                    <td>Prezime: </td>
+                    @if (uredi == 'prezime') {
+                        <td><input type="text" [(ngModel)]="novaVrednost"></td>
+                        <td><button (click)="postavi('prezime')">Potvrdi</button></td>
+                    }
+                    @else {
+                        <td>{{aktivni_korisnici[indeksKor].prezime}}</td>
+                        <td><button (click)="uredi = 'prezime'">Uredi</button></td>
+                    }
+                </tr>
+                <tr>
+                    <td>I-mejl: </td>
+                    @if (uredi == "email") {
+                        <td><input type="text" [(ngModel)]="novaVrednost"></td>
+                        <td><button (click)="postavi('email')">Potvrdi</button></td>
+                    }
+                    @else {
+                        <td>{{aktivni_korisnici[indeksKor].email}}</td>
+                        <td><button (click)="uredi = 'email'">Uredi</button></td>
+                    }
+                </tr>
+                <tr>
+                    <td>Telefon: </td>
+                    @if (uredi == "telefon") {
+                        <td><input type="text" [(ngModel)]="novaVrednost"></td>
+                        <td><button (click)="postavi('telefon')">Potvrdi</button></td>
+                    }
+                    @else {
+                        <td>{{aktivni_korisnici[indeksKor].telefon}}</td>
+                        <td><button (click)="uredi = 'telefon'">Uredi</button></td>
+                    }
+                </tr>
+                <tr>
+                    <td>Odabrani sportovi: </td>
+                    @if (uredi == "odabrani sportovi") {
+                        <td><select multiple [(ngModel)]="novaVrednost">
+                            @for (sport of sportovi; track $index) {
+                                <option value="{{sport}}">{{sport}}</option>
+                            }
+                            </select></td>
+                        <td><button (click)="postavi('sportovi')">Potvrdi</button></td>
+                    }
+                    @else {
+                        <td>{{aktivni_korisnici[indeksKor].sportovi.join(", ")}}</td>
+                        <td><button (click)="uredi = 'odabrani sportovi'">Uredi</button></td>
+                    }
+                </tr>
+            </table>
+            @if (uredi == 'profilna') {
+                <input type="file" (change)="selektovan($event)">
+                <button (click)="postavi('profilna')">Potvrdi</button>
+            }
+            @else {
+                <img [src]="aktivni_korisnici[indeksKor].profilna" alt="Profilna">
+                <button (click)="uredi = 'profilna'">Uredi</button>
+            }
+            <br> {{porukaUrediKor}} <br>
+            <button (click)="obrisiKorisnika()">Obriši korisnika</button>
+        }
+        @case ("Novi korisnici") {
+            <tr>
+                <th>Korisničko ime</th>
+                <th>Ime</th>
+                <th>Prezime</th>
+                <th>I-mejl</th>
+                <th>Telefon</th>
+                <th>Odabrani sportovi</th>
+            </tr>
+            <table>
+                @for (kor of novi_korisnici; track $index) {
+                    <tr>
+                        <td>{{kor.korisnicko_ime}}</td>
+                        <td>{{kor.ime}}</td>
+                        <td>{{kor.prezime}}</td>
+                        <td>{{kor.email}}</td>
+                        <td>{{kor.telefon}}</td>
+                        <td>{{kor.sportovi.join(', ')}}</td>
+                    </tr>
+                    <button (click)="postaviStatusKorisniku(kor, 'odobren')">Odobri</button>
+                    <button (click)="postaviStatusKorisniku(kor, 'odbijen')">Odbij</button>
+                }
+            </table>
+        }
+        @case ("Novi objekti") {
+            <table>
+                <tr>
+                    <th>Naziv Objekta</th>
+                    <th>Grad</th>
+                    <th>Adresa</th>
+                    <th>PIB</th>
+                    <th>Matični broj</th>
+                </tr>
+                @for (obj of objekti; track $index) {
+                    <tr>
+                        <td>{{obj.naziv}}</td>
+                        <td>{{obj.grad}}</td>
+                        <td>{{obj.adresa}}</td>
+                        <td>{{obj.PIB}}</td>
+                        <td>{{obj.maticni_broj}}</td>
+                    </tr>
+                    <button (click)="postaviStatusObjektu(obj, 'odobren')">Odobri</button>
+                    <button (click)="postaviStatusObjektu(obj, 'odbijen')">Odbij</button>
+                }
+            </table>
+        }
+        @case ("Treneri") {
+            <table>
+                <tr>
+                    <th>Ime</th>
+                    <th>Prezime</th>
+                    <th>Sport</th>
+                    <th>Specijalizacija</th>
+                    <th>Objekti u kojima radi</th>
+                </tr>
+                @for (tr of treneri; track $index) {
+                    <tr>
+                        <td>{{tr.ime}}</td>
+                        <td>{{tr.prezime}}</td>
+                        <td>{{tr.sport}}</td>
+                        <td>{{tr.specijalizacija}}</td>
+                        <td>{{tr.objekti.map(o => o.naziv).join(', ')}}</td>
+                    </tr>
+                    <button (click)="ukloniTrenera(tr)">Ukloni</button>
+                }
+            </table>
+        }
+        @case ("Sportovi") {
+            Postojeći sportovi: <br>
+            {{sportovi.join(', ')}} <br>
+            Dodaj sport:
+            <input type="text" [(ngModel)]="sport"> 
+            <button (click)="noviSport()">Potvrdi</button>
+            {{porukaSp}}  
+        }
+        @default {}
+    }
+</div>
