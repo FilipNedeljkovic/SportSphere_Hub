@@ -9,7 +9,8 @@ let OpremaSchema = new Schema({
     },
     sport: String,
     pib: Number,
-    slika: File,
+    slika: Buffer,
+    tip_slike: String,
     naziv: String,
     cena: Number,
     stanje: Number

@@ -56,6 +56,10 @@ export class Registracija implements OnInit{
   }
 
   generisiAvatar(){
+    if (!this.generisi) {
+      return
+    }
+
     let avatar = createAvatar(personas, {seed: this.kor_ime})
     let png = toPng(avatar)
     png.toDataUri().then(dataUri => {
@@ -65,63 +69,70 @@ export class Registracija implements OnInit{
   }
 
   postaviProfilnu(){
-    this.profilna = new File([this.avatarArrayBuffer!], "", {type: "image/png"})
+    this.profilna = new File([this.avatarArrayBuffer!], "avatar.png", {type: "image/png"})
   }
 
   prijava(){
     if (this.kor_ime == "" || this.lozinka == "" || this.ime == "" || this.prezime == "" || this.telefon == ""
         || this.email == "") {
       this.poruka = "Popunite neophodna polja"
+      return
     }
-    else if (this.zaposleni) {
+    if (this.zaposleni) {
       if (this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "" || this.grad == "") {
         this.poruka = "Popunite neophodna polja"
+        return
       }
       else if(!/^[A-Za-z].{7,11}$/.test(this.lozinka) 
               || !/^(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$/.test(this.lozinka)) {
         this.poruka = `Lozinka mora sadržati bar jedan broj, 
                       specijalni karakter i veliko slovo i biti dužine 8-12 karaktera`
+        return
       }
       else if (!/^\d{8}$/.test(this.mb)) {
         this.poruka = "Neispravan matični broj"
+        return
       }
       else if(this.pib[0] == '0' || !/^\d{9}$/.test(this.pib)) {
         this.poruka = "Neispravan PIB"
+        return
       }
     }
-    else if (!this.profilna) {
+    if (!this.profilna) {
       this.poruka = "Okačite profilnu ili generišite avatar"
+      return
     }
-    else {
-      let kor = new Korisnik()
-      kor.korisnicko_ime = this.kor_ime
-      kor.ime = this.ime
-      kor.prezime = this.prezime
-      kor.telefon = this.telefon
-      kor.email = this.email
-      kor.profilna = this.profilna
-      kor.status = "cekanje"
-      kor.sportovi = this.sportovi
-      kor.tip = this.zaposleni? "zaposleni" : "sportista"  
 
-      if (this.zaposleni) {
-        kor.objekti = [{
-          naziv: this.naziv_objekta,
-          adresa: this.adresa,
-          grad: this.grad,
-          maticni_broj: this.mb,
-          PIB: Number.parseInt(this.pib)
-        }]
-      }
-      
-      this.korisnikServis.registracija(kor, this.lozinka).subscribe(uspeh => {
-        if (uspeh) {
-          this.poruka = "Čekanje na potvrdu administratora"
-        }
-        else {
-          this.poruka = "Neophodni podaci nisu jedinstveni"
-        }
-      })
+    let kor = new Korisnik()
+    kor.korisnicko_ime = this.kor_ime
+    kor.ime = this.ime
+    kor.prezime = this.prezime
+    kor.telefon = this.telefon
+    kor.email = this.email
+    kor.profilna = this.profilna
+    kor.tip_slike = this.profilna.type
+    kor.status = "cekanje"
+    kor.sportovi = this.sportovi
+    kor.tip = this.zaposleni? "zaposleni" : "sportista"  
+
+    if (this.zaposleni) {
+      kor.objekti = [{
+        naziv: this.naziv_objekta,
+        adresa: this.adresa,
+        grad: this.grad,
+        maticni_broj: this.mb,
+        PIB: Number.parseInt(this.pib)
+      }]
     }
+    
+    this.korisnikServis.registracija(kor, this.lozinka).subscribe(uspeh => {
+      if (uspeh) {
+        this.poruka = "Čekanje na potvrdu administratora"
+      }
+      else {
+        this.poruka = "Neophodni podaci nisu jedinstveni"
+      }
+    })
+    
   }
 }

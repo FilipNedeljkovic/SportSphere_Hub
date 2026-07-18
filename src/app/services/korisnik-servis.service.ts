@@ -27,11 +27,32 @@ export class KorisnikServis {
   }
 
   registracija(k: Korisnik, lozinka: string){
-    return this.http.post<boolean>(`${this.url}/registracija`, {zaposleni: k, lozinka: lozinka})
+    const formData = new FormData()
+    formData.append("zaposleni", JSON.stringify(k))
+    formData.append("lozinka", lozinka)
+
+    if (k.profilna) {
+      formData.append("profilna", k.profilna)
+    }
+
+    return this.http.post<boolean>(`${this.url}/registracija`, formData)
   }
+
+  profilnaUrl(korisnik: Korisnik) {
+    return `${this.url}/${korisnik.korisnicko_ime}/profilna`;
+  }  
 
   postavi(kor_ime: string, atributi: any){
     return this.http.post<Korisnik>(`${this.url}/postavi`, {korisnicko_ime: kor_ime, atributi: atributi})
+  }
+
+  postaviProfilnu(kor_ime: string, slika: File, tip: string){
+    const formData = new FormData()
+    formData.append("korisnicko_ime", kor_ime)
+    formData.append("profilna", slika)
+    formData.append("tip_slike", tip)
+
+    return this.http.post<Korisnik>(`${this.url}/postaviProfilnu`, formData)
   }
 
   ukloniOglas(kor_ime: string, id_oglasa: string){

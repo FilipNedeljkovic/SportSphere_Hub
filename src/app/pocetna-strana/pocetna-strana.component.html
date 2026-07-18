@@ -16,7 +16,7 @@
         }
     </div>
     
-    Ukuban broj objekata: {{br_objekata}} <br>
+    Ukupan broj objekata: {{br_objekata}} <br>
     Najbolje ocenjeni sportski objekti: <br>
     @for (obj of najbolji_objekti; track $index) {
         <div>
@@ -37,18 +37,18 @@
 
     Pretraži objekte: <br>
     <form>
-        Naziv objekta: <input type="text" [(ngModel)]="naziv"> <br>
-        Grad: <select [(ngModel)]="grad">
+        Naziv objekta: <input name="naziv" type="text" [(ngModel)]="naziv"> <br>
+        Grad: <select name="grad" [(ngModel)]="grad">
             @for (grad of gradovi; track $index) {
                 <option value="{{grad}}">{{grad}}</option>
             }
         </select> <br>
-        Sport: <select [(ngModel)]="sport">
-            @for (sport of sportovi; track $index) {
-                <option value="{{sport}}">{{sport}}</option>
+        Sport: <select name="sport" [(ngModel)]="sport">
+            @for (sp of sportovi; track $index) {
+                <option value="{{sp}}">{{sport}}</option>
             }
         </select> <br>
-        Tip terena:<select [(ngModel)]="tip_terena"> 
+        Tip terena:<select name="tip" [(ngModel)]="tip_terena"> 
             <option value="otvoren">otvoren</option>
             <option value="zatvoren">zatvoren</option>
         </select> <br>
@@ -71,10 +71,4 @@
             </tr>
         }
     </table>
-
-    <br>
-    <footer>
-        Kontakt: 011 123456 <br>
-        email: sportsphere-hub@gmail.com
-    </footer>
 </body>

@@ -47,7 +47,18 @@ export class ObjekatServis {
   }
 
   novi(objekat: Objekat){
-    return this.http.post<boolean>(`${this.url}/novi`, {objekat: objekat})
+    const formData = new FormData()
+    formData.append("objekat", JSON.stringify(objekat))
+
+    for (const slika of objekat.galerija) {
+      formData.append("galerija", slika)
+    }
+
+    return this.http.post<boolean>(`${this.url}/novi`, formData)
+  }
+
+  slikaUrl(obj: Objekat, indeks: number) {
+    return `${this.url}/${obj.PIB}/galerija/${indeks}`;
   }
 
   dodajProstor(pib: number, sp: SportskiProstor){

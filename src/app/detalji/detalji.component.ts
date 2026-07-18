@@ -8,6 +8,7 @@ import { Rezervacija } from '../models/rezervacija';
 import { Korisnik } from '../models/korisnik';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
+import { ObjekatServis } from '../services/objekat-servis.service';
 
 @Component({
   selector: 'app-detalji',
@@ -23,7 +24,6 @@ export class Detalji implements OnInit, AfterViewInit {
   korisnik = new Korisnik()
   prostori: SportskiProstor[] = []
   galerijaUrls: string[] = []
-  prostorUrl = ""
   mapa!: LeafetMap
 
   objekti!: Map<number, Objekat>
@@ -31,6 +31,7 @@ export class Detalji implements OnInit, AfterViewInit {
 
   private korisnikServis = inject(KorisnikServis)
   private rezervacijaServis = inject(RezervacijaServis)
+  private objekatServis = inject(ObjekatServis)
   
   ngOnInit(): void {
     this.objekti = new Map(JSON.parse(localStorage.getItem("objekti")!))
@@ -38,6 +39,9 @@ export class Detalji implements OnInit, AfterViewInit {
     this.objekat = this.objekti.get(this.prostor.pib)!
     this.prostori = JSON.parse(localStorage.getItem("prostori")!)
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+    for (let i = 0; i < this.objekat.broj_slika; i++) {
+      this.galerijaUrls.push(this.objekatServis.slikaUrl(this.objekat, i))
+    }
     this.galerijaUrls = this.objekat.galerija.map(slika => URL.createObjectURL(slika))
   }
 
@@ -47,9 +51,6 @@ export class Detalji implements OnInit, AfterViewInit {
 
   postavi(pr: SportskiProstor){
     this.prostor = pr
-    if (pr.slika) {
-      this.prostorUrl = URL.createObjectURL(pr.slika)
-    }
   }
 
   prostorPromenjen(noviProstor: SportskiProstor): void {

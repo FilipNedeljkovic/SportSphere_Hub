@@ -81,7 +81,7 @@
                 <button (click)="postavi('profilna')">Potvrdi</button>
             }
             @else {
-                <img [src]="aktivni_korisnici[indeksKor].profilna" alt="Profilna">
+                <img [src]="korisnikServis.profilnaUrl(aktivni_korisnici[indeksKor])" alt="Profilna">
                 <button (click)="uredi = 'profilna'">Uredi</button>
             }
             <br> {{porukaUrediKor}} <br>

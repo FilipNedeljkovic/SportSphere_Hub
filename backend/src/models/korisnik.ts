@@ -26,7 +26,8 @@ let KorisnikSchema = new Schema({
         PIB: Number
     }],
     status: String,
-    profilna: File,
+    profilna: Buffer,
+    tip_slike: String,
     tip: String,
     sportovi: Array<String>,
     rok: Date,

@@ -30,14 +30,15 @@ export class Profil {
     profilna: false
   }
 
-  novaVrednost: string | string[] | File = ""
+  novaVrednost: string | string[] = ""
+  novaSlika!: File
   poruka = ""
   porukaRez = ""
   dostupni_sportovi: string[] = []
   sortiranjeAtr = ""
 
   private router = inject(Router)
-  private korisnikServis = inject(KorisnikServis)
+  korisnikServis = inject(KorisnikServis)
   private objekatServis = inject(ObjekatServis)
   private treningServis = inject(TreningServis)
   private rezervacijaServis = inject(RezervacijaServis)
@@ -60,7 +61,7 @@ export class Profil {
     this.novaVrednost = ""
     let uredi = true
 
-    this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: nova}).subscribe(kor => {
+    const predikat = (kor: Korisnik) => {
       if (!kor) {
         this.poruka = "Postavljanje podatka nije uspelo"
         this.uredi[atribut] = true
@@ -70,13 +71,20 @@ export class Profil {
         this.uredi[atribut] = false
         this.korisnik = kor
       }
-    })
+    }
+
+    if (atribut == "profilna") {
+      this.korisnikServis.postaviProfilnu(this.korisnik.korisnicko_ime, this.novaSlika, this.novaSlika.type).subscribe(predikat)
+    }
+    else {
+      this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: nova}).subscribe(predikat)
+    }
   }
 
   selektovan(dogadjaj: Event){
     let unos = dogadjaj.target as HTMLInputElement
     if(unos.files && unos.files.length > 0){
-      this.novaVrednost = unos.files[0]
+      this.novaSlika = unos.files[0]
     }
   }
 

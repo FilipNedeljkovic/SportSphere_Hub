@@ -14,7 +14,18 @@ export class OpremaServis {
   }
 
   nova(oprema: Oprema){
-    return this.http.post<boolean>(`${this.url}/nova`, {oprema: oprema})
+    const formData = new FormData()
+    formData.append("oprema", JSON.stringify(oprema))
+
+    if (oprema.slika) {
+        formData.append("slika", oprema.slika)
+    }
+
+    return this.http.post<boolean>(`${this.url}/nova`, formData)
+  }
+
+  slikaUrl(oprema: Oprema) {
+    return `${this.url}/${oprema.id}/slika`;
   }
 
   dohvatiZaObjekte(pibovi: number[]){

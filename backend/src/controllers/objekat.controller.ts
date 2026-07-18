@@ -12,14 +12,14 @@ export class ObjekatController {
 
     dohvati = (req: express.Request, res: express.Response) => {
         let broj = req.body.broj == undefined ? Number.MAX_SAFE_INTEGER : req.body.broj
-        ObjekatModel.find({...req.body.filter, status: "odobren"}, req.body.projekcija)
+        ObjekatModel.find({...req.body.filter, status: "odobren"}, req.body.projekcija).select("-galerija")
             .sort(req.body.sortiraj).limit(broj)
             .then(objekti => res.json(objekti))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     dohvatiNove = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({status: "nov"})
+        ObjekatModel.find({status: "nov"}, {galerija: -1})
             .then(objekti => res.json(objekti))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -32,7 +32,7 @@ export class ObjekatController {
 
     pretrazi = (req: express.Request, res: express.Response) => {
         ObjekatModel.find({status: "odobren",naziv: req.body.naziv, grad: req.body.grad, 
-            dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}})
+            dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}}, {galerija: -1})
             .then(objekti => {
                 if (req.body.samo_danas) {
                     new RezervacijaController().rezervacije(req.body.naziv, req.body.grad, req.body.sport, req.body.tip)
@@ -78,7 +78,7 @@ export class ObjekatController {
     }
 
     saRezervacijom = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({PIB: {$in: req.body.pibovi}})
+        ObjekatModel.find({PIB: {$in: req.body.pibovi}}, {galerija: -1})
             .then(niz => res.json(niz))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -96,10 +96,40 @@ export class ObjekatController {
     }
 
     novi = (req: express.Request, res: express.Response) => {
-        new ObjekatModel(req.body.objekat).save()
-            .then(obj => res.json(true))
+        const objekat = new ObjekatModel(req.body.objekat)
+        
+        if (req.files) {
+            const galerija = req.files as Express.Multer.File[]
+            galerija.forEach(slika => objekat.galerija.push({podaci: slika.buffer, tip: slika.mimetype}))
+        }
+
+        objekat.save()
+            .then(obj => res.json(true))    
             .catch(err => {console.log(err); res.json(false)})
     }
+
+    slikaGalerije = (req: express.Request, res: express.Response) => {
+        if (!req.params.pib || !req.params.indeks) {
+            res.sendStatus(404)
+            return
+        }
+
+        const indeks = Number(req.params.indeks)
+        const pib = Number(req.params.pib)
+
+        ObjekatModel.findOne({PIB: pib})
+            .then(obj => {
+                if (!obj || !obj.galerija[indeks] || !obj.galerija[indeks].podaci || !obj.galerija[indeks].tip) {
+                    res.sendStatus(404)
+                }
+                else {
+                    res.type(obj.galerija[indeks].tip)
+                    res.send(obj.galerija[indeks].podaci)
+                }
+            })
+            .catch(err => {console.log(err); res.sendStatus(500)})
+    }
+    
 
     dodajProstor = (req: express.Request, res: express.Response) => {
         const sp = req.body.sportski_prostor
@@ -122,7 +152,7 @@ export class ObjekatController {
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$set: req.body.atributi})
+        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$set: req.body.atributi}).select("-galerija")
             .then(obj => res.json(obj))
             .catch(err => {console.log(err); res.json(null)})
     }

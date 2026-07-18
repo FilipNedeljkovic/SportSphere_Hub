@@ -32,7 +32,7 @@ export class ProdavnicaOpreme implements OnInit {
   sve_porudzbine: Porudzbina[] = []
 
   private objekatServis = inject(ObjekatServis)
-  private opremaServis = inject(OpremaServis)
+  opremaServis = inject(OpremaServis)
   private porudzbinaServis = inject(PorudzbinaServis)
   private podaciServis = inject(PodaciServis)
 

@@ -3,7 +3,11 @@ import { ObjekatController } from '../controllers/objekat.controller.js'
 
 const objekatRouter = express.Router()
 
-objekatRouter.route("/brObj").post((req, res) => {new ObjekatController().brObj(req, res)})
+import multer from "multer"
+const storage = multer.memoryStorage()
+const upload = multer({storage})
+
+objekatRouter.route("/brObj").get((req, res) => {new ObjekatController().brObj(req, res)})
 
 objekatRouter.route("/dohvati").post((req, res) => {new ObjekatController().dohvati(req, res)})
 
@@ -19,7 +23,9 @@ objekatRouter.route("/svidjanje").post((req, res) => {new ObjekatController().sv
 
 objekatRouter.route("/noviKomentar").post((req, res) => {new ObjekatController().noviKomentar(req, res)})
 
-objekatRouter.route("/novi").post((req, res) => {new ObjekatController().novi(req, res)})
+objekatRouter.route("/novi").post(upload.array("galerija"), (req, res) => {new ObjekatController().novi(req, res)})
+
+objekatRouter.route("/:pib/galerija/:indeks").get((req, res) => {new ObjekatController().slikaGalerije(req, res)})
 
 objekatRouter.route("/dodajProstor").post((req, res) => {new ObjekatController().dodajProstor(req, res)})
 

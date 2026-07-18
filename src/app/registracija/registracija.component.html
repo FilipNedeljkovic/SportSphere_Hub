@@ -25,14 +25,23 @@
         <td><input type="text" [(ngModel)]="email"></td>
     </tr> 
     <tr>
-        <td><input type="checkbox" [(ngModel)]="generisi"> Generiši avatar</td> 
+        <td><input type="checkbox" [(ngModel)]="generisi" (click)="generisiAvatar()"> Generiši avatar</td> 
         <td>@if (!generisi) {<input type="file" (change)="selektovan($event)">}</td>
         @if (generisi) {
-            {{generisiAvatar()}}
             <img [src]="avatarDataUri" alt="Avatar">
             <button (click)="postaviProfilnu()">Sačuvaj kao profilnu sliku</button>
         }
     </tr>   
+</table>
+<table>
+    <tr>
+        <td>Sportovi: </td> 
+        <td><select multiple [(ngModel)]="sportovi">
+            @for (sport of dostupni_sportovi; track $index) {
+                <option value="{{sport}}">{{sport}}</option>
+            }
+            </select></td>
+    </tr>
 </table>
 <input type="checkbox" [(ngModel)]="zaposleni"> Zaposleni
 @if (zaposleni) {
@@ -59,18 +68,6 @@
             <td><input type="text" [(ngModel)]="pib"></td>
         </tr> 
     </table>
-    <button (click)="prijava()">Prijavi se</button>
     {{poruka}}
 }
-@else {
-    <table>
-        <tr>
-            <td>Sportovi: </td> 
-            <td><select multiple [(ngModel)]="sportovi">
-                @for (sport of dostupni_sportovi; track $index) {
-                    <option value="{{sport}}">{{sport}}</option>
-                }
-                </select></td>
-        </tr>
-    </table>
-}
+<button (click)="prijava()">Prijavi se</button>

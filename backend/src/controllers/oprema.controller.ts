@@ -4,27 +4,51 @@ import mongoose from 'mongoose';
 
 export class OpremaController {
     pretrazi = (req: express.Request, res: express.Response) => {
-        OpremaModel.find({pib: req.body.pib, sport: req.body.sport})
+        OpremaModel.find({pib: req.body.pib, sport: req.body.sport}, {slika: -1})
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     nova = (req: express.Request, res: express.Response) => {
-        const oprema = new OpremaModel(req.body.promocija)
+        const oprema = new OpremaModel(req.body.oprema)
+
+        if (req.file) {
+            oprema.slika = req.file.buffer
+        }
+
         oprema.id = new mongoose.Types.ObjectId().toString()
         oprema.save()
             .then(oprema => res.json(true))
             .catch(err => {console.log(err); res.json(false)})
     }
 
+    slika = (req: express.Request, res: express.Response) => {
+        if (!req.params.id_opreme) {
+            res.sendStatus(404)
+            return
+        }
+
+        OpremaModel.findOne({id: req.params.id_opreme})
+            .then(oprema => {
+                if (!oprema || !oprema.slika || !oprema.tip_slike) {
+                    res.sendStatus(404)
+                }
+                else {
+                    res.type(oprema.tip_slike)
+                    res.send(oprema.slika)
+                }
+            })
+            .catch(err => {console.log(err); res.sendStatus(500)})
+    }
+
     dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
-        OpremaModel.find({pib: {$in: req.body.pibovi}})
+        OpremaModel.find({pib: {$in: req.body.pibovi}}, {slika: -1})
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        OpremaModel.findOneAndUpdate({id: req.body.id_promocije}, req.body.atributi)
+        OpremaModel.findOneAndUpdate({id: req.body.id_promocije}, req.body.atributi).select("-slika")
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }

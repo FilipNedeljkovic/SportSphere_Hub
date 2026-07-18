@@ -2,7 +2,7 @@
     <table>
         <tr>
             <td>Sport: </td>
-            <td><select [(ngModel)]="sport">
+            <td><select name="" [(ngModel)]="sport">
                 @for (sp of sportovi; track $index) {
                     <option value="{{sp}}">{{sp}}</option>
                 }
@@ -10,7 +10,7 @@
         </tr>
         <tr>
             <td>Grad: </td>
-            <td><select [(ngModel)]="grad">
+            <td><select name="" [(ngModel)]="grad">
                 @for (gr of gradovi; track $index) {
                     <option value="{{gr}}">gr</option>
                 }
@@ -18,11 +18,11 @@
         </tr>
         <tr>
             <td>Datum: </td>
-            <td><input type="date" [(ngModel)]="datum"></td>
+            <td><input name="" type="date" [(ngModel)]="datum"></td>
         </tr>
         <tr>
             <td>Termin: </td>
-            <td><select [(ngModel)]="termin">
+            <td><select name="" [(ngModel)]="termin">
                 @for (sat of sati; track $index) {
                     <option value="{{sat}}">{{sat}}</option>
                 }
@@ -30,7 +30,7 @@
         </tr>
         <tr>
             <td>Broj nedostajućih saigrača: </td>
-            <td><input type="text" [(ngModel)]="br_nedostajucih"></td>
+            <td><input name="" type="text" [(ngModel)]="br_nedostajucih"></td>
         </tr>
     </table>
     <button (click)="objaviOglas()">Objavi oglas</button>

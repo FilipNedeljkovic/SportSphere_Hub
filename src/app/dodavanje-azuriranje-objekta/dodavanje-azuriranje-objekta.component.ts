@@ -39,7 +39,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   tip_terena = ""
   cena = 0
   opis = ""
-  slika?: File
   porukaPr = ""
 
   private objekatServis = inject(ObjekatServis)
@@ -59,13 +58,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
     let unos = dogadjaj.target as HTMLInputElement
     if(unos.files && unos.files.length > 0){
       this.galerija = Array.from(unos.files)
-    }
-  }
-
-  slika_prostora(dogadjaj: Event){
-    let unos = dogadjaj.target as HTMLInputElement
-    if(unos.files && unos.files.length > 0){
-      this.slika = unos.files[0]
     }
   }
 
@@ -95,6 +87,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
       objekat.g_sirina = this.g_sirina
       objekat.br_nedozvoljenih = this.br_nedozvoljenih
       objekat.galerija = this.galerija
+      objekat.broj_slika = this.galerija.length
       objekat.grad = this.grad
       objekat.maticni_broj = this.mb
       objekat.naziv = this.naziv_objekta
@@ -114,8 +107,8 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
 
   noviProstor(){
     this.porukaPr = ""
-    if (this.naziv_terena == "" || this.sport == "" || this.kapacitet <= 0 
-        || this.tip_terena == "" || this.opis == "" || !this.slika) {
+    if (this.naziv_terena == "" || this.sport == "" 
+        || this.kapacitet <= 0 || this.tip_terena == "" || this.opis == "") {
       this.porukaPr = "Popunite neophodna polja"
     }
     else if (this.opis.length > 300) {
@@ -127,7 +120,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
       sp.cena = this.cena
       sp.kapacitet = this.kapacitet
       sp.opis_opreme = this.opis
-      sp.slika = this.slika
       sp.sport = this.sport
       sp.tip = this.tip_terena
       sp.grad = this.objekti[this.indeks].grad

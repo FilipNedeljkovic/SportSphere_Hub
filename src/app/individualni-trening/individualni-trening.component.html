@@ -2,15 +2,15 @@
     <table>
         <tr>
             <td>Naziv objekta: </td>
-            <td><input type="text" [(ngModel)]="naziv"></td>
+            <td><input name="" type="text" [(ngModel)]="naziv"></td>
         </tr>
         <tr>
             <td>Grad: </td>
-            <td><input type="text" [(ngModel)]="grad"></td>
+            <td><input name="" type="text" [(ngModel)]="grad"></td>
         </tr>
         <tr>
             <td>Sport: </td>
-            <td><select [(ngModel)]="sport">
+            <td><select name="" [(ngModel)]="sport">
                 @for (sport of sportovi; track $index) {
                     <option value="{{sport}}">{{sport}}</option>
                 }
@@ -39,18 +39,18 @@
     }
 </table>
 <form>
-    <select [(ngModel)]="indeks_trenera">
+    <select name="" [(ngModel)]="indeks_trenera">
         @for (trener of treneri; track $index) {
             <option value="{{$index}}">{{trener.ime}} {{trener.prezime}}</option>
         }
     </select> <br>
-    <select [(ngModel)]="indeks_objekta">
+    <select name="" [(ngModel)]="indeks_objekta">
         @for (obj of treneri[indeks_trenera].objekti; track $index) {
             <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
         }
     </select>
-    <input type="date" [(ngModel)]="datum">
-    <input type="time" [(ngModel)]="vreme">
+    <input name="" type="date" [(ngModel)]="datum">
+    <input name="" type="time" [(ngModel)]="vreme">
     <button (click)="zakazi()">Zakaži</button>
     {{poruka}}
 </form>

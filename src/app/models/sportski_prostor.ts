@@ -10,6 +10,5 @@ export class SportskiProstor {
     kapacitet = 0
     tip = ""
     cena = 0
-    slika: File | null = null
     opis_opreme = ""
 }

@@ -69,7 +69,7 @@
     </tr>
 </table>
 @if (!uredi.profilna) {
-    <img [src]="korisnik.profilna" alt="Profilna">
+    <img [src]="korisnikServis.profilnaUrl(korisnik)" alt="Profilna">
     <button (click)="uredi.profilna= true">Uredi</button>
 }
 @else {

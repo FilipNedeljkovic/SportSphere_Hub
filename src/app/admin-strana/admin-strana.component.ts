@@ -27,13 +27,14 @@ export class AdminStrana implements OnInit {
 
   indeksKor = 0
   uredi: "ime" | "prezime" | "email" | "telefon" | "odabrani sportovi" | "profilna" | "" = "" 
-  novaVrednost!: string | string[] | File
+  novaVrednost!: string | string[]
+  novaSlika!: File
   porukaUrediKor = ""
   porukaSp = ""
   sport = ""
 
   private objekatServis = inject(ObjekatServis)
-  private korisnikServis = inject(KorisnikServis)
+  korisnikServis = inject(KorisnikServis)
   private trenerServis = inject(TrenerServis)
   private podaciServis = inject(PodaciServis)
   private router = inject(Router)
@@ -56,23 +57,30 @@ export class AdminStrana implements OnInit {
     let nova = this.novaVrednost
     this.novaVrednost = ""
 
-    this.korisnikServis.postavi(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
-        {[atribut]: nova}).subscribe(kor => {
+    const predikat = (kor: Korisnik) => {
       if (!kor) {
-        this.porukaUrediKor = "Ažuriranje promocije nije uspelo"
+        this.porukaUrediKor = "Ažuriranje korisnika nije uspelo"
       }
       else {
         this.porukaUrediKor = ""
         this.uredi = ""
         this.aktivni_korisnici[this.indeksKor] = kor
       }
-    })
+    }
+
+    if (this.uredi == "profilna") {
+      this.korisnikServis.postaviProfilnu(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
+          this.novaSlika, this.novaSlika.type).subscribe(predikat)
+    }
+
+    this.korisnikServis.postavi(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
+        {[atribut]: nova}).subscribe(predikat)
   }
 
   selektovan(dogadjaj: Event){
     let unos = dogadjaj.target as HTMLInputElement
     if(unos.files && unos.files.length > 0){
-      this.novaVrednost = unos.files[0]
+      this.novaSlika = unos.files[0]
     }
   }
 

@@ -7,6 +7,7 @@ export class Korisnik {
     telefon = ""
     email = ""
     profilna: File | null = null
+    tip_slike!: string
     objekti?: {naziv: string, adresa: string, grad: string, maticni_broj: string, PIB: number}[] = []
     status: "cekanje" | "odobren" | "odbijen" = "cekanje"
     tip = ""

@@ -10,7 +10,7 @@
 </select>
 @for (op of oprema; track $index) {
     <div>
-        <img src="{{op.slika}}" alt="">
+        <img [src]="opremaServis.slikaUrl(op)" alt="">
         Naziv: {{op.naziv}}
         Cena: {{op.cena}}
         Stanje zalihe: {{op.stanje}}

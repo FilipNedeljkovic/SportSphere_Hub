@@ -8,6 +8,7 @@ import { PromocijaServis } from '../services/promocija-servis.service';
 import { SportskiProstor } from '../models/sportski_prostor';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-pocetna-strana',
@@ -27,7 +28,7 @@ export class PocetnaStrana implements OnInit {
 
   naziv = ""
   grad = ""
-  sport = ""
+  sport = "fudbal"
   tip_terena = ""
 
   sortiranje = {
@@ -39,6 +40,7 @@ export class PocetnaStrana implements OnInit {
 
   private objekatServis = inject(ObjekatServis)
   private promocijaServis = inject(PromocijaServis)
+  private podaciServis = inject(PodaciServis)
   private router = inject(Router)
 
   ngOnInit(): void {
@@ -46,7 +48,7 @@ export class PocetnaStrana implements OnInit {
     this.promocijaServis.dohvati(3).subscribe(data => this.promocije = data)
     this.objekatServis.dohvati({}, {}, {svidjanja: 1}, 3).subscribe(data => this.najbolji_objekti = data)
     this.objekatServis.dohvatiAtribut("grad").subscribe(data => this.gradovi = data)
-    this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.sportovi = data)
+    this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
   }
 
   prikazi(opcija: string | undefined){

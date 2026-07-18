@@ -4,13 +4,11 @@ import argon from 'argon2'
 
 export class KorisnikController {
     prijava = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime}, {profilna: -1, lozinka: -1})
             .then(korisnik => {
                 if (korisnik){
-                    let kor = korisnik.toObject()
-                    delete kor.lozinka
                     argon.verify(korisnik.lozinka!, req.body.lozinka)
-                        .then(tacna => tacna ? res.json(kor) : res.json(null))
+                        .then(tacna => tacna ? res.json(korisnik) : res.json(null))
                         .catch(err => {console.log(err); res.json(null)})
                 }
                 else {
@@ -21,7 +19,7 @@ export class KorisnikController {
     }
 
     prijava_admin = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime}, {profilna: -1, lozinka: -1})
             .then(korisnik => {
                 if (korisnik && korisnik.tip == "admin"){
                     argon.verify(korisnik.lozinka!, req.body.lozinka)
@@ -36,7 +34,14 @@ export class KorisnikController {
     }
 
     registracija = (req: express.Request, res: express.Response) => {
-        let korisnik = new KorisnikModel(req.body.zaposleni)
+        const podaci = JSON.parse(req.body.zaposleni)
+        delete podaci.profilna
+        let korisnik = new KorisnikModel(podaci)
+
+        if (req.file) {
+            korisnik.profilna = req.file.buffer
+        }
+
         argon.hash(req.body.lozinka)
             .then(hash => {
                 korisnik.lozinka = hash
@@ -47,6 +52,25 @@ export class KorisnikController {
             .catch(err => {console.log(err); res.json(false)})
     }
 
+    profilna = (req: express.Request, res: express.Response) => {
+        if (!req.params.korisnicko_ime) {
+            res.sendStatus(404)
+            return
+        }
+
+        KorisnikModel.findOne({korisnicko_ime: req.params.korisnicko_ime})
+            .then(korisnik => {
+                if (!korisnik || !korisnik.profilna || !korisnik.tip_slike) {
+                    res.sendStatus(404)
+                }
+                else {
+                    res.type(korisnik.tip_slike)
+                    res.send(korisnik.profilna)
+                }
+            })
+            .catch(err => {console.log(err); res.sendStatus(500)})
+    }
+
     zaboravljena_lozinka = (req: express.Request, res: express.Response) => {
         let rok: Date = new Date(new Date().getTime() + 30*60*1000)
         KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.kor_ime_ili_imejl}, {$set: {rok: rok}})
@@ -55,7 +79,8 @@ export class KorisnikController {
                     res.json({korisnicko_ime: korisnik.korisnicko_ime, rok: korisnik.rok})
                 }
                 else {
-                    KorisnikModel.findOneAndUpdate({email: req.body.kor_ime_ili_imejl}, {$set: {rok: rok}})
+                    KorisnikModel.findOneAndUpdate({email: req.body.kor_ime_ili_imejl}, 
+                            {$set: {rok: rok}}).select("-profilna -lozinka")
                         .then(kor => res.json({korisnicko_ime: kor!.korisnicko_ime, rok: kor!.rok}))
                         .catch(err => {console.log(err); res.json(null)})
                 }
@@ -64,7 +89,7 @@ export class KorisnikController {
     }
 
     nova_lozinka = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime})
+        KorisnikModel.findOne({korisnicko_ime: req.body.korisnicko_ime}, {profilna: -1})
             .then(korisnik => {
                 if (korisnik?.rok! > new Date()) {
                     argon.hash(req.body.lozinka)
@@ -86,7 +111,21 @@ export class KorisnikController {
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, {$set: req.body.atributi})
+
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
+                {$set: req.body.atributi}).select("-profilna -lozinka")
+            .then(korisnik => res.json(korisnik))
+            .catch(err => {console.log(err); res.json(null)})
+    }
+
+    postaviProfilnu = (req: express.Request, res: express.Response) => {
+        if (!req.file) {
+            res.json(null)
+            return
+        }
+
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.korisnicko_ime}, 
+                {$set: {profilna: req.file.buffer, tip_slike: req.body.tip_slike}}).select("-profilna -lozinka")
             .then(korisnik => res.json(korisnik))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -98,9 +137,9 @@ export class KorisnikController {
             .catch(err => {console.log(err); res.json(false)})
     }
 
-    postaviStatusOglasa = async (id_oglasa: string, email: string, prihvaceno: boolean) => {
+    postaviStatusOglasa = (id_oglasa: string, email: string, prihvaceno: boolean) => {
         const status = prihvaceno? "prihvacen" : "odbijen"
-        return await KorisnikModel.findOneAndUpdate({email: email, "odabrani_oglasi.id": id_oglasa}, 
+        return KorisnikModel.findOneAndUpdate({email: email, "odabrani_oglasi.id": id_oglasa}, 
             {$set: {"odabrani_oglasi.$.status": status}})
     }  
 
@@ -147,7 +186,7 @@ export class KorisnikController {
     }
 
     dohvati = (req: express.Request, res: express.Response) => {
-        KorisnikModel.find({status: req.body.status})
+        KorisnikModel.find({status: req.body.status}, {profilna: -1, lozinka: -1})
             .then(korisnici => res.json(korisnici))
             .catch(err => {console.log(err); res.json(null)})
     }

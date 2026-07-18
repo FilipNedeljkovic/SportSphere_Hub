@@ -136,6 +136,7 @@ export class PromocijeOprema implements OnInit {
       oprema.stanje = this.stanje
       oprema.sport = this.sport_oprema
       oprema.slika = this.slika
+      oprema.tip_slike = this.slika.type
       oprema.pib = this.objekti[this.indeks3].PIB
 
       this.opremaServis.nova(oprema).subscribe(uspeh => {

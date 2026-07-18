@@ -3,7 +3,10 @@ import mongoose from "mongoose";
 const Schema = mongoose.Schema
 
 let PodaciSchema = new Schema({
-    id: "podaci",
+    id: {
+        type: String,
+        default: "podaci"
+    },
     sportovi: [String]
 })
 

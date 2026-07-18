@@ -16,7 +16,6 @@ let ObjekatSchema = new Schema({
         kapacitet: Number,
         tip: String,
         cena: Number,
-        slika: File,
         opis_opreme: String
     }],
     broj_zaposlenih: {
@@ -24,7 +23,11 @@ let ObjekatSchema = new Schema({
         max: 3
     },
     cenovnik: Number,
-    galerija: Array<File>,
+    galerija: [{
+        podaci: Buffer, 
+        tip: String
+    }],
+    broj_slika: Number,
     maticni_broj: {
         type: String,
         unique: true
