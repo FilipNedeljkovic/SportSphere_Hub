@@ -96,7 +96,9 @@ export class ObjekatController {
     }
 
     novi = (req: express.Request, res: express.Response) => {
-        const objekat = new ObjekatModel(req.body.objekat)
+        const podaci = JSON.parse(req.body.objekat)
+        delete podaci.galerija
+        const objekat = new ObjekatModel(podaci)
         
         if (req.files) {
             const galerija = req.files as Express.Multer.File[]
@@ -137,13 +139,13 @@ export class ObjekatController {
         ObjekatModel.findOne({PIB: req.body.pib})
             .then(obj => {
                 for (const dp of obj?.dostupni_prostori!) {
-                    if (dp.naziv == req.body.sportski_prostor.naziv) {
+                    if (dp.naziv == sp.naziv) {
                         res.json(false)
                         return
                     }
                 }
 
-                obj?.dostupni_prostori.push(req.body.sportski_prostor)
+                obj?.dostupni_prostori.push(sp)
                 obj?.save()
                     .then(ok => res.json(true))
                     .catch(err => {console.log(err); res.json(false)})
