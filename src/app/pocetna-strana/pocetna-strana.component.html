@@ -39,16 +39,19 @@
     <form>
         Naziv objekta: <input name="naziv" type="text" [(ngModel)]="naziv"> <br>
         Grad: <select name="grad" [(ngModel)]="grad">
+            <option value=""></option>
             @for (grad of gradovi; track $index) {
                 <option value="{{grad}}">{{grad}}</option>
             }
         </select> <br>
         Sport: <select name="sport" [(ngModel)]="sport">
+            <option value=""></option>
             @for (sp of sportovi; track $index) {
-                <option value="{{sp}}">{{sport}}</option>
+                <option value="{{sp}}">{{sp}}</option>
             }
         </select> <br>
-        Tip terena:<select name="tip" [(ngModel)]="tip_terena"> 
+        Tip terena:<select name="tip" [(ngModel)]="tip_terena">
+            <option value=""></option>
             <option value="otvoren">otvoren</option>
             <option value="zatvoren">zatvoren</option>
         </select> <br>

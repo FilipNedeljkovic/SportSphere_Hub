@@ -22,7 +22,7 @@ export class ObjekatServis {
   }
 
   dohvatiNove(){
-    return this.http.get<Objekat[]>(`${this.url}/dohvatiAtribut`)
+    return this.http.get<Objekat[]>(`${this.url}/dohvatiNove`)
   }
 
   dohvatiAtribut(atr: string){

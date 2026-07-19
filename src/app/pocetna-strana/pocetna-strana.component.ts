@@ -64,14 +64,21 @@ export class PocetnaStrana implements OnInit {
   }
 
   pretrazi(){
+    let naziv = this.naziv != "" ? this.naziv : undefined
+    let grad = this.grad != "" ? this.grad : undefined
+    let sport = this.sport != "" ? this.sport : undefined
+    let tip = this.tip_terena != "" ? this.tip_terena : undefined
+
     this.objekatServis.dohvati(
-      {naziv: this.naziv, grad: this.grad, 
-        dostupni_prostori: {$elemMatch: {sport: this.sport, tip: this.tip_terena}}})
-      .subscribe(data => data.forEach(objekat => {
-        objekat.dostupni_prostori.forEach(prostor => {
-          this.prostori.push(prostor)
-        })
-      }))
+      {naziv: naziv, grad: grad, 
+        dostupni_prostori: {$elemMatch: {sport: sport, tip: tip}}})
+      .subscribe(data => {
+        this.prostori = []
+        data.forEach(objekat => {
+          objekat.dostupni_prostori.forEach(prostor => {
+            this.prostori.push(prostor)
+          })
+      })})
   }
 
   sortiraj(atr: string){

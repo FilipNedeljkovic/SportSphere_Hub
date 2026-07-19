@@ -18,4 +18,5 @@ export class Objekat {
     komentari: {autor: string, tekst: string, vreme: Date}[] = []
     status: "nov" | "odobren" | "odbijen" = "nov" 
     br_nedozvoljenih = 0
+    satnica = 0
 }

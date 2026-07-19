@@ -4,6 +4,7 @@ import { Objekat } from '../models/objekat';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Korisnik } from '../models/korisnik';
 import { SportskiProstor } from '../models/sportski_prostor';
+import { PodaciServis } from '../services/podaci-servis.service';
 
 @Component({
   selector: 'app-dodavanje-azuriranje-objekta',
@@ -28,6 +29,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   galerija: File[] = []
 
   sati: string[] = []
+  sportovi: string[] = []
   poruka = ""
 
   indeks = 0
@@ -42,9 +44,11 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
   porukaPr = ""
 
   private objekatServis = inject(ObjekatServis)
+  private podaciServis = inject(PodaciServis)
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+    this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     this.generisiSate()
   }
 
@@ -70,7 +74,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
 
   unesi(){
     if (this.naziv_objekta == "" || this.adresa == "" || this.mb == "" || this.pib == "" 
-        || this.grad == "" || this.br_nedozvoljenih <= 0) {
+        || this.grad == "" || this.br_nedozvoljenih <= 0 || this.cena <= 0) {
       this.poruka = "Popunite neophodna polja"
     }
     else if (!/^\d{8}$/.test(this.mb)) {
@@ -93,6 +97,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
       objekat.naziv = this.naziv_objekta
       objekat.pocetak_radnog = this.pocetak
       objekat.kraj_radnog = this.kraj
+      objekat.satnica = this.cena
 
       this.objekatServis.novi(objekat).subscribe(uspeh => {
         if (uspeh) {
@@ -117,7 +122,6 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
     else{
       const sp = new SportskiProstor()
       sp.naziv = this.naziv_terena
-      sp.cena = this.cena
       sp.kapacitet = this.kapacitet
       sp.opis_opreme = this.opis
       sp.sport = this.sport
@@ -148,6 +152,5 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
     this.g_duzina = obj.g_duzina
     this.pocetak = obj.pocetak_radnog
     this.kraj = obj.kraj_radnog
-    this.galerija = obj.galerija
   }
 }

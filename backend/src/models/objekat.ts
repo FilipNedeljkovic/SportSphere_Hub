@@ -15,7 +15,6 @@ let ObjekatSchema = new Schema({
         grad: String,
         kapacitet: Number,
         tip: String,
-        cena: Number,
         opis_opreme: String
     }],
     broj_zaposlenih: {
@@ -42,8 +41,9 @@ let ObjekatSchema = new Schema({
         tekst: String, 
         vreme: Date
     }],
-    br_nedozovljenih: Number,
+    br_nedozvoljenih: Number,
     status: String,
+    satnica: Number
 })
 
 export default mongoose.model("ObjekatModel", ObjekatSchema, "objekti")

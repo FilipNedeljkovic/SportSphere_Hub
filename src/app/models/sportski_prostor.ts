@@ -9,6 +9,5 @@ export class SportskiProstor {
     grad = ""
     kapacitet = 0
     tip = ""
-    cena = 0
     opis_opreme = ""
 }
