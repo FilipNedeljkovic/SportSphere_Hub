@@ -21,17 +21,13 @@ export class Profil {
   treninzi: Trening[] = []
   rezervacije: Rezervacija[] = []
 
-  uredi = {
-    ime: false,
-    prezime: false,
-    email: false,
-    telefon: false,
-    sportovi: false,
-    profilna: false
-  }
+  uredi: "ime" | "prezime" | "email" | "telefon" | "odabrani sportovi" | "profilna" | "" = "" 
 
-  novaVrednost: string | string[] = ""
+
+  novaVrednost: string = ""
+  noviSportovi: string[] = []
   novaSlika!: File
+
   poruka = ""
   porukaRez = ""
   dostupni_sportovi: string[] = []
@@ -56,28 +52,37 @@ export class Profil {
     }
   }
 
-  postavi(atribut: keyof typeof this.uredi){
-    let nova = this.novaVrednost
-    this.novaVrednost = ""
-    let uredi = true
-
+  postavi(atribut: keyof Korisnik){
     const predikat = (kor: Korisnik) => {
       if (!kor) {
-        this.poruka = "Postavljanje podatka nije uspelo"
-        this.uredi[atribut] = true
+        this.poruka = "Ažuriranje korisnika nije uspelo"
       }
       else {
         this.poruka = ""
-        this.uredi[atribut] = false
+        this.uredi = ""
         this.korisnik = kor
+        localStorage.setItem("korisnik", JSON.stringify(kor))
       }
     }
 
-    if (atribut == "profilna") {
-      this.korisnikServis.postaviProfilnu(this.korisnik.korisnicko_ime, this.novaSlika, this.novaSlika.type).subscribe(predikat)
+    if (this.uredi == "profilna") {
+      if (!this.novaSlika) {
+        this.uredi = ""
+        return
+      }
+      this.korisnikServis.postaviProfilnu(this.korisnik.korisnicko_ime, 
+          this.novaSlika, this.novaSlika.type).subscribe(predikat)
     }
+    else if (this.uredi == 'odabrani sportovi') {
+      this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: this.noviSportovi}).subscribe(predikat)
+    } 
     else {
-      this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: nova}).subscribe(predikat)
+      if (this.novaVrednost == "") {
+        this.uredi == ""
+        return
+      }
+      this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: this.novaVrednost}).subscribe(predikat)
+      this.novaVrednost = ""
     }
   }
 

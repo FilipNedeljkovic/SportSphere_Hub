@@ -1,81 +1,73 @@
 <table>
     <tr>
-        <td>Korisničko ime: </td>        
-        <td>{{korisnik.korisnicko_ime}}</td>
-    </tr>
-    <tr>
         <td>Ime: </td>
-        @if (!uredi.ime) {
-            <td>{{korisnik.ime}}</td>
-            <td><button (click)="uredi.ime= true">Uredi</button></td>
-        }
-        @else {
+        @if (uredi == "ime") {
             <td><input type="text" [(ngModel)]="novaVrednost"></td>
             <td><button (click)="postavi('ime')">Potvrdi</button></td>
-            {{poruka}}
+        }
+        @else {
+            <td>{{korisnik.ime}}</td>
+            <td><button (click)="uredi ='ime'">Uredi</button></td>
         }
     </tr>
     <tr>
         <td>Prezime: </td>
-        @if (!uredi.prezime) {
-            <td>{{korisnik.prezime}}</td>
-            <td><button (click)="uredi.prezime= true">Uredi</button></td>
-        }
-        @else {
+        @if (uredi == 'prezime') {
             <td><input type="text" [(ngModel)]="novaVrednost"></td>
             <td><button (click)="postavi('prezime')">Potvrdi</button></td>
-            {{poruka}}
+        }
+        @else {
+            <td>{{korisnik.prezime}}</td>
+            <td><button (click)="uredi = 'prezime'">Uredi</button></td>
         }
     </tr>
     <tr>
         <td>I-mejl: </td>
-        @if (!uredi.email) {
-            <td>{{korisnik.email}}</td>
-            <td><button (click)="uredi.telefon= true">Uredi</button></td>
-        }
-        @else {
+        @if (uredi == "email") {
             <td><input type="text" [(ngModel)]="novaVrednost"></td>
             <td><button (click)="postavi('email')">Potvrdi</button></td>
-            {{poruka}}
+        }
+        @else {
+            <td>{{korisnik.email}}</td>
+            <td><button (click)="uredi = 'email'">Uredi</button></td>
         }
     </tr>
     <tr>
         <td>Telefon: </td>
-        @if (!uredi.telefon) {
-            <td>{{korisnik.telefon}}</td>
-            <td><button (click)="uredi.telefon= true">Uredi</button></td>
-        }
-        @else {
+        @if (uredi == "telefon") {
             <td><input type="text" [(ngModel)]="novaVrednost"></td>
             <td><button (click)="postavi('telefon')">Potvrdi</button></td>
-            {{poruka}}
+        }
+        @else {
+            <td>{{korisnik.telefon}}</td>
+            <td><button (click)="uredi = 'telefon'">Uredi</button></td>
         }
     </tr>
     <tr>
         <td>Odabrani sportovi: </td>
-        @if (!uredi.sportovi) {
-            <td>{{korisnik.sportovi.join(", ")}}</td>
-            <td><button (click)="uredi.sportovi= true">Uredi</button></td>
-        }
-        @else {
-            <td><select multiple [(ngModel)]="novaVrednost">
+        @if (uredi == "odabrani sportovi") {
+            <td><select multiple [(ngModel)]="noviSportovi">
                 @for (sport of dostupni_sportovi; track $index) {
                     <option value="{{sport}}">{{sport}}</option>
                 }
                 </select></td>
             <td><button (click)="postavi('sportovi')">Potvrdi</button></td>
-            {{poruka}}
+        }
+        @else {
+            <td>{{korisnik.sportovi.join(", ")}}</td>
+            <td><button (click)="uredi = 'odabrani sportovi'">Uredi</button></td>
         }
     </tr>
 </table>
-@if (!uredi.profilna) {
-    <img [src]="korisnikServis.profilnaUrl(korisnik)" alt="Profilna">
-    <button (click)="uredi.profilna= true">Uredi</button>
-}
-@else {
+<img [src]="korisnikServis.profilnaUrl(korisnik)" alt="Profilna">
+@if (uredi == 'profilna') {
     <input type="file" (change)="selektovan($event)">
     <button (click)="postavi('profilna')">Potvrdi</button>
 }
+@else {
+    <button (click)="uredi = 'profilna'">Uredi</button>
+}
+<br> {{poruka}} <br>
 <hr>
 <table>
     <tr>

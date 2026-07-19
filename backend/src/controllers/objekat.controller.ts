@@ -19,7 +19,7 @@ export class ObjekatController {
     }
 
     dohvatiNove = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({status: "nov"}, {galerija: -1})
+        ObjekatModel.find({status: "nov"}, {galerija: 0})
             .then(objekti => res.json(objekti))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -32,7 +32,7 @@ export class ObjekatController {
 
     pretrazi = (req: express.Request, res: express.Response) => {
         ObjekatModel.find({status: "odobren",naziv: req.body.naziv, grad: req.body.grad, 
-            dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}}, {galerija: -1})
+            dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}}, {galerija: 0})
             .then(objekti => {
                 if (req.body.samo_danas) {
                     new RezervacijaController().rezervacije(req.body.naziv, req.body.grad, req.body.sport, req.body.tip)
@@ -78,7 +78,7 @@ export class ObjekatController {
     }
 
     saRezervacijom = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({PIB: {$in: req.body.pibovi}}, {galerija: -1})
+        ObjekatModel.find({PIB: {$in: req.body.pibovi}}, {galerija: 0})
             .then(niz => res.json(niz))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -152,7 +152,7 @@ export class ObjekatController {
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$set: req.body.atributi}).select("-galerija")
+        ObjekatModel.findOneAndUpdate({PIB: req.body.pib}, {$set: req.body.atributi}, {new: true}).select("-galerija")
             .then(obj => res.json(obj))
             .catch(err => {console.log(err); res.json(null)})
     }

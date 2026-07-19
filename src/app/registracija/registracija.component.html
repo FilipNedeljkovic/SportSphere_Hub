@@ -25,11 +25,10 @@
         <td><input type="text" [(ngModel)]="email"></td>
     </tr> 
     <tr>
-        <td><input type="checkbox" [(ngModel)]="generisi" (click)="generisiAvatar()"> Generiši avatar</td> 
+        <td><input type="checkbox" (click)="generisiAvatar()"> Generiši avatar</td> 
         <td>@if (!generisi) {<input type="file" (change)="selektovan($event)">}</td>
         @if (generisi) {
             <img [src]="avatarDataUri" alt="Avatar">
-            <button (click)="postaviProfilnu()">Sačuvaj kao profilnu sliku</button>
         }
     </tr>   
 </table>
@@ -68,6 +67,6 @@
             <td><input type="text" [(ngModel)]="pib"></td>
         </tr> 
     </table>
-    {{poruka}}
 }
 <button (click)="prijava()">Prijavi se</button>
+{{poruka}}

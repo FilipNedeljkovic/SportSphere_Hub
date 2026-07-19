@@ -2,4 +2,4 @@ Unesite novu lozinku: <br>
 <input type="password" [(ngModel)]="lozinka"> <br>
 <button (click)="potvrda()">Potvrdi</button>
 {{poruka}} <br>
-Novu lozinku možete uneti do: {{rok.getHours()}}:{{rok.getMinutes()}}
+Novu lozinku možete uneti do: {{rok.getHours()}}:@if(rok.getMinutes()<10){0}{{rok.getMinutes()}}

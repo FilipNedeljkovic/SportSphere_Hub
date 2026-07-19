@@ -10,6 +10,8 @@ export class KorisnikServis {
   private http = inject(HttpClient)
   url = "http://localhost:4000/korisnici"
 
+  cacheBuster = 0
+
   prijava(kor_ime: string, lozinka: string){
     return this.http.post<Korisnik>(`${this.url}/prijava`, {korisnicko_ime: kor_ime, lozinka: lozinka})
   }
@@ -39,7 +41,7 @@ export class KorisnikServis {
   }
 
   profilnaUrl(korisnik: Korisnik) {
-    return `${this.url}/${korisnik.korisnicko_ime}/profilna`;
+    return `${this.url}/${korisnik.korisnicko_ime}/profilna?t=${this.cacheBuster}`;
   }  
 
   postavi(kor_ime: string, atributi: any){
@@ -47,6 +49,8 @@ export class KorisnikServis {
   }
 
   postaviProfilnu(kor_ime: string, slika: File, tip: string){
+    this.cacheBuster = Date.now()
+
     const formData = new FormData()
     formData.append("korisnicko_ime", kor_ime)
     formData.append("profilna", slika)

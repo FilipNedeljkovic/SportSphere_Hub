@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 
 export class OpremaController {
     pretrazi = (req: express.Request, res: express.Response) => {
-        OpremaModel.find({pib: req.body.pib, sport: req.body.sport}, {slika: -1})
+        OpremaModel.find({pib: req.body.pib, sport: req.body.sport}, {slika: 0})
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }
@@ -42,13 +42,13 @@ export class OpremaController {
     }
 
     dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
-        OpremaModel.find({pib: {$in: req.body.pibovi}}, {slika: -1})
+        OpremaModel.find({pib: {$in: req.body.pibovi}}, {slika: 0})
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        OpremaModel.findOneAndUpdate({id: req.body.id_promocije}, req.body.atributi).select("-slika")
+        OpremaModel.findOneAndUpdate({id: req.body.id_promocije}, req.body.atributi, {new: true}).select("-slika")
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }

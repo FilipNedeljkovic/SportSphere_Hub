@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { createAvatar } from '@dicebear/core';
@@ -43,6 +43,7 @@ export class Registracija implements OnInit{
   private objekatServis = inject(ObjekatServis)
   private podaciServis = inject(PodaciServis)
   private router = inject(Router)
+  private cdr = inject(ChangeDetectorRef)
 
   ngOnInit(): void {
     this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
@@ -56,6 +57,7 @@ export class Registracija implements OnInit{
   }
 
   generisiAvatar(){
+    this.generisi = !this.generisi
     if (!this.generisi) {
       return
     }
@@ -65,11 +67,11 @@ export class Registracija implements OnInit{
     png.toDataUri().then(dataUri => {
       this.avatarDataUri = dataUri
     })
-    png.toArrayBuffer().then(arrayBuffer => this.avatarArrayBuffer = arrayBuffer as ArrayBuffer)
-  }
-
-  postaviProfilnu(){
-    this.profilna = new File([this.avatarArrayBuffer!], "avatar.png", {type: "image/png"})
+    png.toArrayBuffer().then(arrayBuffer => {
+      this.avatarArrayBuffer = arrayBuffer as ArrayBuffer
+      this.cdr.detectChanges()
+      this.profilna = new File([this.avatarArrayBuffer!], "avatar.png", {type: "image/png"})
+    })
   }
 
   prijava(){

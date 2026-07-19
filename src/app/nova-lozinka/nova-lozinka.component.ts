@@ -21,7 +21,7 @@ export class NovaLozinka implements OnInit{
 
   ngOnInit(): void {
     this.kor_ime = localStorage.getItem("kor_ime")!
-    this.rok = JSON.parse(localStorage.getItem("rok")!)
+    this.rok= new Date(JSON.parse(localStorage.getItem("rok")!))
   }
 
   potvrda(){
