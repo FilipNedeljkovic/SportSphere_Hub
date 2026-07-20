@@ -33,9 +33,8 @@ export class RezervacijeTreninzi implements OnInit {
   }
 
   proslo10Tr(tr: Trening){
-    let vreme = new Date()
-    vreme.setTime(Number.parseInt(tr.vreme.substring(0.2)))
-    return vreme.getTime() > new Date().getTime() + 10*60*1000
+    let vreme = new Date(tr.datum + 'T' + tr.vreme)
+    return vreme.getTime() < new Date().getTime() + 10*60*1000
   }
 
   proslo10Rez(rez: Rezervacija){

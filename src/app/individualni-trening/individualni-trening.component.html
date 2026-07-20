@@ -1,56 +1,59 @@
 <form>
     <table>
         <tr>
-            <td>Naziv objekta: </td>
-            <td><input name="" type="text" [(ngModel)]="naziv"></td>
-        </tr>
-        <tr>
-            <td>Grad: </td>
-            <td><input name="" type="text" [(ngModel)]="grad"></td>
+            <td>Objekat: </td>
+            <td><select name="obj" [(ngModel)]="indeks_pretraga">
+                @for (obj of objekti; track $index) {
+                    <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
+                }
+                </select></td>
         </tr>
         <tr>
             <td>Sport: </td>
-            <td><select name="" [(ngModel)]="sport">
-                @for (sport of sportovi; track $index) {
-                    <option value="{{sport}}">{{sport}}</option>
+            <td><select name="sport" [(ngModel)]="sport">
+                @for (sp of sportovi; track $index) {
+                    <option value="{{sp}}">{{sp}}</option>
                 }
             </select></td>
         </tr>
     </table>
     <button (click)="pretrazi()">Pretraži</button> <br>
 </form>
-<table>
-    <tr>
-        <th>Ime</th>
-        <th>Prezime</th>
-        <th>Specijalizacija</th>
-        <th>Prosečna ocena</th>
-        <th>Cena po satu</th>
-    </tr>
-    @for (trener of treneri; track $index) {
+@if (treneri.length > 0) {
+    <table>
         <tr>
-            <td>{{trener.ime}}</td>
-            <td>{{trener.prezime}}</td>
-            <td>{{trener.specijalizacija}}</td>
-            <td>{{trener.prosecna_ocena}}</td>
-            <td>{{trener.satnica}}</td>
-            
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Specijalizacija</th>
+            <th>Prosečna ocena</th>
+            <th>Cena po satu</th>
         </tr>
-    }
-</table>
-<form>
-    <select name="" [(ngModel)]="indeks_trenera">
         @for (trener of treneri; track $index) {
-            <option value="{{$index}}">{{trener.ime}} {{trener.prezime}}</option>
+            <tr>
+                <td>{{trener.ime}}</td>
+                <td>{{trener.prezime}}</td>
+                <td>{{trener.specijalizacija}}</td>
+                <td>{{trener.prosecna_ocena}}</td>
+                <td>{{trener.satnica}}</td>
+                
+            </tr>
         }
-    </select> <br>
-    <select name="" [(ngModel)]="indeks_objekta">
-        @for (obj of treneri[indeks_trenera].objekti; track $index) {
-            <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option>
-        }
-    </select>
-    <input name="" type="date" [(ngModel)]="datum">
-    <input name="" type="time" [(ngModel)]="vreme">
-    <button (click)="zakazi()">Zakaži</button>
-    {{poruka}}
-</form>
+    </table>
+    Zakazivanje treninga: <br>
+    <form>
+        <select name="indeks_trenera" [(ngModel)]="indeks_trenera">
+            @for (trener of treneri; track $index) {
+                <option value="{{$index}}">{{trener.ime}} {{trener.prezime}}</option>
+            }
+        </select> <br>
+        <select name="indeks_objekta" [(ngModel)]="indeks_objekta">
+            @for (obj of treneri[indeks_trenera].objekti; track $index) {
+                <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option> 
+            }
+        </select> <br>
+        <input name="datum" type="date" [(ngModel)]="datum"> <br>
+        <input name="vreme" type="time" [(ngModel)]="vreme"> <br>
+        <button (click)="zakazi()">Zakaži</button>
+        {{poruka}}
+    </form>
+}

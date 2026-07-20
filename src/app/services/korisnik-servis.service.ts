@@ -63,7 +63,7 @@ export class KorisnikServis {
     return this.http.post<boolean>(`${this.url}/ukloniOglas`, {korisnicko_ime: kor_ime, id_oglasa: id_oglasa})
   }
 
-  novaOcena(kor_ime: string, pib: number, atribut: string){
+  novaOcena(kor_ime: string, pib: number, atribut: "svidjanja" | "komentara"){
     return this.http.post<boolean>(`${this.url}/novaOcena`, {korisnicko_ime: kor_ime, pib: pib, atribut: atribut})
   }
 

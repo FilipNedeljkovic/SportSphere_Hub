@@ -1,5 +1,5 @@
 Rezervacije: <br>
-<table>
+<table> 
     @for (rez of rezervacije; track $index) {
         <tr>
             <td>{{rez.sportista}}</td>
@@ -22,11 +22,12 @@ Treninzi: <br>
             <td>{{tr.sportista}}</td>
             <td>{{tr.objekat}}</td>
             <td>{{tr.grad}}</td>
+            <td>{{tr.datum}}</td>
             <td>{{tr.vreme}}</td>
+            @if (proslo10Tr(tr)) {
+                <button (click)="postaviStatusTr(tr, 'odradjen')">Potvrdi</button>
+                <button (click)="postaviStatusTr(tr, 'propusten')">Odjavi</button>
+            }
         </tr>
-        @if (proslo10Tr(tr)) {
-            <button (click)="postaviStatusTr(tr, 'odradjen')">Potvrdi</button>
-            <button (click)="postaviStatusTr(tr, 'propusten')">Odjavi</button>
-        }
     }
 </table>

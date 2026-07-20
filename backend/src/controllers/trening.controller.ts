@@ -18,7 +18,7 @@ export class TreningController {
     }
 
     dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
-        TreningModel.find({pib: {$in: req.body.pibovi}})
+        TreningModel.find({pib_objekta: {$in: req.body.pibovi}, status: 'zakazan'})
             .then(treninzi => res.json(treninzi))
             .catch(err => {console.log(err); res.json(null)})
     }

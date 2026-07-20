@@ -5,6 +5,7 @@ import { ObjekatServis } from '../services/objekat-servis.service';
 import { FormsModule } from '@angular/forms';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
+import { TreningServis } from '../services/trening-servis.service';
 
 @Component({
   selector: 'app-ocene',
@@ -25,6 +26,7 @@ export class Ocene implements OnInit {
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
   private rezervacijaServis = inject(RezervacijaServis)
+  private treningServis = inject(TreningServis)
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
@@ -35,14 +37,21 @@ export class Ocene implements OnInit {
           pibovi.add(rez.pib)
         }
       })
-      this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
+      this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+        data.forEach(t => {
+          if (t.status == "odradjen") {
+            pibovi.add(t.pib_objekta)
+          }
+        })
+        this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
+      })
     })
   }
 
   svidjanje(pozitivno = true){
     this.poruka = ""
     const br_ocena = this.korisnik.br_ocena_po_objektu.find(el => el.pib = this.objekti[this.indeks].PIB)
-    if (br_ocena?.svidjanja! == br_ocena?.maks!) {
+    if (br_ocena?.svidjanja! >= br_ocena?.maks!) {
       this.poruka = "Ostavljen maksimalni broj sviđanja"
       return
     }
@@ -57,6 +66,8 @@ export class Ocene implements OnInit {
             .subscribe(ok => {
               if (ok) {
                 br_ocena!.svidjanja++
+                localStorage.setItem("korisnik", JSON.stringify(this.korisnik))
+                this.ngOnInit()
               }
             })
       }
@@ -64,13 +75,14 @@ export class Ocene implements OnInit {
   }
 
   najnoviji(){
-    return this.objekti[this.indeks].komentari.sort((a,b) => b.vreme.getTime() - a.vreme.getTime()).slice(0, 5)
+    return this.objekti[this.indeks].komentari.sort((a,b) => 
+        new Date(b.vreme).getTime() - new Date(a.vreme).getTime()).slice(0, 5)
   }
 
   noviKomentar(){
     this.porukaKom = ""
     const br_ocena = this.korisnik.br_ocena_po_objektu.find(el => el.pib = this.objekti[this.indeks].PIB)
-    if (br_ocena?.komentara! == br_ocena?.maks!) {
+    if (br_ocena?.komentara! >= br_ocena?.maks!) {
       this.porukaKom = "Ostavljen maksimalni broj komentara"
       return
     }
@@ -79,12 +91,15 @@ export class Ocene implements OnInit {
         {autor: this.korisnik.korisnicko_ime, tekst: this.tekst, vreme: new Date()}).subscribe(uspeh => {
           if (!uspeh) {
             this.porukaKom = "Greška prilikom ostavljanja komentara"
+            return
           }
           else {
             this.korisnikServis.novaOcena(this.korisnik.korisnicko_ime, this.objekti[this.indeks].PIB, "komentara")
                 .subscribe(ok => {
                   if (ok) {
                     br_ocena!.komentara++
+                    localStorage.setItem("korisnik", JSON.stringify(this.korisnik))
+                    this.ngOnInit()
                   }
                 })
           }

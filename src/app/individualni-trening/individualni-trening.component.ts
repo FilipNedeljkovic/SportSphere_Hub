@@ -21,9 +21,8 @@ export class IndividualniTrening implements OnInit {
   treneri: Trener[] = []
   korisnik!: Korisnik
 
-  naziv = ""
-  grad = ""
   sport?: string
+  indeks_pretraga = 0
 
   indeks_trenera = 0
   indeks_objekta = 0
@@ -37,18 +36,25 @@ export class IndividualniTrening implements OnInit {
   private podaciServis = inject(PodaciServis)
 
   ngOnInit(): void {
+    this.objekatServis.dohvati({}).subscribe(data => this.objekti = data)
     this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
   }
 
   pretrazi(){
-    this.trenerServis.pretrazi(this.naziv, this.grad, this.sport).subscribe(data => this.treneri = data)
+    this.trenerServis.pretrazi(this.objekti[this.indeks_pretraga].naziv, 
+        this.objekti[this.indeks_pretraga].grad, this.sport).subscribe(data => this.treneri = data)
   }
 
   zakazi(){
     this.poruka = ""
     if(this.datum == "" || this.vreme == ""){
       this.poruka = "Popunite neophodna polja"
+      return
+    }
+
+    if (new Date(this.datum + 'T' + this.vreme) < new Date()) {
+      this.poruka = "Loše izabrano vreme termina"
       return
     }
 
