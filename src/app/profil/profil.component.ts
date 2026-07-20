@@ -9,6 +9,8 @@ import { Trening } from '../models/trening';
 import { TreningServis } from '../services/trening-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { PodaciServis } from '../services/podaci-servis.service';
+import { Porudzbina } from '../models/porudzbina';
+import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 
 @Component({
   selector: 'app-profil',
@@ -23,7 +25,6 @@ export class Profil {
 
   uredi: "ime" | "prezime" | "email" | "telefon" | "odabrani sportovi" | "profilna" | "" = "" 
 
-
   novaVrednost: string = ""
   noviSportovi: string[] = []
   novaSlika!: File
@@ -33,9 +34,12 @@ export class Profil {
   dostupni_sportovi: string[] = []
   sortiranjeAtr = ""
 
+  aktivne: Porudzbina[] = []
+  sve_porudzbine: Porudzbina[] = []
+
   private router = inject(Router)
   korisnikServis = inject(KorisnikServis)
-  private objekatServis = inject(ObjekatServis)
+  private porudzbinaServis = inject(PorudzbinaServis)
   private treningServis = inject(TreningServis)
   private rezervacijaServis = inject(RezervacijaServis)
   private podaciServis = inject(PodaciServis)
@@ -46,6 +50,14 @@ export class Profil {
       this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
       this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.treninzi = data)
       this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.rezervacije = data)
+      this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+        this.sve_porudzbine = data
+        data.forEach(el => {
+          if (el.status == "naruceno") {
+            this.aktivne.push(el)
+          }
+        })
+      })
     }
     else {
       this.router.navigate([""])
@@ -125,5 +137,24 @@ export class Profil {
       f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].localeCompare(b[atribut]))
     }
     this.rezervacije.sort(f)
+  }
+
+  suma(porudzbina: Porudzbina){
+    let ukupno = 0
+    porudzbina.oprema.forEach(o => ukupno += o.cena)
+    return ukupno
+  }
+
+  formatiraj(porudzbina: Porudzbina){
+    return porudzbina.oprema.map(op => op.naziv + ": " + op.cena).join(", ")
+  }
+
+  otkaziPorudzbinu(porudzbina: Porudzbina){
+    this.porudzbinaServis.otkazi(porudzbina.id).subscribe(uspeh => {
+      if (uspeh) {
+        this.aktivne.splice(this.aktivne.indexOf(porudzbina), 1)
+        this.ngOnInit()
+      }
+    })
   }
 }

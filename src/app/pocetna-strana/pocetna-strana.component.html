@@ -23,18 +23,18 @@
             {{obj.naziv}} - {{obj.grad}}
         </div>
     }
-    
+    <hr>
     Promocije: <br>
     @for (promocija of promocije; track $index) {
         <div>
             {{promocija.naziv}} <br>
             {{promocija.objekat}} <br>
             {{promocija.sport}} <br>
-            {{promocija.pocetak}} - {{promocija.kraj}} <br>
+            {{promocija.pocetak | date: "dd.MM"}} - {{promocija.kraj | date: "dd.MM."}} <br>
             popust: {{promocija.popust}} @if (promocija.tip == "fiksni") {RSD} @else {%}
         </div>
     }
-
+    <hr>
     Pretraži objekte: <br>
     <form>
         Naziv objekta: <input name="naziv" type="text" [(ngModel)]="naziv"> <br>
@@ -58,20 +58,23 @@
         <button (click)="pretrazi()">Pretraži</button> <br>
     </form>
 
-    <table>
-        <tr>
-            <th (click)="sortiraj('naziv')">Naziv</th>
-            <th (click)="sortiraj('grad')">Mesto</th>
-            <th (click)="sortiraj('sport')">Sport</th>
-            <th (click)="sortiraj('tip')">Tip terena</th>
-        </tr>
-        @for (pr of prostori; track $index) {
+    @if (prostori.length > 0) {
+        <table>
             <tr>
-                <td>{{pr.objekat}}</td>
-                <td>{{pr.grad}}</td>
-                <td>{{pr.sport}}</td>
-                <td>{{pr.tip}}</td>
+                <th (click)="sortiraj('naziv')">Naziv</th>
+                <th (click)="sortiraj('grad')">Mesto</th>
+                <th (click)="sortiraj('sport')">Sport</th>
+                <th (click)="sortiraj('tip')">Tip terena</th>
             </tr>
-        }
-    </table>
+            @for (pr of prostori; track $index) {
+                <tr>
+                    <td>{{pr.objekat}}</td>
+                    <td>{{pr.grad}}</td>
+                    <td>{{pr.sport}}</td>
+                    <td>{{pr.tip}}</td>
+                    <button (click)="detalji(objekatProstora.get(pr)!, pr)">Detalji</button>
+                </tr>
+            }
+        </table>
+    }
 </body>

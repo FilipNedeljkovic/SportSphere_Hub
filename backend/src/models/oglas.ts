@@ -13,7 +13,6 @@ let OglasSchema = new Schema({
     termin: String,
     br_nedostajucih: Number,
     autor: String,
-    prikazi: Boolean,
     zahtevi: [{
         ime: String, 
         prezime: String, 

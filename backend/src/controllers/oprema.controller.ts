@@ -10,7 +10,9 @@ export class OpremaController {
     }
 
     nova = (req: express.Request, res: express.Response) => {
-        const oprema = new OpremaModel(req.body.oprema)
+        const podaci = JSON.parse(req.body.oprema)
+        delete podaci.slika
+        const oprema = new OpremaModel(podaci)
 
         if (req.file) {
             oprema.slika = req.file.buffer
@@ -48,7 +50,7 @@ export class OpremaController {
     }
 
     postavi = (req: express.Request, res: express.Response) => {
-        OpremaModel.findOneAndUpdate({id: req.body.id_promocije}, req.body.atributi, {new: true}).select("-slika")
+        OpremaModel.findOneAndUpdate({id: req.body.id_opreme}, req.body.atributi, {new: true}).select("-slika")
             .then(oprema => res.json(oprema))
             .catch(err => {console.log(err); res.json(null)})
     }

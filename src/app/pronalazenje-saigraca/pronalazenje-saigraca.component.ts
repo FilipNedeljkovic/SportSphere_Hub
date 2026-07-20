@@ -5,10 +5,11 @@ import { FormsModule } from '@angular/forms';
 import { OglasServis } from '../services/oglas-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { KorisnikServis } from '../services/korisnik-servis.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-pronalazenje-saigraca',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './pronalazenje-saigraca.component.html',
   styleUrl: './pronalazenje-saigraca.component.css',
 })
@@ -37,6 +38,7 @@ export class PronalazenjeSaigraca implements OnInit {
     this.generisiSate()
     this.objekatServis.dohvatiAtribut("grad").subscribe(data => this.gradovi = data)
     this.objekatServis.dohvatiAtribut("dostupni_prostori.sport").subscribe(data => this.sportovi = data)
+    this.oglasServis.dohvati().subscribe(data => this.oglasi = data)
   }
 
   generisiSate(): void {
@@ -64,6 +66,7 @@ export class PronalazenjeSaigraca implements OnInit {
     this.oglasServis.objavi(oglas).subscribe(uspeh => {
       if (uspeh) {
         this.poruka = "Oglas je uspešno objavljen"
+        this.ngOnInit()
       }
       else {
         "Greska prilikom objavljivanja oglasa"
@@ -75,6 +78,7 @@ export class PronalazenjeSaigraca implements OnInit {
     this.oglasServis.zatvori(oglas.id).subscribe(uspeh => {
       if (uspeh) {
         this.oglasi.splice(this.oglasi.indexOf(oglas), 1)
+        this.ngOnInit()
       }
     })
   }
@@ -84,7 +88,7 @@ export class PronalazenjeSaigraca implements OnInit {
       if (uspeh) {
         oglas.zahtevi.splice(oglas.zahtevi.indexOf(zahtev), 1)
         if (potvrdno) 
-          oglas.br_nedostajucih++
+          oglas.br_nedostajucih--
       }
     })
   }
@@ -94,6 +98,7 @@ export class PronalazenjeSaigraca implements OnInit {
     this.oglasServis.posaljiZahtev(oglas.id, zahtev).subscribe(uspeh => {
         if (uspeh) {
           this.odabrani.push({oglas: oglas, status: 'novi'})
+          this.ngOnInit()
         }
       })
   }
@@ -103,6 +108,7 @@ export class PronalazenjeSaigraca implements OnInit {
       if (uspeh) {
         this.korisnik.odabrani_oglasi.splice(
             this.korisnik.odabrani_oglasi.indexOf({id: odabran.oglas.id, status: odabran.status}), 1)
+        this.ngOnInit()
       }
     })
   }

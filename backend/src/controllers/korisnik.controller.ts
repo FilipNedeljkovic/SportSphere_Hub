@@ -74,17 +74,17 @@ export class KorisnikController {
     }
 
     zaboravljena_lozinka = (req: express.Request, res: express.Response) => {
-        let rok: Date = new Date(new Date().getTime() + 30*60*1000)
-        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.kor_ime_ili_imejl}, 
-                {$set: {rok: rok}}).select("-profilna -lozinka")
+        let rok = new Date(new Date().getTime() + 30*60*1000)
+        KorisnikModel.findOneAndUpdate({korisnicko_ime: req.body.kor_ime_ili_imejl, status: "odobren"}, 
+                {$set: {rok: rok}}, {new: true}).select("-profilna -lozinka")
             .then(korisnik => {
                 if (korisnik) {
-                    res.json({korisnicko_ime: korisnik.korisnicko_ime, rok: korisnik.rok})
+                    res.json({korisnicko_ime: korisnik.korisnicko_ime, rok: rok})
                 }
                 else {
                     KorisnikModel.findOneAndUpdate({email: req.body.kor_ime_ili_imejl}, 
-                            {$set: {rok: rok}}).select("-profilna -lozinka")
-                        .then(kor => res.json({korisnicko_ime: kor!.korisnicko_ime, rok: kor!.rok}))
+                            {$set: {rok: rok}}, {new: true}).select("-profilna -lozinka")
+                        .then(kor => res.json({korisnicko_ime: kor!.korisnicko_ime, rok: rok}))
                         .catch(err => {console.log(err); res.json(null)})
                 }
             })
@@ -101,7 +101,7 @@ export class KorisnikController {
                             delete kor.lozinka
                             korisnik!.lozinka = hash
                             korisnik!.save()
-                                .then(p => res.json(kor))
+                                .then(p => { console.log("Sačuvano:", p); res.json(kor)})
                                 .catch(err => {console.log(err); res.json(null)})
                         })
                         .catch(err => {console.log(err); res.json(null)})

@@ -9,10 +9,11 @@ import { OpremaServis } from '../services/oprema-servis.service';
 import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { PodaciServis } from '../services/podaci-servis.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-promocije-oprema',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './promocije-oprema.component.html',
   styleUrl: './promocije-oprema.component.css',
 })
@@ -28,8 +29,14 @@ export class PromocijeOprema implements OnInit {
   indeks3 = 0
   indeks4 = 0
 
+  posmatrana_oprema: Oprema[] = []
+  posmatrane_promocije: Promocija[] = []
+
   uredi: "pocetak" | "kraj" | "tip" | "vrednost" | "sport" | "cena" | "stanje" | "" = ""
-  novaVrednost: string | number | Date = ""
+  novaVrednost = ""
+  noviDatum?: Date
+  noviVrPopusta = 0
+  novaVrOprema = 0
 
   naziv_promocije = ""
   pocetak = ""
@@ -59,8 +66,14 @@ export class PromocijeOprema implements OnInit {
     this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     const pibovi = this.objekti.map(obj => obj.PIB)
     this.promocijaServis.dohvatiZaObjekte(pibovi).subscribe(data => this.promocije = data)
-    this.opremaServis.dohvatiZaObjekte(pibovi).subscribe(data => this.oprema = data)
-    this.porudzbinaServis.dohvatiZaObjekte(pibovi).subscribe(data => this.porudzbine = data)
+    this.opremaServis.dohvatiZaObjekte(pibovi).subscribe(data => {
+      this.oprema = data
+      this.posmatrana_oprema = this.oprema.filter(o => o.pib == this.objekti[this.indeks3].PIB)
+    })
+    this.porudzbinaServis.dohvatiZaObjekte(pibovi).subscribe(data => {
+      this.porudzbine = data
+      this.posmatrane_promocije = this.promocije.filter(p => p.pib_objekta == this.objekti[this.indeks].PIB)
+    })
   }
   
   noviPopust(){
@@ -68,10 +81,10 @@ export class PromocijeOprema implements OnInit {
     if (this.naziv_promocije == "" || this.pocetak == "" || this.kraj == "") {
       this.poruka = "Popunite neophodna polja"
     }
-    else if (this.tip_popusta == "procenat" && (this.vrednost < 0 || this.vrednost > 100)) {
+    else if (this.tip_popusta == "procenat" && (this.vrednost <= 0 || this.vrednost >= 100)) {
       this.poruka = "Loša vrednost popusta"
     }
-    else if (this.tip_popusta == "fiksni" && this.vrednost < 0) {
+    else if (this.tip_popusta == "fiksni" && this.vrednost <= 0) {
       this.poruka = "Loša vrednost popusta"
     }
     else {
@@ -83,6 +96,7 @@ export class PromocijeOprema implements OnInit {
       promocija.pib_objekta = this.objekti[this.indeks].PIB
       promocija.tip = this.tip_popusta
       promocija.popust = this.vrednost
+      promocija.sport = this.sport_promocija
 
       this.promocijaServis.nova(promocija).subscribe(uspeh => {
         if (uspeh) {
@@ -96,19 +110,43 @@ export class PromocijeOprema implements OnInit {
   }
 
   postavi(atribut: keyof Promocija){
-    let nova = this.novaVrednost
-    this.novaVrednost = ""
-
-    this.promocijaServis.postavi(this.promocije[this.indeks2].id, {[atribut]: nova}).subscribe(pr => {
+   const predikat = (pr: Promocija) => {
       if (!pr) {
         this.porukaUrediPr = "Ažuriranje promocije nije uspelo"
       }
       else {
         this.porukaUrediPr = ""
         this.uredi = ""
-        this.promocije[this.indeks2] = pr
+        this.posmatrane_promocije[this.indeks2] = pr
+        this.ngOnInit()
       }
-    })
+    }
+
+    this.uredi = ""
+    if (atribut == "popust") {
+      if (this.noviVrPopusta <= 0) {
+        return
+      }
+      this.promocijaServis.postavi(this.posmatrane_promocije[this.indeks2].id, 
+          {[atribut]: this.noviVrPopusta}).subscribe(predikat)
+      this.noviVrPopusta = 0
+    }
+    else if (atribut == "pocetak" || atribut == "kraj") {
+      if (!this.noviDatum) {
+        return
+      }
+      this.promocijaServis.postavi(this.posmatrane_promocije[this.indeks2].id, 
+          {[atribut]: this.noviDatum}).subscribe(predikat)
+      this.noviDatum = undefined
+    }
+    else {
+      if (this.novaVrednost == "") {
+        return
+      }
+      this.promocijaServis.postavi(this.posmatrane_promocije[this.indeks2].id, 
+          {[atribut]: this.novaVrednost}).subscribe(predikat)
+      this.novaVrednost = ""
+    }
   }
 
   nova_slika(dogadjaj: Event){
@@ -121,13 +159,13 @@ export class PromocijeOprema implements OnInit {
   novaOprema(){
     this.poruka = ""
     if (this.naziv_opreme == "" || this.sport_oprema == "" || !this.slika) {
-      this.poruka = "Popunite neophodna polja"
+      this.porukaNovaOp = "Popunite neophodna polja"
     }
     else if (this.cena <= 0) {
-      this.poruka = "Loša cena"
+      this.porukaNovaOp = "Loša cena"
     }
     else if (this.stanje < 0) {
-      this.poruka = "Loša vrednost stanja"
+      this.porukaNovaOp = "Loša vrednost stanja"
     }
     else {
       const oprema = new Oprema()
@@ -141,27 +179,33 @@ export class PromocijeOprema implements OnInit {
 
       this.opremaServis.nova(oprema).subscribe(uspeh => {
         if (uspeh) {
-          this.poruka = "Oprema je dodata"
+          this.porukaNovaOp = "Oprema je dodata"
         }
         else {
-          this.poruka = "Greška prilikom dodavanja opreme"
+          this.porukaNovaOp = "Greška prilikom dodavanja opreme"
         }
       })
     }
   }
 
   postaviOprema(atribut: keyof Oprema){
-    let nova = this.novaVrednost
-    this.novaVrednost = ""
+    let nova = this.novaVrOprema
+    this.novaVrOprema = 0
 
-    this.opremaServis.postavi(this.oprema[this.indeks4].id, {[atribut]: nova}).subscribe(o => {
+    if (nova <= 0) {
+      this.uredi = ""
+      return
+    }
+
+    this.opremaServis.postavi(this.posmatrana_oprema[this.indeks4].id, {[atribut]: nova}).subscribe(o => {
       if (!o) {
         this.porukaUrediO = "Ažuriranje opreme nije uspelo"
       }
       else {
         this.porukaUrediO = ""
         this.uredi = ""
-        this.oprema[this.indeks4] = o
+        this.posmatrana_oprema[this.indeks4] = o
+        this.ngOnInit()
       }
     })
   }

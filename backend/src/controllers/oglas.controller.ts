@@ -44,4 +44,10 @@ export class OglasController {
             .then(oglas => {res.json(true)})
             .catch(err => {console.log(err); res.json(false)})
     } 
+
+    dohvati = (req: express.Request, res: express.Response) => {
+        OglasModel.find({datum: {$gt: new Date()}})
+            .then(oglasi => {res.json(oglasi)})
+            .catch(err => {console.log(err); res.json(false)})
+    }     
 }

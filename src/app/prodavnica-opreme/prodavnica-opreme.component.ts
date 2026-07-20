@@ -21,10 +21,9 @@ export class ProdavnicaOpreme implements OnInit {
   sport = ""
   indeks = 0
   oprema: Oprema[] = []
-  slikeUrl: string[] = []
   objekti: Objekat[] = []
 
-  korpa!: Porudzbina
+  korpa = new Porudzbina()
   prikaziKorpu = false
   poruka = ""
 
@@ -56,10 +55,9 @@ export class ProdavnicaOpreme implements OnInit {
     }
 
     if (this.sport != "") {
-      this.opremaServis.pretrazi(this.objekti[this.indeks].PIB, this.sport).subscribe(data => {this.oprema = data
-        data.forEach(el => {
-          this.slikeUrl.push(URL.createObjectURL(el.slika!))
-        });
+      this.opremaServis.pretrazi(this.objekti[this.indeks].PIB, this.sport).subscribe(data => {
+        this.oprema = data
+        this.oprema.forEach(o => o.koliko = 0)
       })
     }
   }
@@ -68,36 +66,15 @@ export class ProdavnicaOpreme implements OnInit {
     let postoji = false
     for (const o of this.korpa.oprema) {
       if (op.naziv == o.naziv) {
-        if (op.stanje == o.kolicina) {
-          return
-        }
-        o.kolicina++
-        o.cena += op.cena
+        o.kolicina += op.koliko
+        o.cena += op.cena * op.koliko
         postoji = true
         break
       }
     }
 
-    if (!postoji && op.stanje > 0) {
-      this.korpa.oprema.push({naziv: op.naziv, sport: op.sport, kolicina: 1, cena: op.cena})
-    }
-    op.koliko++
-  }
-
-  oduzmi(op: Oprema){
-    for (const o of this.korpa.oprema) {
-      if (op.naziv == o.naziv) {
-        if (o.kolicina == 1) {
-          this.korpa.oprema.splice(this.korpa.oprema.indexOf(o), 1)
-        }
-        else {
-          o.kolicina--
-          o.cena -= op.cena
-        }
-
-        op.koliko--
-        break
-      }
+    if (!postoji) {
+      this.korpa.oprema.push({naziv: op.naziv, sport: op.sport, kolicina: op.koliko, cena: op.cena * op.koliko})
     }
   }
 
@@ -107,9 +84,14 @@ export class ProdavnicaOpreme implements OnInit {
       return
 
     this.korpa.pib_objekta = this.objekti[this.indeks].PIB
+    this.korpa.narucilac = this.korisnik.korisnicko_ime
     this.porudzbinaServis.nova(this.korpa).subscribe(uspeh => {
       if (!uspeh) {
         this.poruka = "Greška prilikom naručivanja"
+      }
+      else {
+        this.korpa.oprema = []
+        this.ngOnInit()
       }
     })
   }
@@ -118,17 +100,5 @@ export class ProdavnicaOpreme implements OnInit {
     let ukupno = 0
     porudzbina.oprema.forEach(o => ukupno += o.cena)
     return ukupno
-  }
-
-  formatiraj(porudzbina: Porudzbina){
-    return porudzbina.oprema.map(op => op.naziv + ": " + op.cena).join(", ")
-  }
-
-  otkazi(porudzbina: Porudzbina){
-    this.porudzbinaServis.otkazi(porudzbina.id).subscribe(uspeh => {
-      if (uspeh) {
-        this.aktivne.splice(this.aktivne.indexOf(porudzbina), 1)
-      }
-    })
   }
 }

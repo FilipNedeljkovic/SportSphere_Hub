@@ -106,3 +106,24 @@ Treninzi:
         </tr>
     }
 </table>
+
+Aktivne narudžbine: <br>
+<table>
+    @for (o of aktivne; track $index) {
+        <tr>
+            <td>{{formatiraj(o)}}</td>
+            <td>Ukupno: {{suma(o)}}</td>
+            <button (click)="otkaziPorudzbinu(o)">Otkazi</button>
+        </tr>
+    }
+</table>
+Istorija kupovine: <br>
+<table>
+    @for (o of sve_porudzbine; track $index) {
+        <tr>
+            <td>{{formatiraj(o)}}</td>
+            <td>{{suma(o)}}</td>
+            <td>{{o.status}}</td>
+        </tr>
+    }
+</table>

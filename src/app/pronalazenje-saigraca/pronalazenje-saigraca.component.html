@@ -2,7 +2,7 @@
     <table>
         <tr>
             <td>Sport: </td>
-            <td><select name="" [(ngModel)]="sport">
+            <td><select name="sport" [(ngModel)]="sport">
                 @for (sp of sportovi; track $index) {
                     <option value="{{sp}}">{{sp}}</option>
                 }
@@ -10,19 +10,19 @@
         </tr>
         <tr>
             <td>Grad: </td>
-            <td><select name="" [(ngModel)]="grad">
+            <td><select name="grad" [(ngModel)]="grad">
                 @for (gr of gradovi; track $index) {
-                    <option value="{{gr}}">gr</option>
+                    <option value="{{gr}}">{{gr}}</option>
                 }
             </select></td>
         </tr>
         <tr>
             <td>Datum: </td>
-            <td><input name="" type="date" [(ngModel)]="datum"></td>
+            <td><input name="datum" type="date" [(ngModel)]="datum"></td>
         </tr>
         <tr>
             <td>Termin: </td>
-            <td><select name="" [(ngModel)]="termin">
+            <td><select name="termin" [(ngModel)]="termin">
                 @for (sat of sati; track $index) {
                     <option value="{{sat}}">{{sat}}</option>
                 }
@@ -30,7 +30,7 @@
         </tr>
         <tr>
             <td>Broj nedostajućih saigrača: </td>
-            <td><input name="" type="text" [(ngModel)]="br_nedostajucih"></td>
+            <td><input name="br_nedostajucih" type="text" [(ngModel)]="br_nedostajucih"></td>
         </tr>
     </table>
     <button (click)="objaviOglas()">Objavi oglas</button>
@@ -48,33 +48,32 @@
         <tr>
             <td>{{oglas.sport}}</td>
             <td>{{oglas.grad}}</td>
-            <td>{{oglas.datum}}</td>
+            <td>{{oglas.datum | date: "dd.MM.yyyy."}}</td>
             <td>{{oglas.termin}}</td>
-            <td>{{oglas.sport}}</td>
-        </tr>
-        @if (oglas.autor == korisnik.korisnicko_ime) {
-            @if (oglas.br_nedostajucih == 0) {
-                <button (click)="zatvori(oglas)">Zatvori oglas</button>
-            }
-            @else {
-                <button (click)="oglas.prikazi = !oglas.prikazi">Zahtevi za pridruživanje</button>
-                @if (oglas.prikazi) {
-                    @for (zahtev of oglas.zahtevi; track $index) {
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td>{{zahtev.ime}}</td>
-                            <td>{{zahtev.prezime}}</td>
-                            <td>{{zahtev.email}}</td>
-                        </tr>
-                        <button (click)="prihvati(oglas, zahtev)">Prihvati</button>
-                        <button (click)="prihvati(oglas, zahtev, false)">Odbij</button>
-                    }
+            @if (oglas.autor == korisnik.korisnicko_ime) {
+                @if (oglas.br_nedostajucih == 0) {
+                    <button (click)="zatvori(oglas)">Zatvori oglas</button>
+                }
+                @else {
+                    <td><button (click)="oglas.prikazi = !oglas.prikazi">Zahtevi za pridruživanje</button></td>
                 }
             }
-        }
-        @else if (oglas.br_nedostajucih > 0) {
-            <button (click)="posaljiZahtev(oglas)">Posalji zahtev</button>
+            @else if (oglas.br_nedostajucih > 0 && !odabrani.some(o => oglas.id == o.oglas.id)) {
+                <button (click)="posaljiZahtev(oglas)">Posalji zahtev</button>
+            }
+        </tr>
+        @if (oglas.prikazi && oglas.autor == korisnik.korisnicko_ime && oglas.br_nedostajucih > 0) {
+            @for (zahtev of oglas.zahtevi; track $index) {
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td>{{zahtev.ime}}</td>
+                    <td>{{zahtev.prezime}}</td>
+                    <td>{{zahtev.email}}</td>
+                    <button (click)="prihvati(oglas, zahtev)">Prihvati</button>
+                    <button (click)="prihvati(oglas, zahtev, false)">Odbij</button>
+                </tr>
+            }
         }
     }
 </table>
@@ -85,9 +84,8 @@
             <tr>
                 <td>{{o.oglas.sport}}</td>
                 <td>{{o.oglas.grad}}</td>
-                <td>{{o.oglas.datum}}</td>
+                <td>{{o.oglas.datum | date: "dd.MM.yyyy."}}</td>
                 <td>{{o.oglas.termin}}</td>
-                <td>{{o.oglas.sport}}</td>
                 <td>{{o.status}}</td>
             </tr>
             @if (o.status == 'odbijen' || o.status == 'prihvacen') {

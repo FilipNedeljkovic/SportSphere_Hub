@@ -26,4 +26,8 @@ export class OglasServis {
     return this.http.post<boolean>(`${this.url}/posaljiZahtev`, 
         {id_oglasa: id_oglasa, zahtev: zahtev})
   }
+
+  dohvati(){
+    return this.http.get<Oglas[]>(`${this.url}/dohvati`, {})
+  }
 }

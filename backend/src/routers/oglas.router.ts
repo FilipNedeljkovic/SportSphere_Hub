@@ -11,4 +11,6 @@ oglasRouter.route("/prihvatiZahtev").post((req, res) => {new OglasController().p
 
 oglasRouter.route("/posaljiZahtev").post((req, res) => {new OglasController().posaljiZahtev(req, res)})
 
+oglasRouter.route("/dohvati").get((req, res) => {new OglasController().dohvati(req, res)})
+
 export default oglasRouter

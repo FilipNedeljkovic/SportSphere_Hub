@@ -9,10 +9,11 @@ import { SportskiProstor } from '../models/sportski_prostor';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PodaciServis } from '../services/podaci-servis.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-pocetna-strana',
-  imports: [Prijava, Registracija, FormsModule],
+  imports: [Prijava, Registracija, FormsModule, DatePipe],
   templateUrl: './pocetna-strana.component.html',
   styleUrl: './pocetna-strana.component.css',
 })
@@ -22,9 +23,11 @@ export class PocetnaStrana implements OnInit {
 
   promocije: Promocija[] = []
   najbolji_objekti: Objekat[] = []
-  prostori: SportskiProstor[] = []
   gradovi: string[] = []
   sportovi: string[] = []
+
+  prostori: SportskiProstor[] = []
+  objekatProstora = new Map<SportskiProstor, Objekat>()
 
   naziv = ""
   grad = ""
@@ -46,7 +49,7 @@ export class PocetnaStrana implements OnInit {
   ngOnInit(): void {
     this.objekatServis.brojObjekata().subscribe(br => this.br_objekata = br)
     this.promocijaServis.dohvati(3).subscribe(data => this.promocije = data)
-    this.objekatServis.dohvati({}, {}, {svidjanja: 1}, 3).subscribe(data => this.najbolji_objekti = data)
+    this.objekatServis.dohvati({}, {}, {svidjanja: -1}, 3).subscribe(data => this.najbolji_objekti = data)
     this.objekatServis.dohvatiAtribut("grad").subscribe(data => this.gradovi = data)
     this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
   }
@@ -76,6 +79,10 @@ export class PocetnaStrana implements OnInit {
         this.prostori = []
         data.forEach(objekat => {
           objekat.dostupni_prostori.forEach(prostor => {
+            if ((sport && prostor.sport != sport) || (tip && prostor.tip != tip)) {
+              return
+            }
+            this.objekatProstora.set(prostor, objekat)
             this.prostori.push(prostor)
           })
       })})
@@ -94,13 +101,13 @@ export class PocetnaStrana implements OnInit {
         this.sortiranje.grad = !this.sortiranje.grad
         this.prostori.sort(
           (a, b) => this.sortiranje.grad ? 
-            a.grad.localeCompare(b.grad) : b.objekat.localeCompare(a.grad))
+            a.grad.localeCompare(b.grad) : b.grad.localeCompare(a.grad))
         break
       }
       case "sport": {
         this.sortiranje.sport = !this.sortiranje.sport
         this.prostori.sort(
-          (a, b) => this.sortiranje.sport ? a.sport.localeCompare(b.sport) : b.naziv.localeCompare(a.sport))
+          (a, b) => this.sortiranje.sport ? a.sport.localeCompare(b.sport) : b.sport.localeCompare(a.sport))
         break
       }
       case "tip": {
