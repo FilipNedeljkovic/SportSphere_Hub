@@ -51,12 +51,12 @@ export class Izvestaji implements OnInit {
         data.forEach(rez => {
           let k = koriscenje.get(rez.teren)
           k = k? k : 0
-          koriscenje.set(rez.teren, k + rez.do.getHours() - rez.od.getHours())
+          koriscenje.set(rez.teren, k + new Date(rez.do).getHours() - new Date(rez.od).getHours())
           
         })
 
-        const d = new Date(data[0].od)
-        d.setMonth(data[0].od.getMonth() + 1)
+        const d = new Date()
+        d.setMonth(d.getMonth() - this.pomeraj + 1)
         d.setDate(0)
         const ukupno = (this.objekti[this.indeks].kraj_radnog - 
             this.objekti[this.indeks].pocetak_radnog) * 7 * d.getDate()
@@ -69,7 +69,7 @@ export class Izvestaji implements OnInit {
         })
 
         const pdf = new jsPDF()
-        pdf.text(`Izveštaj o popunjenosti terena za ${d.getMonth() + 1}.${d.getFullYear}.`, 15, 15)
+        pdf.text(`Izveštaj o popunjenosti terena za ${d.getMonth() + 1}.${d.getFullYear()}.`, 15, 15)
         autoTable(pdf, {head: [["Hala/Teren", "Iskorišćenost u %"]], body: popunjenost, startY: 20})
         
         const blob = pdf.output('blob')
@@ -102,7 +102,7 @@ export class Izvestaji implements OnInit {
         }
 
         const pdf = new jsPDF()
-        pdf.text(`Izveštaj o prometu opreme za ${d.getMonth() + 1}.${d.getFullYear}.`, 15, 15)
+        pdf.text(`Izveštaj o prometu opreme za ${d.getMonth() + 1}.${d.getFullYear()}.`, 15, 15)
         autoTable(pdf, {head: [["Oprema", "Sport", "Količina", "Zarada"]], body: podaci, startY: 20})
 
         const blob = pdf.output('blob')
