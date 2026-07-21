@@ -7,7 +7,12 @@ let PorudzbinaSchema = new Schema({
         unique: true,
         type: String
     },
-    oprema: [{naziv: String, kolicina: Number, cena: Number}],
+    oprema: [{
+        naziv: String, 
+        sport: String, 
+        kolicina: Number, 
+        cena: Number
+    }],
     status: String,
     narucilac: String,
     pib_objekta: Number,

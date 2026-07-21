@@ -27,9 +27,6 @@ export class ProdavnicaOpreme implements OnInit {
   prikaziKorpu = false
   poruka = ""
 
-  aktivne: Porudzbina[] = []
-  sve_porudzbine: Porudzbina[] = []
-
   private objekatServis = inject(ObjekatServis)
   opremaServis = inject(OpremaServis)
   private porudzbinaServis = inject(PorudzbinaServis)
@@ -39,14 +36,6 @@ export class ProdavnicaOpreme implements OnInit {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
     this.podaciServis.sportovi().subscribe(data => this.sportovi = data)
     this.objekatServis.dohvati().subscribe(data => this.objekti = data)
-    this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
-      this.sve_porudzbine = data
-      data.forEach(el => {
-        if (el.status == "naruceno") {
-          this.aktivne.push(el)
-        }
-      })
-    })
   }
 
   pretrazi(resetuj = false){

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
 import { Korisnik } from '../models/korisnik';
 import { TreningServis } from '../services/trening-servis.service';
-import { Chart } from 'chart.js';
+import { Chart, registerables } from 'chart.js';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 
@@ -11,12 +11,12 @@ import { RezervacijaServis } from '../services/rezervacija-servis.service';
   templateUrl: './statistika.component.html',
   styleUrl: './statistika.component.css',
 })
-export class Statistika implements OnInit, AfterViewInit {
+export class Statistika implements OnInit {
   korisnik = new Korisnik()
   sportovi: string[] = []
   
-  meseci = ["Januar", "Februar",, "Mart", "April", "Maj", "Jun", 
-      "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"]
+  meseci = ["januar", "februar", "mart", "april", "maj", "jun", 
+      "jul", "avgust", "septembar", "oktobar", "novembar", "decembar"]
   mesec = ""
   termina_po_danu: {dan: number, broj: number}[] = []
 
@@ -29,9 +29,11 @@ export class Statistika implements OnInit, AfterViewInit {
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+    Chart.register(...registerables)
     
     let sada = new Date()
     let br_dana = new Date(sada.getFullYear(), sada.getMonth() + 1, 0).getDate()
+    this.mesec = this.meseci[sada.getMonth()]
 
     for (let i = 0; i < br_dana; i++) {
       this.termina_po_danu.push({dan: i + 1, broj: 0})
@@ -43,7 +45,8 @@ export class Statistika implements OnInit, AfterViewInit {
           let br = this.rezervisani.get(rez.sport)
           br ? this.rezervisani.set(rez.sport, br+1) : this.rezervisani.set(rez.sport, 1)
         }
-        if (rez.status == 'odrzana') {
+        if (rez.status == 'odobrena') {
+          rez.od = new Date(rez.od)
           let br = this.odrzani.get(rez.sport)
           br ? this.odrzani.set(rez.sport, br+1) : this.odrzani.set(rez.sport, 1)
   
@@ -53,6 +56,7 @@ export class Statistika implements OnInit, AfterViewInit {
         }
       })
       this.sportovi = Array.from(this.rezervisani.keys())
+      this.ucitajDijagrame()
     })
   
     this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
@@ -68,7 +72,7 @@ export class Statistika implements OnInit, AfterViewInit {
     })
   }
   
-  ngAfterViewInit(): void {
+  ucitajDijagrame(): void {
     new Chart("broj_termina", {
       type: 'bar',
       data: {
@@ -87,7 +91,8 @@ export class Statistika implements OnInit, AfterViewInit {
         ]
       },
       options: {
-        responsive: true
+        responsive: true,
+        maintainAspectRatio: false
       }
     })
     new Chart("mesecni_pregled", {
@@ -95,11 +100,15 @@ export class Statistika implements OnInit, AfterViewInit {
       data: {
         labels: this.termina_po_danu.map(el => el.dan),
         datasets: [{
-          label: this.mesec,
+          label: "Odigranih termina u " + this.mesec + "u",
           data: this.termina_po_danu.map(el => el.broj),
           borderColor: 'red',
           fill: false
         }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false
       }
     });
   }

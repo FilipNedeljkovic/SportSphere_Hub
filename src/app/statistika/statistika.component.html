@@ -1,15 +1,18 @@
 <h3>Broj odigranih/rezervisanih termina po sportu</h3>
-<canvas id="broj_termina"></canvas>
-
+<div class="dijagrami-div">
+    <canvas id="broj_termina"></canvas>
+</div>
 <h3>Mesečni pregled aktivnosti</h3>
-<canvas id="mesecni_pregled"></canvas>
+<div class="dijagrami-div">
+    <canvas id="mesecni_pregled"></canvas>
+</div>
 
 <h3>Ukupna potrošnja na opremu po sportu</h3>
 <table>
-    @for (sport of sportovi; track $index) {
+    @for (sport of potrosnja_po_sportu; track $index) {
         <tr>
-            <td>{{sport}}</td>
-            <td>{{potrosnja_po_sportu.get(sport)}}</td>
+            <td>{{sport[0]}}</td>
+            <td>{{sport[1]}}</td>
         </tr>
     }
 </table>
