@@ -3,11 +3,12 @@
 {{objekat.svidjanja}} sviđanja <br>
 {{objekat.satnica}}RSD po satu <br>
 <hr>
+Odabrani teren: <br>
 {{prostor.naziv}} <br>
 {{prostor.sport}} <br>
 {{prostor.tip}} <br>
-<img src="">
 <hr>
+Svi tereni: <br>
 <table>
     @for (pr of objekat.dostupni_prostori; track $index) {
         <tr (click)="postavi(pr)">
@@ -20,13 +21,42 @@
 @for (url of galerijaUrls; track $index) {
     <img src="{{url}}">
 }
-<div class="mapa-sekcija">
-    <h3>Lokacija</h3>
-    <div #mapaContainer class="mapa"></div>
-</div>
 
-<app-kalendar-sportista [objekat]="objekat" [prostor]="prostor" [prostori]="prostori"
-    (prostorPromenjen)="prostorPromenjen($event)" 
-    (terminiIzabrani)="terminIzabran($event)">
-</app-kalendar-sportista>
-{{poruka}}
+@if (korisnik) {
+    <div class="mapa-sekcija">
+        <h3>Lokacija</h3>
+        <div #mapaContainer class="mapa"></div>
+    </div>
+    
+    <app-kalendar-sportista [objekat]="objekat" [prostor]="prostor" [prostori]="prostori"
+        (prostorPromenjen)="prostorPromenjen($event)" 
+        (terminiIzabrani)="terminIzabran($event)">
+    </app-kalendar-sportista>
+    {{poruka}}
+    <input type="checkbox" (click)="forma = !forma"> Forma
+    @if (forma) {
+        <table>
+            <tr>
+                <td>Datum: </td>
+                <td><input type="date" [(ngModel)]="datum"></td>
+            </tr>
+            <tr>
+                <td>Početak: </td>
+                <td><select [(ngModel)]="pocetak">
+                    @for (sat of sati; track $index) {
+                        <option value="{{sat}}">{{sat}}</option>
+                    }
+                </select></td>
+            </tr>
+            <tr>
+                <td>Kraj: </td>
+                <td><select [(ngModel)]="kraj">
+                    @for (sat of sati; track $index) {
+                        <option value="{{sat}}">{{sat}}</option>
+                    }
+                </select></td>
+            </tr>
+            <button (click)="rezervisi()">Rezerviši</button>
+        </table>
+    }
+}

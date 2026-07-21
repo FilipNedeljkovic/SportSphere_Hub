@@ -7,10 +7,11 @@ import { Objekat } from '../models/objekat';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { TreningServis } from '../services/trening-servis.service';
 import { KorisnikServis } from '../services/korisnik-servis.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-rezervacije-treninzi',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './rezervacije-treninzi.component.html',
   styleUrl: './rezervacije-treninzi.component.css',
 })
@@ -28,7 +29,7 @@ export class RezervacijeTreninzi implements OnInit {
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
     const pibovi = this.korisnik.objekti!.map(obj => obj.PIB)
-    this.rezervacijaServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.rezervacije = data2)
+    this.rezervacijaServis.dohvatiZaObjekte(pibovi).subscribe(data2 => {this.rezervacije = data2; console.log(this.rezervacije.length)})
     this.treningServis.dohvatiZaObjekte(pibovi).subscribe(data2 => this.treninzi = data2)
   }
 
@@ -38,7 +39,7 @@ export class RezervacijeTreninzi implements OnInit {
   }
 
   proslo10Rez(rez: Rezervacija){
-    return rez.od.getTime() > new Date().getTime() + 10*60*1000
+    return new Date(rez.od).getTime() > new Date().getTime() + 10*60*1000
   }
 
   postaviStatusTr(tr: Trening, status: Trening["status"]){

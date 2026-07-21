@@ -1,8 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Rezervacija } from '../models/rezervacija';
-import { Termin } from '../models/termin';
-import { Trening } from '../models/trening';
 
 @Injectable({
   providedIn: 'root',
@@ -23,8 +21,12 @@ export class RezervacijaServis {
     return this.http.post<boolean>(`${this.url}/rezervisi`, {rezervacija: rezervacija})
   }
 
+  rezervisiSaProverom(rezervacija: Rezervacija){
+    return this.http.post<boolean>(`${this.url}/rezervisiSaProverom`, {rezervacija: rezervacija})
+  }
+
   ucitajNedelju(pib: Number, naziv_prostora: string, nedelja_pomeraj: Number){
-    return this.http.post<{dani: string[], termini: Termin[]}>(`${this.url}/ucitajNedelju`, 
+    return this.http.post<{dani: Date[], termini: Date[]}>(`${this.url}/ucitajNedelju`, 
       {pib: pib, naziv_prostora: naziv_prostora, nedelja_pomeraj: nedelja_pomeraj})
   }
 

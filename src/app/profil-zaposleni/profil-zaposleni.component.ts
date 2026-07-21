@@ -66,7 +66,7 @@ export class ProfilZaposleni implements OnInit {
     } 
     else {
       if (this.novaVrednost == "") {
-        this.uredi == ""
+        this.uredi = ""
         return
       }
       this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: this.novaVrednost}).subscribe(predikat)

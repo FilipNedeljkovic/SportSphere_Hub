@@ -31,8 +31,7 @@ export class ObjekatController {
     }
 
     pretrazi = (req: express.Request, res: express.Response) => {
-        ObjekatModel.find({status: "odobren",naziv: req.body.naziv, grad: req.body.grad, 
-            dostupni_prostori: {$elemMatch: {sport: req.body.sport, tip: req.body.tip}}}, {galerija: 0})
+        ObjekatModel.find({...req.body.filter, status: "odobren"}, {galerija: 0})
             .then(objekti => {
                 if (req.body.samo_danas) {
                     new RezervacijaController().rezervacije(req.body.naziv, req.body.grad, req.body.sport, req.body.tip)

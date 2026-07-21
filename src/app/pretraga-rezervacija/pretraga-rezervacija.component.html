@@ -1,26 +1,29 @@
 <form>
-    Naziv objekta: <input type="text" [(ngModel)]="naziv"> <br>
-    Grad: <select name="" [(ngModel)]="grad">
+    Naziv objekta: <input name="naziv" type="text" [(ngModel)]="naziv"> <br>
+    Grad: <select name="grad" [(ngModel)]="grad">
+        <option value=""></option>
         @for (grad of gradovi; track $index) {
             <option value="{{grad}}">{{grad}}</option>
         }
     </select> <br>
-    Sport: <select name="" [(ngModel)]="sport">
+    Sport: <select name="sport" [(ngModel)]="sport">
+        <option value=""></option>
         @for (sport of sportovi; track $index) {
             <option value="{{sport}}">{{sport}}</option>
         }
     </select> <br>
-    Tip terena:<select name="" [(ngModel)]="tip_terena"> 
+    Tip terena:<select name="tip_terena" [(ngModel)]="tip_terena">
+        <option value=""></option>
         <option value="otvoren">otvoren</option>
         <option value="zatvoren">zatvoren</option>
     </select> <br>
-    <input name="" type="checkbox" [(ngModel)]="samoSlobodniDanas"> Samo slobodni termini danas <br>
+    <input name="samo_slobodni" type="checkbox" [(ngModel)]="samoSlobodniDanas"> Samo slobodni termini danas <br>
     <button (click)="pretrazi()">Pretraži</button> <br>
 </form>
 
 <table>
     <tr>
-        <th (click)="sortiraj('naziv')">Naziv</th>
+        <th (click)="sortiraj('objekat')">Naziv</th>
         <th (click)="sortiraj('grad')">Mesto</th>
         <th (click)="sortiraj('sport')">Sport</th>
         <th (click)="sortiraj('tip')">Tip terena</th>
@@ -31,7 +34,7 @@
             <td>{{pr.grad}}</td>
             <td>{{pr.sport}}</td>
             <td>{{pr.tip}}</td>
-            <button (click)="detalji(pr)"></button>
+            <button (click)="detalji(pr)">Detalji</button>
         </tr>
     }
 </table>

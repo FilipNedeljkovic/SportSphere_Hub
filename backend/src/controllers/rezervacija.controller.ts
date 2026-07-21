@@ -16,10 +16,32 @@ export class RezervacijaController {
     }
 
     rezervisi = (req: express.Request, res: express.Response) => {
-        const rez = new RezervacijaModel()
+        const rez = new RezervacijaModel(req.body.rezervacija)
         rez.id = new mongoose.Types.ObjectId().toString()
         rez.save()
             .then(rez => res.json(true))
+            .catch(err => {console.log(err); res.json(false)})
+    }
+
+    rezervisiSaProverom = (req: express.Request, res: express.Response) => {
+        const rezervacija = new RezervacijaModel(req.body.rezervacija)
+        rezervacija.id = new mongoose.Types.ObjectId().toString()
+        RezervacijaModel.find({pib: rezervacija.pib!, teren: rezervacija.teren!, status: {$in: ["nova", "odobrena"]}})
+            .then(rezervacije => {
+                for (const rez of rezervacije) {
+                    const d = new Date(rez.od?.getTime()!)
+                    for (let h = rez.od?.getHours()!; h < rez.do?.getHours()!; h++) {
+                        d.setHours(h)
+                        if (new Date(rezervacija.od!) <= d && new Date(rezervacija.do!) > d) {
+                          res.json(false)
+                          return  
+                        }
+                    }
+                }
+                rezervacija.save()
+                    .then(rez => res.json(true))
+                    .catch(err => {console.log(err); res.json(false)})
+            })
             .catch(err => {console.log(err); res.json(false)})
     }
 
@@ -28,24 +50,32 @@ export class RezervacijaController {
             .then(rezervacije => {
                 const danas = new Date()
                 const danUNedelji = danas.getDay() === 0 ? 7 : danas.getDay()
+                
                 const ponedeljak = new Date(danas)
                 ponedeljak.setHours(0, 0, 0, 0)
                 ponedeljak.setDate(danas.getDate() - (danUNedelji - 1) + req.body.nedelja_pomeraj * 7)
+
                 let nedelja = new Date(ponedeljak)
                 nedelja.setDate(ponedeljak.getDate() + 6)
+                nedelja.setHours(23, 59, 59, 999)
 
-                const dani: string[] = []
+                const dani: Date[] = []
                 for (let i = 0; i < 7; i++) {
                     const d = new Date(ponedeljak)
                     d.setDate(ponedeljak.getDate() + i)
-                    dani.push(d.toISOString().split('T')[0]!)
+                    dani.push(d)
                 }
 
-                const termini: {datum: string; vreme: string; status: string}[] = []
+                const termini: Date[] = []
                 rezervacije.forEach(rez => {
+                    if (rez.od?.getTime()! < ponedeljak.getTime() || rez.od?.getTime()! > nedelja.getTime()) {
+                        return
+                    }
                     for (let h = rez.od?.getHours()!; h < rez.do?.getHours()!; h++) {
                         const d = (rez.od?.getDay()! - 1 + 7) % 7
-                        termini.push({datum: dani[d]!, vreme: `${h.toString().padStart(2, '0')}:00`, status: 'zauzet'})
+                        const t = new Date(dani[d]!)
+                        t.setHours(h)
+                        termini.push(t)
                     }
                 })
 
@@ -95,7 +125,7 @@ export class RezervacijaController {
     }
 
     dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
-        RezervacijaModel.find({pib: {$in: req.body.pibovi}})
+        RezervacijaModel.find({pib: {$in: req.body.pibovi}, status: "nova"})
             .then(rezervacije => res.json(rezervacije))
             .catch(err => {console.log(err); res.json(null)})
     }

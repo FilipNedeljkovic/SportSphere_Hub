@@ -11,10 +11,11 @@ import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { PodaciServis } from '../services/podaci-servis.service';
 import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-profil',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe],
   templateUrl: './profil.component.html',
   styleUrl: './profil.component.css',
 })
@@ -90,7 +91,7 @@ export class Profil {
     } 
     else {
       if (this.novaVrednost == "") {
-        this.uredi == ""
+        this.uredi = ""
         return
       }
       this.korisnikServis.postavi(this.korisnik.korisnicko_ime, {[atribut]: this.novaVrednost}).subscribe(predikat)
@@ -106,7 +107,7 @@ export class Profil {
   }
 
   otkaziva(rez: Rezervacija){
-    return rez.od.getTime() - new Date().getTime() > 12*60*60*1000
+    return new Date(rez.od).getTime() - new Date().getTime() > 12*60*60*1000
   }
 
   otkazi(rez: Rezervacija){

@@ -22,11 +22,11 @@ export class PretragaRezervacija implements OnInit {
   grad? = ""
   sport? = ""
   tip_terena? = ""
+  redosled = 1
 
   prostori: SportskiProstor[] = []
   gradovi: string[] = []
   sportovi: string[] = []
-  objekti = new Map<number, Objekat>()
 
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
@@ -38,35 +38,35 @@ export class PretragaRezervacija implements OnInit {
   }
 
   pretrazi(){
-    this.objekatServis.pretrazi(this.naziv, this.grad, this.sport, this.tip_terena, this.samoSlobodniDanas)
+    let naziv = this.naziv != "" ? this.naziv : undefined
+    let grad = this.grad != "" ? this.grad : undefined
+    let sport = this.sport != "" ? this.sport : undefined
+    let tip = this.tip_terena != "" ? this.tip_terena : undefined
+
+    this.objekatServis.pretrazi({naziv: naziv, grad: grad, 
+        dostupni_prostori: {$elemMatch: {sport: sport, tip: tip}}}, this.samoSlobodniDanas)
       .subscribe(data => data.forEach(objekat => {
-        this.objekti.set(objekat.PIB, objekat)
         objekat.dostupni_prostori.forEach(prostor => {
+          prostor.pib = objekat.PIB
           this.prostori.push(prostor)
         })
       }))
   }
   
-  sortiraj(atribut: "naziv" | "sport" | "tip" | "grad"){
-    let c = 1
+  sortiraj(atribut: "objekat" | "sport" | "tip" | "grad"){
     if (atribut == this.sortiranjeAtr) {
-      c = -1
+      this.redosled *= -1
+    }
+    else {
+      this.redosled = 1
     }
 
     this.sortiranjeAtr = atribut
-
-    let f: (a: SportskiProstor, b: SportskiProstor) => number
-    if (atribut == "grad") {
-      f = (a: SportskiProstor, b: SportskiProstor) => c * (a.grad.localeCompare(b.grad))
-    }
-    else {
-      f = (a: SportskiProstor, b: SportskiProstor) => c * (a[atribut].localeCompare(b[atribut]))
-    }
+    let f = (a: SportskiProstor, b: SportskiProstor) => this.redosled * (a[atribut].localeCompare(b[atribut]))
     this.prostori.sort(f)
   }
   
   detalji(prostor: SportskiProstor){
-    localStorage.setItem("objekti", JSON.stringify(Array.from(this.objekti)))
     localStorage.setItem("prostor", JSON.stringify(prostor))
     localStorage.setItem("prostori", JSON.stringify(this.prostori))
     this.router.navigate(["detalji"])

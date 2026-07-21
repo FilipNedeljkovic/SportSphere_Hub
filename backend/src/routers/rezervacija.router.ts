@@ -9,6 +9,8 @@ rezervacijaRouter.route("/ukloniRezervaciju").post((req, res) => {new Rezervacij
 
 rezervacijaRouter.route("/rezervisi").post((req, res) => {new RezervacijaController().rezervisi(req, res)})
 
+rezervacijaRouter.route("/rezervisiSaProverom").post((req, res) => {new RezervacijaController().rezervisiSaProverom(req, res)})
+
 rezervacijaRouter.route("/ucitajNedelju").post((req, res) => {new RezervacijaController().ucitajNedelju(req, res)})
 
 rezervacijaRouter.route("/dohvatiZaObjekte").post((req, res) => {new RezervacijaController().dohvatiZaObjekte(req, res)})

@@ -7,7 +7,7 @@
   
     <div class="nedelja-navigacija">
         <button (click)="prethodnaNedelja()">‹ Prethodna nedelja</button>
-        <span>{{dani[0] | date:'dd.MM.yyyy' }} – {{ dani[6] | date:'dd.MM.yyyy'}}</span>
+        <span>{{dani[0] | date:'dd.MM.yyyy'}} – {{ dani[6] | date:'dd.MM.yyyy'}}</span>
         <button (click)="sledecaNedelja()">Sledeća nedelja ›</button>
     </div>
   
@@ -16,7 +16,7 @@
             <tr>
                 <th></th>
                 @for (dan of dani; track $index) {
-                    <th>{{dan | date:'EEE dd.MM'}}</th>
+                    <th>{{daniOznake[$index]}} {{dan | date:'dd.MM'}}</th>
                 }
             </tr>
         </thead>
@@ -39,7 +39,7 @@
         <span class="legenda-stavka izabrano"></span> Vaš izbor
     </div>
   
-    <button class="btn-potvrdi" [disabled]="izabraniTermini.size > 0" (click)="potvrdiRezervaciju()">
+    <button class="btn-potvrdi" [disabled]="izabraniTermini.size == 0" (click)="potvrdiRezervaciju()">
         Potvrdi rezervaciju
     </button>
   

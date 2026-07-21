@@ -6,12 +6,12 @@ Rezervacije: <br>
             <td>{{rez.objekat}}</td>
             <td>{{rez.grad}}</td>
             <td>{{rez.teren}}</td>
-            <td>{{rez.od}}</td>
+            <td>{{rez.od | date: "dd.MM. hh:mm"}}</td>
+            @if (proslo10Rez(rez)) {
+                <button (click)="postaviStatusRez(rez, 'odrzana')">Potvrdi</button>
+                <button (click)="postaviStatusRez(rez, 'propustena')">Odjavi</button>
+            }
         </tr>
-        @if (proslo10Rez(rez)) {
-            <button (click)="postaviStatusRez(rez, 'odrzana')">Potvrdi</button>
-            <button (click)="postaviStatusRez(rez, 'propustena')">Odjavi</button>
-        }
     }
 </table>
 <hr>

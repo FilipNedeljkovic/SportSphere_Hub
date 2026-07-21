@@ -1,6 +1,5 @@
-import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, inject, Input, NgZone, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { SportskiProstor } from '../models/sportski_prostor';
-import { Termin } from '../models/termin';
 import { Objekat } from '../models/objekat';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { CommonModule, DatePipe } from '@angular/common';
@@ -17,26 +16,29 @@ export class KalendarSportista implements OnChanges {
   @Input({required: true}) objekat!: Objekat
   @Input({required: true}) prostori: SportskiProstor[] = []
 
-  @Output() terminiIzabrani = new EventEmitter<{prostorId: string; termini: Termin[]}>()
+  @Output() terminiIzabrani = new EventEmitter<{prostorId: string; termini: Date[]}>()
   @Output() prostorPromenjen = new EventEmitter<SportskiProstor>()
 
-  daniOznake: string[] = ['PON', 'UTO', 'SRE', 'CET', 'PET', 'SUB', 'NED']
-  dani: string[] = []
+  daniOznake: string[] = ['PON', 'UTO', 'SRE', 'ČET', 'PET', 'SUB', 'NED']
+  dani: Date[] = []
   sati: string[] = []
 
-  kalendarMapa = new Map<string, Termin>()
+  zauzetiTermini = new Set<string>()
   nedeljaPomeraj = 0
-  izabraniTermini = new Map<string, Termin>()
+  izabraniTermini = new Set<string>()
 
   private objekatServis = inject(ObjekatServis)
   private rezervacijaServis = inject(RezervacijaServis)
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['prostor'] && this.prostor) {
-      this.nedeljaPomeraj = 0;
+      this.nedeljaPomeraj = 0
       this.izabraniTermini.clear()
       this.ucitajNedelju()
     } 
+    if (changes['objekat']) {
+      this.ucitajNedelju()
+    }
   }
 
   generisiSate(): void {
@@ -50,8 +52,8 @@ export class KalendarSportista implements OnChanges {
     this.generisiSate()
     this.rezervacijaServis.ucitajNedelju(this.objekat.PIB, this.prostor.naziv, this.nedeljaPomeraj).subscribe(data => {
       this.dani = data.dani
-      this.kalendarMapa.clear()
-      data.termini.forEach(t => this.kalendarMapa.set(`${t.datum}_${t.vreme}`, t))
+      this.zauzetiTermini.clear()
+      data.termini.forEach(t => this.zauzetiTermini.add(new Date(t).toString()))
       this.izabraniTermini.clear()
     })
   }
@@ -84,53 +86,61 @@ export class KalendarSportista implements OnChanges {
     this.prostorPromenjen.emit(this.prostori[i]);
   }
 
-  statusCelije(datum: string, vreme: string): string {
-    const key = `${datum}_${vreme}`
-    if (this.izabraniTermini.has(key)) {
+  statusCelije(datum: Date, vreme: string): string {
+    const t = new Date(datum)
+    t.setHours(Number.parseInt(vreme.substring(0, 2)))
+    if (this.zauzetiTermini.has(t.toString())) {
+      return 'zauzet'
+    }
+    if (this.izabraniTermini.has(t.toString())) {
       return 'izabran'
     }
-    const termin = this.kalendarMapa.get(key)
-    return termin ? termin.status : 'slobodan'
+    return 'slobodan'
   }
 
-  klikNaCeliju(datum: string, vreme: string): void {
-    const key = `${datum}_${vreme}`
-    const termin = this.kalendarMapa.get(key)
-    if (!termin) 
-      this.izabraniTermini.set(key, {datum, vreme, status: 'izabran'})
-    else if (termin.status == 'slobodan') {
-      termin.status = 'izabran' 
-      if (!this.susedan(termin)) {
-        this.izabraniTermini.clear()
-        this.izabraniTermini.set(key, termin)
-      }
+  klikNaCeliju(datum: Date, vreme: string): void {
+    const t = new Date(datum)
+    t.setHours(Number.parseInt(vreme.substring(0, 2)))
+    if (t < new Date()) {
+      return
     }
-    else if (termin.status == 'izabran')  {
-      termin.status = 'slobodan'
-      this.izabraniTermini.delete(key)
-      if (this.izmedju(termin)) {
+    if (this.zauzetiTermini.has(t.toString())) {
+      return
+    }
+    
+    if (!this.izabraniTermini.has(t.toString())) {
+      if (!this.susedan(t)) {
+        this.izabraniTermini.clear()
+      }
+      this.izabraniTermini.add(t.toString())
+    }
+    else {
+      this.izabraniTermini.delete(t.toString())
+      if (this.izmedju(t)) {
         this.izabraniTermini.clear()
       }
     }
   }
 
-  susedan(t: Termin){
-    let sat = Number.parseInt(t.vreme.substring(0,2))
-    let iznad = `${(sat - 1).toString().padStart(2, '0')}:00`
-    let ispod = `${(sat + 1).toString().padStart(2, '0')}:00`
+  susedan(t: Date){
+    let iznad = new Date(t)
+    let ispod = new Date(t)
+    iznad.setHours(t.getHours() - 1)
+    ispod.setHours(t.getHours() + 1)
 
-    if (this.izabraniTermini.has(`${t.datum}_${iznad}`) || this.izabraniTermini.has(`${t.datum}_${ispod}`)) {
+    if (this.izabraniTermini.has(iznad.toString()) || this.izabraniTermini.has(ispod.toString())) {
       return true
     }
     return false
   }
 
-  izmedju(t: Termin){
-    let sat = Number.parseInt(t.vreme.substring(0,2))
-    let iznad = `${(sat - 1).toString().padStart(2, '0')}:00`
-    let ispod = `${(sat + 1).toString().padStart(2, '0')}:00`
+  izmedju(t: Date){
+    let iznad = new Date(t)
+    let ispod = new Date(t)
+    iznad.setHours(t.getHours() - 1)
+    ispod.setHours(t.getHours() + 1)
 
-    if (this.izabraniTermini.has(`${t.datum}_${iznad}`) && this.izabraniTermini.has(`${t.datum}_${ispod}`)) {
+    if (this.izabraniTermini.has(iznad.toString()) && this.izabraniTermini.has(ispod.toString())) {
       return true
     }
     return false
@@ -138,8 +148,8 @@ export class KalendarSportista implements OnChanges {
 
   potvrdiRezervaciju(): void {
     if (this.izabraniTermini.size > 0) {
-      const termini: Termin[] = []
-      this.izabraniTermini.forEach(t => termini.push(t))
+      const termini: Date[] = []
+      this.izabraniTermini.forEach(t => termini.push(new Date(t)))
       this.terminiIzabrani.emit({ prostorId: this.prostor.id, termini: termini})
     }
   }

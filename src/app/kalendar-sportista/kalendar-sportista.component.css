@@ -1,3 +1,7 @@
+.kalendar-sekcija {
+    width: 70%;
+}
+
 .kalendar-tabela {
     width: 100%;
     border-collapse: collapse;
@@ -16,9 +20,9 @@
     background: #f5f5f5;
 }
 
-.slobodno { background-color: #d9f2d9; cursor: pointer; }
-.zauzeto  { background-color: #f2d9d9; cursor: not-allowed; }
-.izabrano { background-color: #cfe0f7; cursor: pointer; }
+.slobodan { background-color: #d9f2d9; cursor: pointer; }
+.zauzet  { background-color: #f2d9d9; cursor: not-allowed; }
+.izabran { background-color: #cfe0f7; cursor: pointer; }
 
 .kalendar-header, .nedelja-navigacija {
     display: flex;

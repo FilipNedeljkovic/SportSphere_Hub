@@ -43,7 +43,6 @@ export class Registracija implements OnInit{
   private objekatServis = inject(ObjekatServis)
   private podaciServis = inject(PodaciServis)
   private router = inject(Router)
-  private cdr = inject(ChangeDetectorRef)
 
   ngOnInit(): void {
     this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
@@ -69,7 +68,6 @@ export class Registracija implements OnInit{
     })
     png.toArrayBuffer().then(arrayBuffer => {
       this.avatarArrayBuffer = arrayBuffer as ArrayBuffer
-      this.cdr.detectChanges()
       this.profilna = new File([this.avatarArrayBuffer!], "avatar.png", {type: "image/png"})
     })
   }
