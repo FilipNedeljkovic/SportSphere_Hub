@@ -39,7 +39,7 @@ export class RezervacijaServis {
   }
 
   dohvatiZaNedelju(pib: Number, naziv_prostora: string, nedelja_pomeraj: Number){
-    return this.http.post<{dani: string[], rezervacije: Rezervacija[]}>(`${this.url}/ucitajNedelju`, 
+    return this.http.post<{dani: Date[], trazene: Rezervacija[]}>(`${this.url}/dohvatiZaNedelju`, 
       {pib: pib, naziv_prostora: naziv_prostora, nedelja_pomeraj: nedelja_pomeraj})
   }
 

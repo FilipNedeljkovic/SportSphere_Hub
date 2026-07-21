@@ -1,10 +1,10 @@
-import { Component, inject, Input } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, Input, OnInit, ViewChild } from '@angular/core';
 import { Objekat } from '../models/objekat';
 import { FormsModule } from '@angular/forms';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { DatePipe } from '@angular/common';
 import { Rezervacija } from '../models/rezervacija';
-import { DragDropModule, CdkDragMove, CdkDragEnd } from '@angular/cdk/drag-drop';
+import { DragDropModule, CdkDragMove, CdkDragEnd, CdkDragStart } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-kalendar-zaposleni',
@@ -12,33 +12,43 @@ import { DragDropModule, CdkDragMove, CdkDragEnd } from '@angular/cdk/drag-drop'
   templateUrl: './kalendar-zaposleni.component.html',
   styleUrl: './kalendar-zaposleni.component.css',
 })
-export class KalendarZaposleni {
+export class KalendarZaposleni implements AfterViewInit {
   @Input({required: true}) objekti!: Objekat[]
   rezervacije: Rezervacija[] = []
 
   daniOznake: string[] = ['PON', 'UTO', 'SRE', 'CET', 'PET', 'SUB', 'NED']
-  dani: string[] = []
+  dani: Date[] = []
   sati: string[] = []
 
   indeks = 0
   indeks2 = 0
   nedeljaPomeraj = 0
 
-  visina_celije = 20
-  sirina_celije = 100
-  nova_pozicija?: {dan: number, sat: number}
+  visina_celije = 40
+  pomeraj = 0
 
-  private rezervacijaServis = inject(RezervacijaServis) 
+  private rezervacijaServis = inject(RezervacijaServis)
+
+  ngAfterViewInit(): void {
+    this.ucitajNedelju()
+  }
 
   ucitajNedelju(): void {
     this.generisiSate()
     let naziv_terena = this.objekti[this.indeks].dostupni_prostori[this.indeks2].naziv
     this.rezervacijaServis.dohvatiZaNedelju(this.objekti[this.indeks].PIB, naziv_terena, this.nedeljaPomeraj)
-        .subscribe(data => {this.dani = data.dani; this.rezervacije = data.rezervacije})
+        .subscribe(data => {
+          this.dani = data.dani 
+          this.rezervacije = data.trazene
+          this.rezervacije.forEach(rez => {
+            rez.od = new Date(rez.od)
+            rez.do = new Date(rez.do)
+          })
+        })
   }
 
   generisiSate(): void {
-    this.sati = [];
+    this.sati = []
     for (let h = this.objekti[this.indeks].pocetak_radnog; h < this.objekti[this.indeks].kraj_radnog; h++) {
       this.sati.push(`${h.toString().padStart(2, '0')}:00`);
     }
@@ -59,7 +69,19 @@ export class KalendarZaposleni {
     this.ucitajNedelju()
   }
 
-  pozicijaDana(rez: Rezervacija){
+  kolona(rez: Rezervacija) {
+    return ((rez.od.getDay() + 6) % 7) + 2
+  }
+
+  red(rez: Rezervacija) {
+    return rez.od.getHours() - this.objekti[this.indeks].pocetak_radnog + 2
+  }
+
+  sirina(rez: Rezervacija){
+    return rez.do.getHours() - rez.od.getHours()
+  }
+
+  /* pozicijaDana(rez: Rezervacija){
     return (rez.od.getDay() + 7) % 7 * this.sirina_celije
 }
 
@@ -71,13 +93,13 @@ export class KalendarZaposleni {
 
   visinaRezervacije(rez: Rezervacija){
     return (rez.do.getHours() - rez.od.getHours()) * this.visina_celije
-  }
+  } */
 
-  pomeri(event:CdkDragMove, rez:Rezervacija){
+  /* pomeri(event:CdkDragMove, rez:Rezervacija){
     let dan = Math.floor(event.pointerPosition.x / 100)
     let sat = Math.floor(event.pointerPosition.y / this.visina_celije)
     this.nova_pozicija = {dan, sat}
-  }
+  } */
 
   preklapanje(id_rezervacije: string, pocetak: Date, kraj: Date, rez: Rezervacija) {
     if (id_rezervacije == rez.id || pocetak.getDay() != rez.od.getDay())
@@ -87,24 +109,53 @@ export class KalendarZaposleni {
       return false
 
     return true
-}
+  }
+
+  zapocni(event: CdkDragStart) {
+    const element = event.source.getRootElement()
+    const rect = element.getBoundingClientRect()
+    const e = event.event as MouseEvent
+    const y = e.clientY - rect.top
+  
+    this.pomeraj = Math.floor(y / this.visina_celije)
+  }
 
   zavrsi(event:CdkDragEnd, rez:Rezervacija){
-    if(!this.nova_pozicija || this.objekti[this.indeks].dostupni_prostori[this.indeks2].tip != "zatvoren") {
-      this.nova_pozicija = undefined
+    if(this.objekti[this.indeks].dostupni_prostori[this.indeks2].tip != "zatvoren") {
+      event.source.reset()
       return
     }
 
-    const pocetak = new Date(rez.od)
-    const kraj = new Date(rez.do)
-    pocetak.setDate(pocetak.getDate() + this.nova_pozicija.dan - pocetak.getDay())
-    kraj.setDate(pocetak.getDate())
-    pocetak.setHours(this.objekti[this.indeks].pocetak_radnog + this.nova_pozicija.sat)
+    if (rez.od < new Date()) {
+      event.source.reset()
+      return
+    }
+
+    const elementi = document.elementsFromPoint(event.dropPoint.x, event.dropPoint.y) as HTMLElement[]
+    const element = elementi.find(e => e.classList.contains('termin'))
+    if (!element || !element.classList.contains('termin')) {
+      event.source.reset()
+      return
+    }
+
+    const dan = element.dataset['dan']
+    const sat = element.dataset['sat']
+
+    const h = Number.parseInt(sat?.substring(0, 2)!)
+    if (this.objekti[this.indeks].pocetak_radnog > h - this.pomeraj) {
+      event.source.reset()
+      return
+    }
+
+    const pocetak = new Date(dan!)
+    pocetak.setHours(h - this.pomeraj)
+
+    const kraj = new Date(pocetak)
     kraj.setHours(pocetak.getHours() + rez.do.getHours() - rez.od.getHours())
 
     if (pocetak.getTime() < new Date().getTime() || 
         this.rezervacije.some(r => this.preklapanje(rez.id, pocetak, kraj, r))) {
-      this.nova_pozicija == undefined
+      event.source.reset()
       return
     }
     
@@ -112,7 +163,6 @@ export class KalendarZaposleni {
     rez.do = kraj
 
     this.rezervacijaServis.promeniVreme(rez.id, pocetak, kraj).subscribe()
-
-    this.nova_pozicija = undefined; 
-}
+    event.source.reset()
+  }
 }

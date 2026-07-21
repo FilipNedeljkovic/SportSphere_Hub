@@ -1,7 +1,7 @@
 <div class="kalendar-header">
     <select [(ngModel)]="indeks" (change)="ucitajNedelju()">
         @for (obj of objekti; track $index) {
-            <option value="{{obj.PIB}}">{{obj.naziv}}</option>
+            <option value="{{$index}}">{{obj.naziv}}</option>
         }
     </select>
   
@@ -19,34 +19,39 @@
     </div>
 </div>
 
-<div class="kalendar-mreza">
-    <div class="cell header">Vreme</div>
+<div class="kalendar-mreza" #kalendar [style.--visina.px]="visina_celije">
+    <div class="celija header">Vreme</div>
     @for (dan of dani; track $index) {
-        <div class="celija header">{{dan | date:'EEE dd.MM.'}}</div>
+        <div class="celija header">{{daniOznake[$index]}} {{dan | date:'dd.MM.'}}</div>
     }
 
     @for (sat of sati; track $index) {
         <div class="celija vreme-oznaka">{{sat}}</div>
         @for (dan of dani; track $index) {
-            <div class="celija" [attr.data-dan]="$index"  [attr.data-sat]="sat"></div>
+            <div class="celija termin" [attr.data-dan]="dan" [attr.data-sat]="sat"></div>
         }
     }
 
-    <div class="rezervacije">
+    <div class="rezervacije" [style.--visina.px]="visina_celije">
         @for (rez of rezervacije; track rez.id) {
             <div class="rezervacija" 
                 cdkDrag
-                (cdkDragMoved)="pomeri($event, rez)"
+                (cdkDragStarted)="zapocni($event)"
                 (cdkDragEnded)="zavrsi($event, rez)"
-                [style.left.px]="pozicijaDana(rez)"
-                [style.top.px]="pozicijaSata(rez)"
-                [style.height.px]="visinaRezervacije(rez)">
-                Rezervacija <br> {{rez.od}} - {{rez.do}} 
+                [style.grid-column]="kolona(rez)"
+                [style.grid-row]="red(rez) + ' / span ' + sirina(rez)">
+                <small>Rezervacija <br> {{rez.od | date: "hh:mm"}} - {{rez.do | date: "hh:mm"}}</small> 
             </div>
         }
     </div>
 </div>
 
+<!-- 
+    (cdkDragMoved)="pomeri($event, rez)"
+[style.left.px]="pozicijaDana(rez)"
+[style.top.px]="pozicijaSata(rez)"
+[style.height.px]="visinaRezervacije(rez)">
+ -->
 <div class="legenda">
     <span class="legenda-stavka slobodno"></span> Slobodno
     <span class="legenda-stavka rezervisano"></span> Rezervisano

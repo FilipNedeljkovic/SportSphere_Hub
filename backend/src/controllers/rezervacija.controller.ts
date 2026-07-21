@@ -89,17 +89,20 @@ export class RezervacijaController {
             .then(rezervacije => {
                 const danas = new Date()
                 const danUNedelji = danas.getDay() === 0 ? 7 : danas.getDay()
+                
                 const ponedeljak = new Date(danas)
                 ponedeljak.setHours(0, 0, 0, 0)
                 ponedeljak.setDate(danas.getDate() - (danUNedelji - 1) + req.body.nedelja_pomeraj * 7)
+
                 let nedelja = new Date(ponedeljak)
                 nedelja.setDate(ponedeljak.getDate() + 6)
+                nedelja.setHours(23, 59, 59, 999)
 
-                const dani: string[] = []
+                const dani: Date[] = []
                 for (let i = 0; i < 7; i++) {
                     const d = new Date(ponedeljak)
                     d.setDate(ponedeljak.getDate() + i)
-                    dani.push(d.toISOString().split('T')[0]!)
+                    dani.push(d)
                 }
 
                 const trazene: any[] = []
