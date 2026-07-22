@@ -1,0 +1,7 @@
+span:hover {
+    color: red;
+}
+
+span:active {
+    color: black;
+}

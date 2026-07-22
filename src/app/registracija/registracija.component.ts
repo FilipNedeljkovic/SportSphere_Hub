@@ -8,10 +8,12 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
 import { Korisnik } from '../models/korisnik';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { PodaciServis } from '../services/podaci-servis.service';
+import { MatSelectModule } from '@angular/material/select';
+
 
 @Component({
   selector: 'app-registracija',
-  imports: [FormsModule],
+  imports: [FormsModule, MatSelectModule],
   templateUrl: './registracija.component.html',
   styleUrl: './registracija.component.css',
 })

@@ -45,4 +45,8 @@ export class NovaLozinka implements OnInit{
       })
     }
   }
+
+  nazad(){
+    this.router.navigate(["nazad"])
+  }
 }

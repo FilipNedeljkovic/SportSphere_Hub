@@ -81,26 +81,6 @@ export class KalendarZaposleni implements AfterViewInit {
     return rez.do.getHours() - rez.od.getHours()
   }
 
-  /* pozicijaDana(rez: Rezervacija){
-    return (rez.od.getDay() + 7) % 7 * this.sirina_celije
-}
-
-  pozicijaSata(rez: Rezervacija){
-    let pocetak = rez.od.getHours();
-    let prviSat = this.objekti[this.indeks].pocetak_radnog
-    return (pocetak-prviSat) * this.visina_celije
-  }
-
-  visinaRezervacije(rez: Rezervacija){
-    return (rez.do.getHours() - rez.od.getHours()) * this.visina_celije
-  } */
-
-  /* pomeri(event:CdkDragMove, rez:Rezervacija){
-    let dan = Math.floor(event.pointerPosition.x / 100)
-    let sat = Math.floor(event.pointerPosition.y / this.visina_celije)
-    this.nova_pozicija = {dan, sat}
-  } */
-
   preklapanje(id_rezervacije: string, pocetak: Date, kraj: Date, rez: Rezervacija) {
     if (id_rezervacije == rez.id || pocetak.getDay() != rez.od.getDay())
         return false

@@ -30,4 +30,8 @@ export class ZaboravljenaLozinka {
       } 
     })
   }
+
+  nazad(){
+    this.router.navigate([""])
+  }
 }

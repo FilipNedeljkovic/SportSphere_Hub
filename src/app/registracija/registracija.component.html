@@ -1,8 +1,8 @@
+<div>
 <table>
     <tr>
         <td>Korisničko ime: </td> 
         <td><input type="text" [(ngModel)]="kor_ime"></td>
-        <td></td>
     </tr>
     <tr>
         <td>Lozinka: </td> 
@@ -21,34 +21,27 @@
         <td><input type="text" [(ngModel)]="telefon"></td>
     </tr>
     <tr>
-        <td>e-mail: </td> 
+        <td>I-mejl: </td> 
         <td><input type="text" [(ngModel)]="email"></td>
     </tr> 
     <tr>
-        <td><input type="checkbox" (click)="generisiAvatar()"> Generiši avatar</td> 
-        <td>@if (!generisi) {<input type="file" (change)="selektovan($event)">}</td>
-        @if (generisi) {
-            <img [src]="avatarDataUri" alt="Avatar">
-        }
-    </tr>   
-</table>
-<table>
-    <tr>
         <td>Sportovi: </td> 
-        <td><select multiple [(ngModel)]="sportovi">
-            @for (sport of dostupni_sportovi; track $index) {
-                <option value="{{sport}}">{{sport}}</option>
-            }
-            </select></td>
+        <td><mat-form-field>
+            <mat-select multiple [(ngModel)]="sportovi">
+                @for (sport of dostupni_sportovi; track $index) {
+                    <mat-option value="{{sport}}">{{sport}}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field></td>
     </tr>
-</table>
-<input type="checkbox" [(ngModel)]="zaposleni"> Zaposleni
-@if (zaposleni) {
-    <table>
+    <tr>
+        <td><input class="checkbox" type="checkbox" [(ngModel)]="zaposleni">Zaposleni</td>
+        <td></td>
+    </tr>
+    @if (zaposleni) {
         <tr>
-            <td>Naziv Sportskog objekta: </td> 
+            <td>Naziv objekta: </td> 
             <td><input type="text" [(ngModel)]="naziv_objekta"></td>
-            <td></td>
         </tr>
         <tr>
             <td>Adresa sedišta: </td> 
@@ -65,8 +58,25 @@
         <tr>
             <td>PIB: </td> 
             <td><input type="text" [(ngModel)]="pib"></td>
-        </tr> 
-    </table>
-}
+        </tr>
+    }  
+    <tr>
+        <td><input class="checkbox" type="checkbox" (click)="generisiAvatar()">Generiši avatar</td>
+        <td></td>    
+    </tr>
+    @if (!generisi) {
+        <tr>
+            <td>Profilna: </td>
+            <td><input type="file" (change)="selektovan($event)"></td>
+        </tr>    
+    }
+</table> 
 <button (click)="prijava()">Prijavi se</button>
 {{poruka}}
+</div>
+<div class="avatar">
+    @if (generisi) {
+        <img [src]="avatarDataUri" alt="Avatar">
+    } 
+</div>
+

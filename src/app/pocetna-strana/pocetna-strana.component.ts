@@ -31,7 +31,7 @@ export class PocetnaStrana implements OnInit {
 
   naziv = ""
   grad = ""
-  sport = "fudbal"
+  sport = ""
   tip_terena = ""
 
   sortiranje = {

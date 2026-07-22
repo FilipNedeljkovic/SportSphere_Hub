@@ -1,6 +1,5 @@
-<body>
+<div class="telo">
     <header>
-        <b>SportSphere </b> 
         <span class="meni-polje" (click)="prikazi('prijava')">Prijava</span>
         <span class="meni-polje" (click)="prikazi('registracija')">Registracija</span>
     </header>
@@ -15,66 +14,93 @@
             @default {}
         }
     </div>
+    <div>
+        <b>Ukupan broj objekata:  {{br_objekata}} <br>
+        Najbolje ocenjeni sportski objekti:</b>
+    </div>
     
-    Ukupan broj objekata: {{br_objekata}} <br>
-    Najbolje ocenjeni sportski objekti: <br>
-    @for (obj of najbolji_objekti; track $index) {
-        <div>
-            {{obj.naziv}} - {{obj.grad}}
-        </div>
-    }
-    <hr>
-    Promocije: <br>
-    @for (promocija of promocije; track $index) {
-        <div>
-            {{promocija.naziv}} <br>
-            {{promocija.objekat}} <br>
-            {{promocija.sport}} <br>
-            {{promocija.pocetak | date: "dd.MM"}} - {{promocija.kraj | date: "dd.MM."}} <br>
-            popust: {{promocija.popust}} @if (promocija.tip == "fiksni") {RSD} @else {%}
-        </div>
-    }
-    <hr>
-    Pretraži objekte: <br>
-    <form>
-        Naziv objekta: <input name="naziv" type="text" [(ngModel)]="naziv"> <br>
-        Grad: <select name="grad" [(ngModel)]="grad">
-            <option value=""></option>
-            @for (grad of gradovi; track $index) {
-                <option value="{{grad}}">{{grad}}</option>
-            }
-        </select> <br>
-        Sport: <select name="sport" [(ngModel)]="sport">
-            <option value=""></option>
-            @for (sp of sportovi; track $index) {
-                <option value="{{sp}}">{{sp}}</option>
-            }
-        </select> <br>
-        Tip terena:<select name="tip" [(ngModel)]="tip_terena">
-            <option value=""></option>
-            <option value="otvoren">otvoren</option>
-            <option value="zatvoren">zatvoren</option>
-        </select> <br>
-        <button (click)="pretrazi()">Pretraži</button> <br>
-    </form>
-
-    @if (prostori.length > 0) {
+    <div>
         <table>
-            <tr>
-                <th (click)="sortiraj('naziv')">Naziv</th>
-                <th (click)="sortiraj('grad')">Mesto</th>
-                <th (click)="sortiraj('sport')">Sport</th>
-                <th (click)="sortiraj('tip')">Tip terena</th>
-            </tr>
-            @for (pr of prostori; track $index) {
+            @for (obj of najbolji_objekti; track $index) {
                 <tr>
-                    <td>{{pr.objekat}}</td>
-                    <td>{{pr.grad}}</td>
-                    <td>{{pr.sport}}</td>
-                    <td>{{pr.tip}}</td>
-                    <button (click)="detalji(objekatProstora.get(pr)!, pr)">Detalji</button>
+                    <td>{{obj.naziv}}</td>
+                    <td>{{obj.grad}}</td>
+                    <td>Sviđanja: {{obj.svidjanja}}</td>
                 </tr>
             }
         </table>
+    </div>
+    <hr>
+    <b>Promocije:</b> <br>
+    @for (promocija of promocije; track $index) {
+        <div class="promocija">
+            <b>{{promocija.naziv}}</b> <br>
+            <u>Objekat:</u> {{promocija.objekat}} <br>
+            <u>Sport:</u> {{promocija.sport}} <br>
+            <u>Trajanje:</u> {{promocija.pocetak | date: "dd.MM"}} - {{promocija.kraj | date: "dd.MM."}} <br>
+            <u>Popust:</u> {{promocija.popust}} @if (promocija.tip == "fiksni") {RSD} @else {%}
+        </div>
     }
-</body>
+    <hr>
+    <b>Pretraži objekte:</b> <br>
+    <div>
+        <form>
+            <table>
+                <tr>
+                    <td>Naziv objekta:</td>
+                    <td><input name="naziv" type="text" [(ngModel)]="naziv"></td>
+                </tr>
+                <tr>
+                    <td>Grad:</td>
+                    <td><select name="grad" [(ngModel)]="grad">
+                        <option value=""></option>
+                        @for (grad of gradovi; track $index) {
+                            <option value="{{grad}}">{{grad}}</option>
+                        }
+                        </select></td>
+                </tr>
+                <tr>
+                    <td>Sport</td>
+                    <td><select name="sport" [(ngModel)]="sport">
+                        <option value=""></option>
+                        @for (sp of sportovi; track $index) {
+                            <option value="{{sp}}">{{sp}}</option>
+                        }
+                        </select></td> 
+                </tr>
+                <tr>
+                    <td>Tip terena:</td>
+                    <td><select name="tip" [(ngModel)]="tip_terena">
+                        <option value=""></option>
+                        <option value="otvoren">otvoren</option>
+                        <option value="zatvoren">zatvoren</option>
+                    </select></td>
+                </tr>
+                <button (click)="pretrazi()">Pretraži</button> <br>
+            </table>
+        </form>
+    </div>
+    
+
+    @if (prostori.length > 0) {
+        <div>
+            <table>
+                <tr>
+                    <th (click)="sortiraj('naziv')">Objekat</th>
+                    <th (click)="sortiraj('grad')">Mesto</th>
+                    <th (click)="sortiraj('sport')">Sport</th>
+                    <th (click)="sortiraj('tip')">Tip terena</th>
+                </tr>
+                @for (pr of prostori; track $index) {
+                    <tr>
+                        <td>{{pr.objekat}}</td>
+                        <td>{{pr.grad}}</td>
+                        <td>{{pr.sport}}</td>
+                        <td>{{pr.tip}}</td>
+                        <button (click)="detalji(objekatProstora.get(pr)!, pr)">Detalji</button>
+                    </tr>
+                }
+            </table>
+        </div>
+    }
+</div>

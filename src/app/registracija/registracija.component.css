@@ -1,0 +1,35 @@
+div {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.avatar {
+    width: 50%;
+}
+
+img {
+    width: 70%;
+}
+
+.checkbox {
+    width: initial;
+}
+
+tr {
+    border: 0px;
+}
+
+.prazan {
+    width: 70px;
+}
+
+input[type="file"]{
+    width: 170px;
+}
+
+.mat-mdc-form-field {
+    --mat-form-field-container-height: 30px;
+    --mat-form-field-container-vertical-padding: 4px;
+    margin-bottom: -20px;
+    width: 85%;
+}

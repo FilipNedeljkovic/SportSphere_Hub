@@ -1,16 +1,19 @@
-<table>
-    <tr>
-        <td>Korisničko ime: </td> 
-        <td><input type="text" [(ngModel)]="kor_ime"></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td>Lozinka: </td> 
-        <td><input type="password" [(ngModel)]="lozinka"></td>
-    </tr>
-    <tr>
-        <td><button (click)="prijava()">Prijavi se</button></td>
-        <span (click)="zaboravljena()">Zaboravio sam lozinku</span>
-        {{poruka}}
-    </tr>
-</table>
+<form>
+    <table>
+        <tr>
+            <td>Korisničko ime: </td> 
+            <td><input name="kor_ime" type="text" [(ngModel)]="kor_ime"></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Lozinka: </td> 
+            <td><input name="lozinka" type="password" [(ngModel)]="lozinka"></td>
+        </tr>
+        <tr>
+            <td><button (click)="prijava()">Prijavi se</button></td>
+            <span (click)="zaboravljena()">Zaboravio sam lozinku</span>
+            {{poruka}}
+        </tr>
+    </table>
+</form>
+

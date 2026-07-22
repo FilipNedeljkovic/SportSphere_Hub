@@ -2,6 +2,10 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    margin-left: 15%;
+    margin-right: 15%;
+    font-family:Haettenschweiler;
+    font-weight:500;
 }
 
 .sadrzaj {
@@ -9,5 +13,9 @@
 }
 
 footer {
-    padding: 10px;
+    padding-top: 10px;
+}
+
+h1 {
+    text-align: center;
 }
