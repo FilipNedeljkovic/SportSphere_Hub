@@ -45,12 +45,15 @@ export class PretragaRezervacija implements OnInit {
 
     this.objekatServis.pretrazi({naziv: naziv, grad: grad, 
         dostupni_prostori: {$elemMatch: {sport: sport, tip: tip}}}, this.samoSlobodniDanas)
-      .subscribe(data => data.forEach(objekat => {
-        objekat.dostupni_prostori.forEach(prostor => {
-          prostor.pib = objekat.PIB
-          this.prostori.push(prostor)
-        })
-      }))
+      .subscribe(data => {
+        this.prostori = []
+        data.forEach(objekat => {
+          objekat.dostupni_prostori.forEach(prostor => {
+            prostor.pib = objekat.PIB
+            this.prostori.push(prostor)
+          })
+        }
+      )})
   }
   
   sortiraj(atribut: "objekat" | "sport" | "tip" | "grad"){

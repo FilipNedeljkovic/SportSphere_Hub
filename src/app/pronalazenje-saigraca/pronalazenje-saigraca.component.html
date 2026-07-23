@@ -62,7 +62,14 @@
                 <button (click)="posaljiZahtev(oglas)">Posalji zahtev</button>
             }
         </tr>
-        @if (oglas.prikazi && oglas.autor == korisnik.korisnicko_ime && oglas.br_nedostajucih > 0) {
+        @if (oglas.prikazi && oglas.autor == korisnik.korisnicko_ime && oglas.br_nedostajucih > 0 && oglas.zahtevi.length > 0) {
+            <tr>
+                <th></th>
+                <th></th>
+                <th>Ime</th>
+                <th>Prezime</th>
+                <th>I-mejl</th>
+            </tr>
             @for (zahtev of oglas.zahtevi; track $index) {
                 <tr>
                     <td></td>
@@ -76,7 +83,8 @@
             }
         }
     }
-</table>
+</table> <br>
+<hr>
 <button (click)="prikaziOdabrane = !prikaziOdabrane">Odabrani oglasi</button>
 @if (prikaziOdabrane) {
     <table>

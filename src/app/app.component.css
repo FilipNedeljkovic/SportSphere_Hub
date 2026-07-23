@@ -2,10 +2,10 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    margin-left: 15%;
-    margin-right: 15%;
+    width: 780px;
     font-family:Haettenschweiler;
     font-weight:500;
+    margin: auto;
 }
 
 .sadrzaj {

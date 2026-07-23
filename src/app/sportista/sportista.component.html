@@ -1,5 +1,4 @@
 <header>
-    <b>SportSphere </b> 
     <span (click)="prikaz = 'Profil'">Profil</span>
     <span (click)="prikaz = 'Pretraga i rezervacija'">Pretraga i rezervacija</span>
     <span (click)="prikaz = 'Pronalazenje saigraca'">Pronalazenje saigraca</span>
@@ -7,6 +6,7 @@
     <span (click)="prikaz = 'Prodavnica opreme'">Prodavnica opreme</span>
     <span (click)="prikaz = 'Ocene'">Ocene</span>
     <span (click)="prikaz = 'Statistika'">Statistika</span>
+    <span (click)="nazad()">Odjava</span>
 </header>
 <div>
     @switch (prikaz) {

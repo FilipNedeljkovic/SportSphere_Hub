@@ -1,62 +1,98 @@
-<h3>{{objekat.naziv}}</h3> 
-{{objekat.grad}} - {{objekat.adresa}} <br>
-{{objekat.svidjanja}} sviđanja <br>
-{{objekat.satnica}}RSD po satu <br>
-<hr>
-Odabrani teren: <br>
-{{prostor.naziv}} <br>
-{{prostor.sport}} <br>
-{{prostor.tip}} <br>
-<hr>
-Svi tereni: <br>
-<table>
-    @for (pr of objekat.dostupni_prostori; track $index) {
-        <tr (click)="postavi(pr)">
-            <td>{{pr.naziv}}</td>
-            <td>{{pr.sport}}</td>
+<header>
+    <span (click)="nazad()">Nazad</span>
+</header>
+<div>
+    <h3>Objekat:</h3>
+    <table>
+        <tr>
+            <td>Naziv: </td>
+            <td>{{objekat.naziv}}</td>
         </tr>
-    }
-</table>
+        <tr>
+            <td>Adresa: </td>
+            <td>{{objekat.grad}} - {{objekat.adresa}}</td>
+        </tr>
+        <tr>
+            <td>Sviđanja: </td>
+            <td>{{objekat.svidjanja}}</td>
+        </tr>
+        <tr>
+            <td>Cena po satu: </td>
+            <td>{{objekat.satnica}}</td>
+        </tr>
+    </table>
+</div>
+<div>
+    <h3>Odabrani teren:</h3>
+    <table>
+        <tr>
+            <td>Naziv: </td>
+            <td>{{prostor.naziv}}</td>
+        </tr>
+        <tr>
+            <td>Sport: </td>
+            <td>{{prostor.sport}}</td>
+        </tr>
+        <tr>
+            <td>Tip terena: </td>
+            <td>{{prostor.tip}}</td>
+        </tr>
+    </table>
+</div>
+<div>
+    <h3>Svi tereni: </h3>
+    <table>
+        @for (pr of objekat.dostupni_prostori; track $index) {
+            <tr class="red-teren" (click)="postavi(pr)">
+                <td>{{pr.naziv}}</td>
+                <td>{{pr.sport}}</td>
+            </tr>
+        }
+    </table>
+</div>
 <hr>
 @for (url of galerijaUrls; track $index) {
     <img src="{{url}}">
 }
 
 @if (korisnik) {
+    <hr>
     <div class="mapa-sekcija">
         <h3>Lokacija</h3>
         <div #mapaContainer class="mapa"></div>
     </div>
     
-    <app-kalendar-sportista [objekat]="objekat" [prostor]="prostor" [prostori]="prostori"
+    <app-kalendar-sportista #kalendar [objekat]="objekat" [prostor]="prostor" [prostori]="prostori"
         (prostorPromenjen)="prostorPromenjen($event)" 
         (terminiIzabrani)="terminIzabran($event)">
     </app-kalendar-sportista>
     {{poruka}}
     <input type="checkbox" (click)="forma = !forma"> Forma
     @if (forma) {
-        <table>
-            <tr>
-                <td>Datum: </td>
-                <td><input type="date" [(ngModel)]="datum"></td>
-            </tr>
-            <tr>
-                <td>Početak: </td>
-                <td><select [(ngModel)]="pocetak">
-                    @for (sat of sati; track $index) {
-                        <option value="{{sat}}">{{sat}}</option>
-                    }
-                </select></td>
-            </tr>
-            <tr>
-                <td>Kraj: </td>
-                <td><select [(ngModel)]="kraj">
-                    @for (sat of sati; track $index) {
-                        <option value="{{sat}}">{{sat}}</option>
-                    }
-                </select></td>
-            </tr>
-            <button (click)="rezervisi()">Rezerviši</button>
-        </table>
+        <form>
+            <table>
+                <tr>
+                    <td>Datum: </td>
+                    <td><input name="datum" type="date" [(ngModel)]="datum"></td>
+                </tr>
+                <tr>
+                    <td>Početak: </td>
+                    <td><select name="pocetak" [(ngModel)]="pocetak">
+                        @for (sat of sati; track $index) {
+                            <option value="{{sat}}">{{sat}}</option>
+                        }
+                    </select></td>
+                </tr>
+                <tr>
+                    <td>Kraj: </td>
+                    <td><select name="kraj" [(ngModel)]="kraj">
+                        @for (sat of sati; track $index) {
+                            <option value="{{sat}}">{{sat}}</option>
+                        }
+                    </select></td>
+                </tr>
+                <button (click)="rezervisi()">Rezerviši</button>
+            </table>
+        </form>
     }
 }

@@ -7,3 +7,12 @@ img {
     display: inline-block;
     line-height: 130%;
 }
+
+select {
+    margin-top: 10px;
+}
+
+.artikal {
+    display: inline-block;
+    margin-left: 15px;
+}

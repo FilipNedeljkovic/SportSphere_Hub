@@ -38,21 +38,36 @@
                 
             </tr>
         }
-    </table>
-    Zakazivanje treninga: <br>
+    </table> <br>
+    <hr>
+    <b>Zakazivanje treninga:</b> <br>
     <form>
-        <select name="indeks_trenera" [(ngModel)]="indeks_trenera">
-            @for (trener of treneri; track $index) {
-                <option value="{{$index}}">{{trener.ime}} {{trener.prezime}}</option>
-            }
-        </select> <br>
-        <select name="indeks_objekta" [(ngModel)]="indeks_objekta">
-            @for (obj of treneri[indeks_trenera].objekti; track $index) {
-                <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option> 
-            }
-        </select> <br>
-        <input name="datum" type="date" [(ngModel)]="datum"> <br>
-        <input name="vreme" type="time" [(ngModel)]="vreme"> <br>
+        <table>
+            <tr>
+                <td>Trener: </td>
+                <td><select name="indeks_trenera" [(ngModel)]="indeks_trenera">
+                    @for (trener of treneri; track $index) {
+                        <option value="{{$index}}">{{trener.ime}} {{trener.prezime}}</option>
+                    }
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Objekat: </td>
+                <td><select name="indeks_objekta" [(ngModel)]="indeks_objekta">
+                    @for (obj of treneri[indeks_trenera].objekti; track $index) {
+                        <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option> 
+                    }
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Datum: </td>
+                <td><input name="datum" type="date" [(ngModel)]="datum"></td>
+            </tr>
+            <tr>
+                <td>Vreme: </td>
+                <td><input name="vreme" type="time" [(ngModel)]="vreme"></td>
+            </tr>
+        </table>
         <button (click)="zakazi()">Zakaži</button>
         {{poruka}}
     </form>

@@ -7,6 +7,7 @@ import { IndividualniTrening } from '../individualni-trening/individualni-trenin
 import { ProdavnicaOpreme } from '../prodavnica-opreme/prodavnica-opreme.component';
 import { Ocene } from '../ocene/ocene.component';
 import { Statistika } from '../statistika/statistika.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sportista',
@@ -18,4 +19,11 @@ import { Statistika } from '../statistika/statistika.component';
 export class Sportista {
   prikaz: "Profil" | "Pretraga i rezervacija" | "Pronalazenje saigraca" | "Individualni trening" 
       | "Prodavnica opreme" | "Ocene" | "Statistika" = "Profil"
+
+  private router = inject(Router)
+
+  nazad(){
+    localStorage.removeItem("korisnik")
+    this.router.navigate([""])
+  }
 }

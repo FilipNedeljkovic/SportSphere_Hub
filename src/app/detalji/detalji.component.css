@@ -1,5 +1,28 @@
 .mapa {
-  width: 500px;
-  height: 350px;
+  width: 400px;
+  height: 300px;
   border-radius: 8px;
+}
+
+div {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 40px;
+}
+
+.red-teren:hover {
+  background-color: rgb(65, 202, 248);
+}
+
+.red-teren:active {
+  background-color: initial;
+}
+
+img {
+  max-width: 300px;
+  max-height: 200px;
+}
+
+input[type="checkbox"] {
+  width: initial;
 }

@@ -12,10 +12,11 @@ import { PodaciServis } from '../services/podaci-servis.service';
 import { Porudzbina } from '../models/porudzbina';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { DatePipe } from '@angular/common';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-profil',
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, MatSelectModule],
   templateUrl: './profil.component.html',
   styleUrl: './profil.component.css',
 })

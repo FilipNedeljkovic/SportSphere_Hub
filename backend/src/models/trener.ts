@@ -15,7 +15,8 @@ let TrenerSchema = new Schema({
     satnica: Number,
     objekti: [{
         naziv: String, 
-        grad: String
+        grad: String,
+        pib: Number
     }]
 })
 

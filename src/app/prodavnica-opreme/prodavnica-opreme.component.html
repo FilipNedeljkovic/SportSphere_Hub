@@ -8,21 +8,24 @@
         <option value="{{sp}}">{{sp}}</option>
     }
 </select>
-<br><br>
-@for (op of oprema; track $index) {
-    <div>
-        <img [src]="opremaServis.slikaUrl(op)" alt="">
-        <div class="oprema">
-            Naziv: {{op.naziv}} <br>
-            Cena: {{op.cena}} <br>
-            Stanje zalihe: {{op.stanje}} <br>
-            <input type="number" [min]="0" [max]="op.stanje" [(ngModel)]="op.koliko">
-            <button (click)="dodaj(op)" [disabled]="op.koliko <= 0 || op.koliko > op.stanje">Dodaj</button> <br>
-            &nbsp;
-        </div>
-    </div> 
+<br>
+@if (oprema.length > 0) {
+    <hr>
+    @for (op of oprema; track $index) {
+        <div class="artikal">
+            <img [src]="opremaServis.slikaUrl(op)" alt="">
+            <div class="oprema">
+                <u>Naziv:</u> {{op.naziv}} <br>
+                <u>Cena:</u> {{op.cena}} <br>
+                <u>Stanje zalihe:</u> {{op.stanje}} <br>
+                <input type="number" [min]="0" [max]="op.stanje" [(ngModel)]="op.koliko">
+                <button (click)="dodaj(op)" [disabled]="op.koliko <= 0 || op.koliko > op.stanje">Dodaj</button> <br>
+                &nbsp;
+            </div>
+        </div> 
+    }
 }
-
+<hr>
 <button (click)="prikaziKorpu = !prikaziKorpu">Pregled korpe</button>
 <button (click)="naruci()">Naruci</button> <br>{{poruka}}
 @if (prikaziKorpu) {

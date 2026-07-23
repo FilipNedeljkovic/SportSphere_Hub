@@ -60,7 +60,7 @@ export class IndividualniTrening implements OnInit {
 
     const trening = new Trening()
     trening.id_trenera = this.treneri[this.indeks_trenera].id
-    trening.pib_objekta = this.objekti[this.indeks_objekta].PIB
+    trening.pib_objekta = this.treneri[this.indeks_trenera].objekti[this.indeks_objekta].pib
     trening.datum = this.datum
     trening.vreme = this.vreme
     trening.sportista = this.korisnik.korisnicko_ime

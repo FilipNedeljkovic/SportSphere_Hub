@@ -8,13 +8,14 @@
 {{poruka}}
 @if (objekti.length) {
     @for (komentar of najnoviji(); track $index) {
-        <div class="{{korisnik.korisnicko_ime == komentar.autor? '' : ''}}">
-            Autor: {{komentar.autor}}
+        <div class="komentar {{korisnik.korisnicko_ime == komentar.autor? 'nas' : 'tudji'}}">
+            <div class="autor"><b>Autor:</b> {{komentar.autor}}</div>
             <div>{{komentar.tekst}}</div>
         </div>
-    }<br>
+    } 
+    <hr>
     Novi komentar: <br>
-    <input type="text" [(ngModel)]="tekst"> <br>
+    <textarea type="text" [(ngModel)]="tekst"> </textarea><br>
     <button [disabled]="tekst == ''" (click)="noviKomentar()">Posalji</button>
     {{porukaKom}}
 }

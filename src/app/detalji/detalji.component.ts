@@ -9,6 +9,7 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-detalji',
@@ -16,8 +17,9 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './detalji.component.html',
   styleUrl: './detalji.component.css',
 })
-export class Detalji implements OnInit, AfterViewInit {
+export class Detalji implements OnInit {
   @ViewChild('mapaContainer') mapaContainer!: ElementRef<HTMLDivElement>
+  @ViewChild('kalendar') kalendar!: KalendarSportista 
 
   objekat = new Objekat()
   prostor = new SportskiProstor()
@@ -37,6 +39,7 @@ export class Detalji implements OnInit, AfterViewInit {
   private korisnikServis = inject(KorisnikServis)
   private rezervacijaServis = inject(RezervacijaServis)
   private objekatServis = inject(ObjekatServis)
+  private router = inject(Router)
   
   ngOnInit(): void {
     this.prostor = JSON.parse(localStorage.getItem("prostor")!)
@@ -56,10 +59,6 @@ export class Detalji implements OnInit, AfterViewInit {
       this.generisiSate()
     })
   } 
-
-  ngAfterViewInit(): void {
-    //this.mapa = map(this.mapaContainer.nativeElement).setView([this.objekat.g_sirina, this.objekat.g_duzina], 15)
-  }
 
   generisiSate(): void {
     this.sati = [];
@@ -122,7 +121,10 @@ export class Detalji implements OnInit, AfterViewInit {
     this.rezervacijaServis.rezervisi(rez).subscribe(uspeh => {
       if (!uspeh) {
         this.poruka = "Greška prilikom rezervisanja termina"
-      }      
+      }
+      else {
+        this.kalendar.ucitajNedelju()
+      }
     })
   }
 
@@ -152,7 +154,16 @@ export class Detalji implements OnInit, AfterViewInit {
     this.rezervacijaServis.rezervisiSaProverom(rez).subscribe(uspeh => {
       if (!uspeh) {
         this.poruka = "Greška prilikom rezervisanja termina"
-      }      
+      } 
     })
+  }
+
+  nazad(){
+    if (localStorage.getItem("korisnik")) {
+      this.router.navigate(["sportista"])
+    }
+    else {
+      this.router.navigate([""])
+    }
   }
 }

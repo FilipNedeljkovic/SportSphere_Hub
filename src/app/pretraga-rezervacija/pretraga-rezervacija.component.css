@@ -1,0 +1,12 @@
+input[type="checkbox"] {
+    width: initial;
+}
+
+form tr {
+    border: 0px;
+}
+
+div {
+    display: inline-block;
+    vertical-align: top;
+}

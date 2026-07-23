@@ -1,0 +1,23 @@
+select {
+    margin-top: 10px;
+}
+
+textarea {
+    height: 60px;
+    width: 80%;
+}
+
+.komentar {
+    width: 50%;
+    border: 1px solid;
+    margin-top: 10px;
+}
+
+.nas {
+    margin-left: 7%;
+}
+
+.autor {
+    border-bottom: 1px solid;
+    background-color: rgb(65, 202, 248);
+}
