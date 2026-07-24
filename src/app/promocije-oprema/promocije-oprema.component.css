@@ -1,0 +1,25 @@
+tr {
+    border: 0px;
+}
+
+div {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+}
+
+input {
+    width: 150px;
+}
+
+input[type="date"]{
+    width: 75px;
+}
+
+.razmak {
+    display: block;;
+}
+
+td select {
+    width: 150;
+}

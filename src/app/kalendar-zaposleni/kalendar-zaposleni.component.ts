@@ -16,7 +16,7 @@ export class KalendarZaposleni implements AfterViewInit {
   @Input({required: true}) objekti!: Objekat[]
   rezervacije: Rezervacija[] = []
 
-  daniOznake: string[] = ['PON', 'UTO', 'SRE', 'CET', 'PET', 'SUB', 'NED']
+  daniOznake: string[] = ['PON', 'UTO', 'SRE', 'ČET', 'PET', 'SUB', 'NED']
   dani: Date[] = []
   sati: string[] = []
 

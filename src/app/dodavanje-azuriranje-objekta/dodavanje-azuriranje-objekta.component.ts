@@ -69,6 +69,7 @@ export class DodavanjeAzuriranjeObjekta implements OnInit {
     let unos = dogadjaj.target as HTMLInputElement
     if(unos.files && unos.files.length > 0){
       this.json_fajl = unos.files[0]
+      this.unesi_json()
     }
   }
 

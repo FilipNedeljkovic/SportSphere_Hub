@@ -1,65 +1,68 @@
-<form>
-    <table>
-        <tr>
-            <td>Naziv: </td>
-            <td><input name="naziv" type="text" [(ngModel)]="naziv_objekta"></td>
-        </tr>
-        <tr>
-            <td>Grad: </td>
-            <td><input name="grad" type="text" [(ngModel)]="grad"></td>
-        </tr>
-        <tr>
-            <td>Adresa: </td>
-            <td><input name="adresa" type="text" [(ngModel)]="adresa"></td>
-        </tr>
-        <tr>
-            <td>Matični broj: </td>
-            <td><input name="mp" type="text" [(ngModel)]="mb"></td>
-        </tr>
-        <tr>
-            <td>PIB: </td>
-            <td><input name="pib" type="text" [(ngModel)]="pib"></td>
-        </tr>
-        <tr>
-            <td>Broj nedozvoljenih nepojavljivanja: </td>
-            <td><input name="br_nedozvoljenih" type="text" [(ngModel)]="br_nedozvoljenih"></td>
-        </tr>
-        <tr>
-            <td>Geografska širina: </td>
-            <td><input name="g_duzina" type="text" [(ngModel)]="g_sirina"></td>
-        </tr>
-        <tr>
-            <td>Geografska dužina: </td>
-            <td><input name="g_sirina" type="text" [(ngModel)]="g_duzina"></td>
-        </tr>
-        <tr>
-            <td>Radno vreme: </td>
-            <td><select name="od" [(ngModel)]="pocetak">
-                @for (sat of sati; track $index) {
-                    <option value="{{$index}}">{{sat}}</option>
-                }
-                </select>
-                <select name="do" [(ngModel)]="kraj">
-                @for (sat of sati; track $index) {
-                    <option value="{{$index}}">{{sat}}</option>
-                }
-                </select></td>
-        </tr>
-        <tr>
-            <td>Cena po satu: </td>
-            <td><input name="satnica" type="text" [(ngModel)]="cena"></td>
-        </tr> 
-        <tr>
-            <td>Galerija: </td>
-            <td><input name="galerija" type="file" (change)="selektovan($event)"></td>
-        </tr>
-    </table>
-    <button (click)="unesi()">Potvrdi</button>
-    {{poruka}}
-</form>
-Dodaj preko JSON-a: 
-<input type="file" (change)="novi_json($event)">
-<button (click)="unesi_json()">Potvrdi</button><br>
+<div>
+    <form>
+        <table>
+            <tr>
+                <td>Naziv: </td>
+                <td><input name="naziv" type="text" [(ngModel)]="naziv_objekta"></td>
+            </tr>
+            <tr>
+                <td>Grad: </td>
+                <td><input name="grad" type="text" [(ngModel)]="grad"></td>
+            </tr>
+            <tr>
+                <td>Adresa: </td>
+                <td><input name="adresa" type="text" [(ngModel)]="adresa"></td>
+            </tr>
+            <tr>
+                <td>Matični broj: </td>
+                <td><input name="mp" type="text" [(ngModel)]="mb"></td>
+            </tr>
+            <tr>
+                <td>PIB: </td>
+                <td><input name="pib" type="text" [(ngModel)]="pib"></td>
+            </tr>
+            <tr>
+                <td>Broj nedozvoljenih <br> nepojavljivanja: </td>
+                <td><input name="br_nedozvoljenih" type="text" [(ngModel)]="br_nedozvoljenih"></td>
+            </tr>
+            <tr>
+                <td>Geografska širina: </td>
+                <td><input name="g_duzina" type="text" [(ngModel)]="g_sirina"></td>
+            </tr>
+            <tr>
+                <td>Geografska dužina: </td>
+                <td><input name="g_sirina" type="text" [(ngModel)]="g_duzina"></td>
+            </tr>
+            <tr>
+                <td>Radno vreme: </td>
+                <td><select class="vreme" name="od" [(ngModel)]="pocetak">
+                    @for (sat of sati; track $index) {
+                        <option value="{{$index}}">{{sat}}</option>
+                    }
+                    </select>
+                    <select class="vreme" name="do" [(ngModel)]="kraj">
+                    @for (sat of sati; track $index) {
+                        <option value="{{$index}}">{{sat}}</option>
+                    }
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Cena po satu: </td>
+                <td><input name="satnica" type="text" [(ngModel)]="cena"></td>
+            </tr> 
+            <tr>
+                <td>Galerija: </td>
+                <td><input name="galerija" type="file" multiple (change)="selektovan($event)"></td>
+            </tr>
+        </table>
+        <button (click)="unesi()">Potvrdi</button>
+        {{poruka}}
+    </form>
+</div>
+<div>
+    Dodaj preko JSON-a: 
+    <input type="file" (change)="novi_json($event)"> 
+</div>
 <hr>
 Dodaj halu/teren:
 <select [(ngModel)]="indeks">

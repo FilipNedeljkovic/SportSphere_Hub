@@ -1,23 +1,32 @@
+<br>
 <div class="kalendar-header">
-    <select [(ngModel)]="indeks" (change)="ucitajNedelju()">
-        @for (obj of objekti; track $index) {
-            <option value="{{$index}}">{{obj.naziv}}</option>
-        }
-    </select>
-  
-    <select [(ngModel)]="indeks2" (ngModelChange)="ucitajNedelju()">
-        @for (sp of objekti[indeks].dostupni_prostori; track $index) {
-            <option value="{{$index}}">{{sp.naziv}}</option>
-        }
-    </select>
+    <div>
+        Objekat: <br>
+        <select [(ngModel)]="indeks" (change)="ucitajNedelju()">
+            @for (obj of objekti; track $index) {
+                <option value="{{$index}}">{{obj.naziv}}</option>
+            }
+        </select>
+    </div>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <div>
+        Teren/Sala: <br>
+        <select [(ngModel)]="indeks2" (ngModelChange)="ucitajNedelju()">
+            @for (sp of objekti[indeks].dostupni_prostori; track $index) {
+                <option value="{{$index}}">{{sp.naziv}}</option>
+            }
+        </select>
+    </div>
   
     <div class="nedelja-navigacija">
-        <button (click)="danas()">Danas</button>
+        <br>
+        <button (click)="danas()">Danas</button> &nbsp;
         <button (click)="prethodnaNedelja()">&lt;</button>
+        <span> {{dani[0] | date:'dd.MM.'}} - {{dani[6] | date:'dd.MM.yyyy'}} </span>
         <button (click)="sledecaNedelja()">&gt;</button>
-        <span>{{dani[0] | date:'dd.MM.'}} - {{dani[6] | date:'dd.MM.yyyy'}}</span>
     </div>
 </div>
+<br>
 
 <div class="kalendar-mreza" #kalendar [style.--visina.px]="visina_celije">
     <div class="celija header">Vreme</div>
@@ -26,7 +35,7 @@
     }
 
     @for (sat of sati; track $index) {
-        <div class="celija vreme-oznaka">{{sat}}</div>
+        <div class="celija vreme">{{sat}}</div>
         @for (dan of dani; track $index) {
             <div class="celija termin" [attr.data-dan]="dan" [attr.data-sat]="sat"></div>
         }
@@ -40,14 +49,14 @@
                 (cdkDragEnded)="zavrsi($event, rez)"
                 [style.grid-column]="kolona(rez)"
                 [style.grid-row]="red(rez) + ' / span ' + sirina(rez)">
-                <small>Rezervacija <br> {{rez.od | date: "hh:mm"}} - {{rez.do | date: "hh:mm"}}</small> 
+                <small><b>Rezervacija</b> <br> {{rez.od | date: "hh:mm"}} - {{rez.do | date: "hh:mm"}}</small> 
             </div>
         }
     </div>
 </div>
-
+<div class="razmak"></div>
 <div class="legenda">
-    <span class="legenda-stavka slobodno"></span> Slobodno
-    <span class="legenda-stavka rezervisano"></span> Rezervisano
-    <span class="legenda-stavka trening"></span> Trening
+    <span class="legenda-stavka slobodno"></span> Slobodno 
+    <span class="legenda-stavka rezervisano"></span> Rezervisano 
+    <span class="legenda-stavka trening"></span> Trening 
   </div>

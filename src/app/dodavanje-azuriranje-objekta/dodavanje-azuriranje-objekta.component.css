@@ -1,0 +1,17 @@
+td {
+    line-height: 1.0;
+}
+
+.vreme {
+    width: 40%;
+}
+
+tr {
+    border: 0px
+}
+
+div {
+    display: inline-block;
+    vertical-align: middle;
+    width: 50%;
+}

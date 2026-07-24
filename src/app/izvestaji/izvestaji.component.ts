@@ -22,6 +22,7 @@ export class Izvestaji implements OnInit {
   pomeraj = 1
   tip_izvestaja: "popunjenost" | "promet" = "popunjenost"
   pdfUrl?: SafeResourceUrl
+  font!: string
 
   private rezervacijaServis = inject(RezervacijaServis)
   private porudzbinaServis = inject(PorudzbinaServis)
@@ -33,6 +34,20 @@ export class Izvestaji implements OnInit {
       const d = new Date(sada.getFullYear(), sada.getMonth() - i, 1)
       this.meseci.push({vrednost: d, pomeraj: i})
     }
+    this.ucitajFont()
+  }
+
+  async ucitajFont(){
+    const buffer = await fetch('DejaVuSans.ttf').then(r => r.arrayBuffer())
+    let binary = '';
+    const bytes = new Uint8Array(buffer);
+    const chunkSize = 0x8000;
+
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+
+    this.font = btoa(binary)
   }
 
   generisiPdf(){
@@ -67,10 +82,16 @@ export class Izvestaji implements OnInit {
           v = Math.floor(v / ukupno * 100)
           return [dp.naziv, v]
         })
-
+        
         const pdf = new jsPDF()
+        pdf.addFileToVFS("DejaVuSans.ttf", this.font)
+        pdf.addFont("DejaVuSans.ttf", "DejaVuSans", "normal")
+        pdf.setFont("DejaVuSans")
+        console.log(pdf.getFontList())
+
         pdf.text(`Izveštaj o popunjenosti terena za ${d.getMonth() + 1}.${d.getFullYear()}.`, 15, 15)
-        autoTable(pdf, {head: [["Hala/Teren", "Iskorišćenost u %"]], body: popunjenost, startY: 20})
+        autoTable(pdf, {head: [["Hala/Teren", "Iskorišćenost u %"]], 
+            body: popunjenost, startY: 20, styles: {font: 'DejaVuSans', fontStyle: 'normal'}})
         
         const blob = pdf.output('blob')
         const url = URL.createObjectURL(blob)
@@ -102,8 +123,13 @@ export class Izvestaji implements OnInit {
         }
 
         const pdf = new jsPDF()
+        pdf.addFileToVFS("DejaVuSans.ttf", this.font)
+        pdf.addFont("DejaVuSans.ttf", "DejaVuSans", "normal")
+        pdf.setFont("DejaVuSans")
+
         pdf.text(`Izveštaj o prometu opreme za ${d.getMonth() + 1}.${d.getFullYear()}.`, 15, 15)
-        autoTable(pdf, {head: [["Oprema", "Sport", "Količina", "Zarada"]], body: podaci, startY: 20})
+        autoTable(pdf, {head: [["Oprema", "Sport", "Količina", "Zarada"]], 
+            body: podaci, startY: 20, styles: {font: 'DejaVuSans', fontStyle: 'normal'}})
 
         const blob = pdf.output('blob')
         const url = URL.createObjectURL(blob)

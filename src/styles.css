@@ -54,3 +54,7 @@ td select, input {
     width:80%;
 }
 
+.razmak {
+    height: 10px;
+    display: block;
+}

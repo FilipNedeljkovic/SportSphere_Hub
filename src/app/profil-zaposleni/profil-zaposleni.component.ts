@@ -6,10 +6,11 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Objekat } from '../models/objekat';
 import { PodaciServis } from '../services/podaci-servis.service';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-profil-zaposleni',
-  imports: [FormsModule],
+  imports: [FormsModule, MatSelectModule],
   templateUrl: './profil-zaposleni.component.html',
   styleUrl: './profil-zaposleni.component.css',
 })

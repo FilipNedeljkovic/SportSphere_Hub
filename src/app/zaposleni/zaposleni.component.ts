@@ -36,4 +36,8 @@ export class Zaposleni implements OnInit {
       this.router.navigate([""])
     }
   }
+
+  nazad(){
+    this.router.navigate([""])
+  }
 }

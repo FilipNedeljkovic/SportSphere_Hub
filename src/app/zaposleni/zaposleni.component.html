@@ -1,11 +1,11 @@
 <header>
-    <b>SportSphere </b> 
     <span (click)="prikaz = 'Profil'">Profil</span>
     <span (click)="prikaz = 'Dodavanje i ažuriranje objekta'">Dodavanje i ažuriranje objekta</span>
     <span (click)="prikaz = 'Rezervacije i treninzi'">Rezervacije i treninzi</span>
     <span (click)="prikaz = 'Promocije i oprema'">Promocije i oprema</span>
     <span (click)="prikaz = 'Interaktivni kalendar'">Interaktivni kalendar</span>
     <span (click)="prikaz = 'Izveštaji'">Izveštaji</span>
+    <span (click)="nazad()">Odjava</span>
 </header>
 <div>
     @switch (prikaz) {

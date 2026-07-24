@@ -5,8 +5,33 @@
     grid-auto-rows: var(--visina);
 }
 
+.kalendar-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.nedelja-navigacija {
+    display: inline-block;
+    margin-left: auto;
+}
+
+select {
+    width: 175px;
+}
+
 .celija {
-    border: 1px solid gray;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.celija.header {
+    background-color: #f5f5f5;
+}
+
+.celija.vreme {
+    background-color: #f5f5f5;
 }
 
 .rezervacije {
@@ -24,13 +49,15 @@
 .rezervacija {
     background:#60b85c;
     border-radius:5px;
+    border: 1px solid gray;
     margin: 3px;
-    padding:5px;
+    padding-left:3px;
     cursor:move;
     pointer-events:auto;
     z-index: 10;
     align-self:stretch;
     justify-self:stretch;
+    line-height: 1.0;
 }
 
 .legenda-stavka {
@@ -40,6 +67,10 @@
     border-radius: 3px;
   
     &.slobodno    { background: #fff; border: 1px solid #ccc; }
-    &.rezervisano { background: #a8e6a3; }
+    &.rezervisano { background: #60b85c; }
     &.trening     { background: #9ecbff; }
   }
+
+table    {
+    border-color: #ddd;
+}

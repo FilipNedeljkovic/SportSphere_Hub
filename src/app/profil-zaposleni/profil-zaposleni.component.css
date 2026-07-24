@@ -1,0 +1,30 @@
+.glavni {
+    background-color: rgb(65, 202, 248);
+}
+
+.pocetni {
+    background-color: gray;
+}
+
+.objekti {
+    text-align: center;
+}
+
+div {
+    display: inline-block;
+    vertical-align: top;
+}
+
+table {
+    margin-right: 20px;
+}
+
+img {
+    height: 130px;
+}
+
+.mat-mdc-form-field {
+    --mat-form-field-container-height: 30px;
+    --mat-form-field-container-vertical-padding: 4px;
+    margin-bottom: -20px;
+}
