@@ -7,6 +7,9 @@ import { Rezervacija } from '../models/rezervacija';
   providedIn: 'root',
 })
 export class KorisnikServis {
+  admin = true
+  korisnik?: Korisnik
+
   private http = inject(HttpClient)
   url = "http://localhost:4000/korisnici"
 

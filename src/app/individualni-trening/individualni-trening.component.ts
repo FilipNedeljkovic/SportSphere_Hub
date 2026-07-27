@@ -41,6 +41,15 @@ export class IndividualniTrening implements OnInit {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
   }
 
+  generisiSate() {
+    const sati = [];
+    for (let h = this.objekti[this.indeks_objekta].pocetak_radnog; 
+        h < this.objekti[this.indeks_objekta].kraj_radnog; h++) {
+      sati.push(`${h.toString().padStart(2, '0')}:00`);
+    }
+    return sati
+  }
+
   pretrazi(){
     this.trenerServis.pretrazi(this.objekti[this.indeks_pretraga].naziv, 
         this.objekti[this.indeks_pretraga].grad, this.sport).subscribe(data => this.treneri = data)

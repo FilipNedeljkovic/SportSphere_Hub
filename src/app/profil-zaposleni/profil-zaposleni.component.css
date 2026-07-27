@@ -28,3 +28,7 @@ img {
     --mat-form-field-container-vertical-padding: 4px;
     margin-bottom: -20px;
 }
+
+.naslov-sale {
+    background-color: initial;
+}

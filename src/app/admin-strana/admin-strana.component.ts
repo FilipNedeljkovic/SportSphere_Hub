@@ -8,16 +8,16 @@ import { TrenerServis } from '../services/trener-servis.service';
 import { Trener } from '../models/trener';
 import { PodaciServis } from '../services/podaci-servis.service';
 import { FormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-admin-strana',
-  imports: [FormsModule],
+  imports: [FormsModule, MatSelectModule],
   templateUrl: './admin-strana.component.html',
   styleUrl: './admin-strana.component.css',
 })
 export class AdminStrana implements OnInit {
   prikaz: "Pregled korisnika" | "Novi korisnici" | "Novi objekti" | "Sportovi" | "Treneri" = "Pregled korisnika"
-  korisnik!: Korisnik
 
   novi_korisnici: Korisnik[] = []
   aktivni_korisnici: Korisnik[] = []
@@ -28,6 +28,7 @@ export class AdminStrana implements OnInit {
   indeksKor = 0
   uredi: "ime" | "prezime" | "email" | "telefon" | "odabrani sportovi" | "profilna" | "" = "" 
   novaVrednost!: string | string[]
+  noviSportovi: string[] = []
   novaSlika!: File
   porukaUrediKor = ""
   porukaSp = ""
@@ -40,8 +41,7 @@ export class AdminStrana implements OnInit {
   private router = inject(Router)
 
   ngOnInit(): void {
-    if (localStorage.getItem("korisnik")) {
-      this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
+    if (this.korisnikServis.admin) {
       this.korisnikServis.dohvati("cekanje").subscribe(data => this.novi_korisnici = data)
       this.korisnikServis.dohvati("odobren").subscribe(data => this.aktivni_korisnici = data)
       this.objekatServis.dohvatiNove().subscribe(data => this.objekti = data)
@@ -54,9 +54,6 @@ export class AdminStrana implements OnInit {
   }
 
   postavi(atribut: keyof Korisnik){
-    let nova = this.novaVrednost
-    this.novaVrednost = ""
-
     const predikat = (kor: Korisnik) => {
       if (!kor) {
         this.porukaUrediKor = "Ažuriranje korisnika nije uspelo"
@@ -65,16 +62,31 @@ export class AdminStrana implements OnInit {
         this.porukaUrediKor = ""
         this.uredi = ""
         this.aktivni_korisnici[this.indeksKor] = kor
+        localStorage.setItem("korisnik", JSON.stringify(kor))
       }
     }
 
     if (this.uredi == "profilna") {
+      if (!this.novaSlika) {
+        this.uredi = ""
+        return
+      }
       this.korisnikServis.postaviProfilnu(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
           this.novaSlika, this.novaSlika.type).subscribe(predikat)
     }
-
-    this.korisnikServis.postavi(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
-        {[atribut]: nova}).subscribe(predikat)
+    else if (this.uredi == 'odabrani sportovi') {
+      this.korisnikServis.postavi(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
+          {[atribut]: this.noviSportovi}).subscribe(predikat)
+    } 
+    else {
+      if (this.novaVrednost == "") {
+        this.uredi = ""
+        return
+      }
+      this.korisnikServis.postavi(this.aktivni_korisnici[this.indeksKor].korisnicko_ime, 
+          {[atribut]: this.novaVrednost}).subscribe(predikat)
+      this.novaVrednost = ""
+    }
   }
 
   selektovan(dogadjaj: Event){

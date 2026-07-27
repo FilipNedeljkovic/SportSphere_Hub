@@ -65,7 +65,11 @@
             </tr>
             <tr>
                 <td>Vreme: </td>
-                <td><input name="vreme" type="time" [(ngModel)]="vreme"></td>
+                <td><select class="vreme" name="do" [(ngModel)]="vreme">
+                    @for (sat of generisiSate(); track $index) {
+                        <option value="{{$index}}">{{sat}}</option>
+                    }
+                    </select></td>
             </tr>
         </table>
         <button (click)="zakazi()">Zakaži</button>

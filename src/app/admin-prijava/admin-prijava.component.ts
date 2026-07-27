@@ -25,6 +25,7 @@ export class AdminPrijava {
 
     this.korisnikServis.prijava_admin(this.kor_ime, this.lozinka).subscribe(uspeh => {
       if (uspeh) {
+        this.korisnikServis.admin = true
         this.router.navigate(["admin-xQ7v6-59hFs"])
       } 
       else {

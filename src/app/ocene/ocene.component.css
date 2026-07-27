@@ -21,3 +21,7 @@ textarea {
     border-bottom: 1px solid;
     background-color: rgb(65, 202, 248);
 }
+
+.tudji.autor {
+    background-color: lightgray;
+}
