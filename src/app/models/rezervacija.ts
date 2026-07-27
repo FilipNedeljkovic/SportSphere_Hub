@@ -10,4 +10,5 @@ export class Rezervacija {
     od = new Date()
     do = new Date()
     status: "nova" | "odobrena" | "odbijena" | "odrzana" | "propustena" = "nova"
+    id_trenera?: string
 }

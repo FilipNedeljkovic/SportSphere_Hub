@@ -33,6 +33,7 @@ export class AdminStrana implements OnInit {
   porukaUrediKor = ""
   porukaSp = ""
   sport = ""
+  porukaNovi = ""
 
   private objekatServis = inject(ObjekatServis)
   korisnikServis = inject(KorisnikServis)
@@ -105,6 +106,23 @@ export class AdminStrana implements OnInit {
   }
 
   postaviStatusKorisniku(kor: Korisnik, status: Korisnik["status"]){
+    this.porukaNovi = ""
+    if (kor.tip == 'zaposleni') {
+      this.objekatServis.postavi(kor.objekti![0].PIB, {$inc: {broj_zaposlenih: 1}}).subscribe(data => {
+        if (data) {
+          this.korisnikServis.postavi(kor.korisnicko_ime, {status: status}).subscribe(data => {
+            if (data) {
+              this.novi_korisnici.splice(this.novi_korisnici.indexOf(kor), 1)
+            }
+          })
+        }
+        else {
+          this.porukaNovi = "Objekat ne može zaposliti više radnika"
+        }
+      })
+      return
+    }
+    
     this.korisnikServis.postavi(kor.korisnicko_ime, {status: status}).subscribe(data => {
       if (data) {
         this.novi_korisnici.splice(this.novi_korisnici.indexOf(kor), 1)

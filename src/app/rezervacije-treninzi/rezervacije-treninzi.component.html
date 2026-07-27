@@ -1,33 +1,51 @@
 <div class="razmak">&nbsp;</div>
-<b>Rezervacije:</b> <br>
+<b>Odobrene rezervacije:</b> <br>
 <table> 
-    @for (rez of rezervacije; track $index) {
+    @for (rez of odobrene_rezervacije; track $index) {
+        <tr>
+            <th>Zakazao</th>
+            <th>Objekat</th>
+            <th>Grad</th>
+            <th>Teren/Sala</th>
+            <th>Termin</th>
+            <th>Tip rezervacije</th>
+        </tr>
         <tr>
             <td>{{rez.sportista}}</td>
             <td>{{rez.objekat}}</td>
             <td>{{rez.grad}}</td>
             <td>{{rez.teren}}</td>
             <td>{{rez.od | date: "dd.MM. hh:mm"}}</td>
-            @if (proslo10Rez(rez)) {
-                <button (click)="postaviStatusRez(rez, 'odrzana')">Potvrdi</button>
-                <button (click)="postaviStatusRez(rez, 'propustena')">Odjavi</button>
+            <td>{{rez.id_trenera? "Individualni trening": "Obična"}}</td>
+            @if (proslo10(rez)) {
+                <button (click)="postaviStatus(rez, 'odrzana')">Potvrdi</button>
+                <button (click)="postaviStatus(rez, 'propustena')">Odjavi</button>
             }
         </tr>
     }
 </table> 
 <hr>
-<b>Treninzi:</b> <br>
-<table>
-    @for (tr of treninzi; track $index) {
+<b>Nove rezervacije:</b> <br>
+<table> 
+    @for (rez of nove_rezervacije; track $index) {
         <tr>
-            <td>{{tr.sportista}}</td>
-            <td>{{tr.objekat}}</td>
-            <td>{{tr.grad}}</td>
-            <td>{{tr.datum}}</td>
-            <td>{{tr.vreme}}</td>
-            @if (proslo10Tr(tr)) {
-                <button (click)="postaviStatusTr(tr, 'odradjen')">Potvrdi</button>
-                <button (click)="postaviStatusTr(tr, 'propusten')">Odjavi</button>
+            <th>Zakazao</th>
+            <th>Objekat</th>
+            <th>Grad</th>
+            <th>Teren/Sala</th>
+            <th>Termin</th>
+            <th>Tip rezervacije</th>
+        </tr>
+        <tr>
+            <td>{{rez.sportista}}</td>
+            <td>{{rez.objekat}}</td>
+            <td>{{rez.grad}}</td>
+            <td>{{rez.teren}}</td>
+            <td>{{rez.od | date: "dd.MM. hh:mm"}}</td>
+            <td>{{rez.id_trenera? "Individualni trening": "Obična"}}</td>
+            @if (proslo10(rez)) {
+                <button (click)="postaviStatus(rez, 'odobrena')">Odobri</button>
+                <button (click)="postaviStatus(rez, 'odbijena')">Odbij</button>
             }
         </tr>
     }

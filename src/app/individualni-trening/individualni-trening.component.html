@@ -53,9 +53,17 @@
             </tr>
             <tr>
                 <td>Objekat: </td>
-                <td><select name="indeks_objekta" [(ngModel)]="indeks_objekta">
+                <td><select name="indeks_objekta" [(ngModel)]="indeks_objekta" (change)="dohvatiObj()">
                     @for (obj of treneri[indeks_trenera].objekti; track $index) {
                         <option value="{{$index}}">{{obj.naziv}} - {{obj.grad}}</option> 
+                    }
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Sala/Teren: </td>
+                <td><select name="sala" [(ngModel)]="indeks_prostora">
+                    @for (pr of objekat.dostupni_prostori; track $index) {
+                        <option value="{{$index}}">{{pr.naziv}}</option> 
                     }
                     </select></td>
             </tr>
@@ -64,8 +72,16 @@
                 <td><input name="datum" type="date" [(ngModel)]="datum"></td>
             </tr>
             <tr>
-                <td>Vreme: </td>
-                <td><select class="vreme" name="do" [(ngModel)]="vreme">
+                <td>Početak: </td>
+                <td><select class="vreme" name="od" [(ngModel)]="pocetak">
+                    @for (sat of generisiSate(); track $index) {
+                        <option value="{{$index}}">{{sat}}</option>
+                    }
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Kraj: </td>
+                <td><select class="vreme" name="do" [(ngModel)]="kraj">
                     @for (sat of generisiSate(); track $index) {
                         <option value="{{$index}}">{{sat}}</option>
                     }

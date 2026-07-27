@@ -5,8 +5,6 @@ import { KorisnikServis } from '../services/korisnik-servis.service';
 import { ObjekatServis } from '../services/objekat-servis.service';
 import { Rezervacija } from '../models/rezervacija';
 import { FormsModule } from '@angular/forms';
-import { Trening } from '../models/trening';
-import { TreningServis } from '../services/trening-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
 import { PodaciServis } from '../services/podaci-servis.service';
 import { Porudzbina } from '../models/porudzbina';
@@ -22,7 +20,7 @@ import { MatSelectModule } from '@angular/material/select';
 })
 export class Profil {
   korisnik = new Korisnik()
-  treninzi: Trening[] = []
+  treninzi: Rezervacija[] = []
   rezervacije: Rezervacija[] = []
 
   uredi: "ime" | "prezime" | "email" | "telefon" | "odabrani sportovi" | "profilna" | "" = "" 
@@ -42,7 +40,6 @@ export class Profil {
   private router = inject(Router)
   korisnikServis = inject(KorisnikServis)
   private porudzbinaServis = inject(PorudzbinaServis)
-  private treningServis = inject(TreningServis)
   private rezervacijaServis = inject(RezervacijaServis)
   private podaciServis = inject(PodaciServis)
 
@@ -50,8 +47,14 @@ export class Profil {
     if (localStorage.getItem("korisnik")) {
       this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
       this.podaciServis.sportovi().subscribe(data => this.dostupni_sportovi = data)
-      this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.treninzi = data)
-      this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => this.rezervacije = data)
+      this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
+        this.rezervacije = data
+        data.forEach(rez => {
+          if (rez.id_trenera) {
+            this.treninzi.push(rez)
+          }
+        })
+      })
       this.porudzbinaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
         this.sve_porudzbine = data
         data.forEach(el => {

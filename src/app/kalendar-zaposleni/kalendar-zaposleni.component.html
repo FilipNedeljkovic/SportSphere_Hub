@@ -43,7 +43,7 @@
 
     <div class="rezervacije" [style.--visina.px]="visina_celije">
         @for (rez of rezervacije; track rez.id) {
-            <div class="rezervacija" 
+            <div class="rezervacija {{rez.id_trenera? 'rezervisano' : 'trening'}}" 
                 cdkDrag
                 (cdkDragStarted)="zapocni($event)"
                 (cdkDragEnded)="zavrsi($event, rez)"

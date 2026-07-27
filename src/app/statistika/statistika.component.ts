@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
 import { Korisnik } from '../models/korisnik';
-import { TreningServis } from '../services/trening-servis.service';
 import { Chart, registerables } from 'chart.js';
 import { PorudzbinaServis } from '../services/porudzbina-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';

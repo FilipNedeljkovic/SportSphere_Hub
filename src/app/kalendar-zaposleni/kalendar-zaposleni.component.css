@@ -47,7 +47,6 @@ select {
 
 
 .rezervacija {
-    background:#60b85c;
     border-radius:5px;
     border: 1px solid gray;
     margin: 3px;
@@ -58,6 +57,9 @@ select {
     align-self:stretch;
     justify-self:stretch;
     line-height: 1.0;
+
+    &.rezervisano { background: #60b85c; }
+    &.trening     { background: #9ecbff; }
 }
 
 .legenda-stavka {

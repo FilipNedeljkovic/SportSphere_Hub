@@ -16,7 +16,8 @@ let RezervacijaSchema = new Schema({
     sport: String,
     od: Date,
     do: Date,
-    status: String
+    status: String,
+    id_trenera: String
 })
 
 export default mongoose.model("RezervacijaModel", RezervacijaSchema, "rezervacije")

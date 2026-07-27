@@ -5,7 +5,6 @@ import { ObjekatServis } from '../services/objekat-servis.service';
 import { FormsModule } from '@angular/forms';
 import { KorisnikServis } from '../services/korisnik-servis.service';
 import { RezervacijaServis } from '../services/rezervacija-servis.service';
-import { TreningServis } from '../services/trening-servis.service';
 
 @Component({
   selector: 'app-ocene',
@@ -26,7 +25,6 @@ export class Ocene implements OnInit {
   private objekatServis = inject(ObjekatServis)
   private korisnikServis = inject(KorisnikServis)
   private rezervacijaServis = inject(RezervacijaServis)
-  private treningServis = inject(TreningServis)
   
   ngOnInit(): void {
     this.korisnik = JSON.parse(localStorage.getItem("korisnik")!)
@@ -37,14 +35,7 @@ export class Ocene implements OnInit {
           pibovi.add(rez.pib)
         }
       })
-      this.treningServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
-        data.forEach(t => {
-          if (t.status == "odradjen") {
-            pibovi.add(t.pib_objekta)
-          }
-        })
-        this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
-      })
+      this.objekatServis.saRezervacijom(Array.from(pibovi)).subscribe(data => this.objekti = data)
     })
   }
 

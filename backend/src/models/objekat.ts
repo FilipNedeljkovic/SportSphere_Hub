@@ -19,7 +19,7 @@ let ObjekatSchema = new Schema({
     }],
     broj_zaposlenih: {
         type: Number,
-        max: 3
+        max: 2
     },
     cenovnik: Number,
     galerija: [{
