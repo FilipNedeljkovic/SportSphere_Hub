@@ -44,7 +44,7 @@ export class Statistika implements OnInit {
           let br = this.rezervisani.get(rez.sport)
           br ? this.rezervisani.set(rez.sport, br+1) : this.rezervisani.set(rez.sport, 1)
         }
-        if (rez.status == 'odobrena') {
+        if (rez.status == 'odrzana') {
           rez.od = new Date(rez.od)
           let br = this.odrzani.get(rez.sport)
           br ? this.odrzani.set(rez.sport, br+1) : this.odrzani.set(rez.sport, 1)

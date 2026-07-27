@@ -39,7 +39,8 @@ export class PorudzbinaController {
         const sada = new Date()
         const prvi = new Date(sada.getFullYear(), sada.getMonth() - req.body.mesec_pomeraj, 1) 
         const zadnji = new Date(sada.getFullYear(), sada.getMonth() - req.body.mesec_pomeraj + 1, 1) 
-        PorudzbinaModel.find({pib: req.body.pib, status: "preuzeto", datum_narucivanja: {$gte: prvi, $lt: zadnji}})
+        PorudzbinaModel.find({pib_objekta: req.body.pib, status: "preuzeto", 
+                datum_narucivanja: {$gte: prvi, $lt: zadnji}})
             .then(porudzbine => res.json(porudzbine))
             .catch(err => {console.log(err); res.json(null)})
     }

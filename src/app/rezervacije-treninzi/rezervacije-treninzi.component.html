@@ -15,7 +15,7 @@
             <td>{{rez.objekat}}</td>
             <td>{{rez.grad}}</td>
             <td>{{rez.teren}}</td>
-            <td>{{rez.od | date: "dd.MM. hh:mm"}}</td>
+            <td>{{rez.od | date: "dd.MM. HH:mm"}}</td>
             <td>{{rez.id_trenera? "Individualni trening": "Obična"}}</td>
             @if (proslo10(rez)) {
                 <button (click)="postaviStatus(rez, 'odrzana')">Potvrdi</button>
@@ -41,12 +41,11 @@
             <td>{{rez.objekat}}</td>
             <td>{{rez.grad}}</td>
             <td>{{rez.teren}}</td>
-            <td>{{rez.od | date: "dd.MM. hh:mm"}}</td>
+            <td>{{rez.od | date: "dd.MM. HH:mm"}}</td>
             <td>{{rez.id_trenera? "Individualni trening": "Obična"}}</td>
-            @if (proslo10(rez)) {
-                <button (click)="postaviStatus(rez, 'odobrena')">Odobri</button>
-                <button (click)="postaviStatus(rez, 'odbijena')">Odbij</button>
-            }
+            <button (click)="postaviStatus(rez, 'odobrena')">Odobri</button>
+            <button (click)="postaviStatus(rez, 'odbijena')">Odbij</button>
+            
         </tr>
     }
 </table>

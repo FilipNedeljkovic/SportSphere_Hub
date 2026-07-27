@@ -33,6 +33,7 @@ export class Profil {
   porukaRez = ""
   dostupni_sportovi: string[] = []
   sortiranjeAtr = ""
+  rastuce = 1
 
   aktivne: Porudzbina[] = []
   sve_porudzbine: Porudzbina[] = []
@@ -127,19 +128,22 @@ export class Profil {
   }
 
   sortiraj(atribut: "objekat" | "grad" | "teren" | "sport" | "status" | "od"){
-    let c = 1
     if (atribut == this.sortiranjeAtr) {
-      c = -1
+      this.rastuce = -1*this.rastuce 
+    }
+    else {
+      this.rastuce = 1
     }
 
     this.sortiranjeAtr = atribut
 
     let f: (a: Rezervacija, b: Rezervacija) => number
     if (atribut == "od") {
-      f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].getTime() - b[atribut].getTime())
+      f = (a: Rezervacija, b: Rezervacija) => 
+          this.rastuce * (new Date(a[atribut]).getTime() - new Date(b[atribut]).getTime())
     }
     else {
-      f = (a: Rezervacija, b: Rezervacija) => c * (a[atribut].localeCompare(b[atribut]))
+      f = (a: Rezervacija, b: Rezervacija) => this.rastuce * (a[atribut].localeCompare(b[atribut]))
     }
     this.rezervacije.sort(f)
   }

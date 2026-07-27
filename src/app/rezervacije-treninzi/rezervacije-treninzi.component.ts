@@ -39,7 +39,7 @@ export class RezervacijeTreninzi implements OnInit {
   }
 
   proslo10(rez: Rezervacija){
-    return new Date(rez.od).getTime() < new Date().getTime() + 10*60*1000
+    return new Date(rez.od).getTime() > new Date().getTime() + 10*60*1000
   }
 
   postaviStatus(rez: Rezervacija, status: Rezervacija["status"]){

@@ -55,12 +55,15 @@ export class IndividualniTrening implements OnInit {
 
   pretrazi(){
     this.trenerServis.pretrazi(this.objekti[this.indeks_pretraga].naziv, 
-        this.objekti[this.indeks_pretraga].grad, this.sport).subscribe(data => this.treneri = data)
+        this.objekti[this.indeks_pretraga].grad, this.sport).subscribe(data => {
+          this.treneri = data
+          this.dohvatiObj()
+        })
   }
 
   zakazi(){
     this.poruka = ""
-    if(this.datum == "" || this.pocetak == "" || this.kraj){
+    if(this.datum == "" || this.pocetak == "" || this.kraj == ""){
       this.poruka = "Popunite neophodna polja"
       return
     }
@@ -83,6 +86,7 @@ export class IndividualniTrening implements OnInit {
     rez.grad = this.objekti[this.indeks_objekta].grad
     rez.teren = this.objekat.dostupni_prostori[this.indeks_prostora].naziv
     rez.tip = this.objekat.dostupni_prostori[this.indeks_prostora].tip
+    rez.sport = this.treneri[this.indeks_trenera].sport
 
     this.rezervacijaServis.rezervisi(rez).subscribe(uspeh => {
       if (!uspeh) {

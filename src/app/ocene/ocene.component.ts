@@ -31,7 +31,7 @@ export class Ocene implements OnInit {
     const pibovi = new Set<number>()
     this.rezervacijaServis.dohvati(this.korisnik.korisnicko_ime).subscribe(data => {
       data.forEach(rez => {
-        if (rez.status == "odobrena") {
+        if (rez.status == "odobrena" || rez.status == "odrzana") {
           pibovi.add(rez.pib)
         }
       })
@@ -78,8 +78,8 @@ export class Ocene implements OnInit {
       return
     }
 
-    this.objekatServis.noviKomentar(this.objekti[this.indeks].PIB, 
-        {autor: this.korisnik.korisnicko_ime, tekst: this.tekst, vreme: new Date()}).subscribe(uspeh => {
+    const komentar = {autor: this.korisnik.korisnicko_ime, tekst: this.tekst, vreme: new Date()}
+    this.objekatServis.noviKomentar(this.objekti[this.indeks].PIB, komentar).subscribe(uspeh => {
           if (!uspeh) {
             this.porukaKom = "Greška prilikom ostavljanja komentara"
             return
@@ -90,7 +90,7 @@ export class Ocene implements OnInit {
                   if (ok) {
                     br_ocena!.komentara++
                     localStorage.setItem("korisnik", JSON.stringify(this.korisnik))
-                    this.ngOnInit()
+                    this.objekti[this.indeks].komentari.push(komentar)
                   }
                 })
           }

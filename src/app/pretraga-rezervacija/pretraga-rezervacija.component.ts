@@ -49,8 +49,10 @@ export class PretragaRezervacija implements OnInit {
         this.prostori = []
         data.forEach(objekat => {
           objekat.dostupni_prostori.forEach(prostor => {
-            prostor.pib = objekat.PIB
-            this.prostori.push(prostor)
+            if ((!sport || (sport && prostor.sport == sport)) && (!tip || (tip && prostor.tip == tip))) {
+              prostor.pib = objekat.PIB
+              this.prostori.push(prostor)
+            }
           })
         }
       )})

@@ -42,7 +42,11 @@ export class ObjekatController {
                                 o.dostupni_prostori = []
 
                                 obj.dostupni_prostori.forEach(prostor => {
-                                    let zauzeti = new Array(obj.kraj_radnog! - obj.pocetak_radnog!)
+                                    let zauzeti: boolean[] = []
+                                    for (let h = 0; h < obj.kraj_radnog! - obj.pocetak_radnog!; h++) {
+                                        zauzeti.push(false)
+                                    }
+
                                     rezervacije.forEach(rez => {
                                         if (obj.naziv != rez.objekat || obj.grad != rez.grad 
                                                 || prostor.sport != rez.sport || prostor.naziv != rez.teren) {
@@ -61,6 +65,7 @@ export class ObjekatController {
                                     if (!zauzeti.every(e => e)) {
                                         o.dostupni_prostori.push(prostor)
                                     }
+                                    console.log(zauzeti)
                                 })
                                 if (o.dostupni_prostori.length > 0) {
                                     niz.push(o)

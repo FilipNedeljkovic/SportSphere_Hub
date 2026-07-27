@@ -43,13 +43,13 @@
 
     <div class="rezervacije" [style.--visina.px]="visina_celije">
         @for (rez of rezervacije; track rez.id) {
-            <div class="rezervacija {{rez.id_trenera? 'rezervisano' : 'trening'}}" 
+            <div class="rezervacija {{rez.id_trenera? 'trening' : 'rezervisano'}}" 
                 cdkDrag
                 (cdkDragStarted)="zapocni($event)"
                 (cdkDragEnded)="zavrsi($event, rez)"
                 [style.grid-column]="kolona(rez)"
                 [style.grid-row]="red(rez) + ' / span ' + sirina(rez)">
-                <small><b>Rezervacija</b> <br> {{rez.od | date: "hh:mm"}} - {{rez.do | date: "hh:mm"}}</small> 
+                <small><b>{{rez.id_trenera? 'Trening' : 'Rezervacija'}}</b> <br> {{rez.od | date: "HH:mm"}} - {{rez.do | date: "HH:mm"}}</small> 
             </div>
         }
     </div>

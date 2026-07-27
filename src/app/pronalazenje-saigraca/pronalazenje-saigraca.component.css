@@ -1,3 +1,11 @@
 form tr {
     border: 0px;
 }
+
+.zahtev {
+    text-align: center;
+}
+
+th.zahtev {
+    background: initial;
+}

@@ -80,12 +80,12 @@
     <b>Rezervacije:</b>
     <table>
         <tr>
-            <th (click)="sortiraj('objekat')">Objekat</th>
-            <th (click)="sortiraj('grad')">Grad</th>
-            <th (click)="sortiraj('teren')">Teren</th>
-            <th (click)="sortiraj('sport')">Sport</th>
-            <th (click)="sortiraj('od')">Termin</th>
-            <th (click)="sortiraj('status')">Status</th>
+            <th class="sort" (click)="sortiraj('objekat')">Objekat</th>
+            <th class="sort" (click)="sortiraj('grad')">Grad</th>
+            <th class="sort" (click)="sortiraj('teren')">Teren</th>
+            <th class="sort" (click)="sortiraj('sport')">Sport</th>
+            <th class="sort" (click)="sortiraj('od')">Datum i termin</th>
+            <th class="sort" (click)="sortiraj('status')">Status</th>
         </tr>
         @for (rez of rezervacije; track $index) {
             <tr>
@@ -93,7 +93,7 @@
                 <td>{{rez.grad}}</td>
                 <td>{{rez.teren}}</td>
                 <td>{{rez.sport}}</td>
-                <td>{{rez.od | date: "hh:mm"}}-{{rez.do | date: "hh:mm"}}</td>
+                <td>{{rez.od | date: "dd.MM"}}. {{rez.od | date: "HH:mm"}}-{{rez.do | date: "HH:mm"}}</td>
                 <td>{{rez.status}}</td>
                 @if (otkaziva(rez)) {
                     <button (click)="otkazi(rez)">Otkazi</button>
@@ -114,7 +114,7 @@
                 <td>{{trening.grad}}</td>
                 <td>{{trening.sport}}</td>
                 <td>{{trening.od | date: "dd.MM"}}</td>
-                <td>{{trening.od | date: "hh:mm"}}-{{trening.do | date: "hh:mm"}}</td>
+                <td><b></b>{{trening.od | date: "HH:mm"}}-{{trening.do | date: "HH:mm"}}</td>
                 <td>{{trening.status}}</td>
             </tr>
         }

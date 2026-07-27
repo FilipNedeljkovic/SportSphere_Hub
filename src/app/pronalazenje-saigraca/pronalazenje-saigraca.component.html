@@ -46,16 +46,17 @@
     </tr>
     @for (oglas of oglasi; track $index) {
         <tr>
-            <td>{{oglas.sport}}</td>
-            <td>{{oglas.grad}}</td>
-            <td>{{oglas.datum | date: "dd.MM.yyyy."}}</td>
-            <td>{{oglas.termin}}</td>
+            <td class="zahtev">{{oglas.sport}}</td>
+            <td class="zahtev">{{oglas.grad}}</td>
+            <td class="zahtev">{{oglas.datum | date: "dd.MM.yyyy."}}</td>
+            <td class="zahtev">{{oglas.termin}}</td>
+            <td class="zahtev">{{oglas.br_nedostajucih}}</td>
             @if (oglas.autor == korisnik.korisnicko_ime) {
                 @if (oglas.br_nedostajucih == 0) {
                     <button (click)="zatvori(oglas)">Zatvori oglas</button>
                 }
                 @else {
-                    <td><button (click)="oglas.prikazi = !oglas.prikazi">Zahtevi za pridruživanje</button></td>
+                    <button (click)="oglas.prikazi = !oglas.prikazi">Zahtevi za pridruživanje</button>
                 }
             }
             @else if (oglas.br_nedostajucih > 0 && !odabrani.some(o => oglas.id == o.oglas.id)) {
@@ -64,19 +65,19 @@
         </tr>
         @if (oglas.prikazi && oglas.autor == korisnik.korisnicko_ime && oglas.br_nedostajucih > 0 && oglas.zahtevi.length > 0) {
             <tr>
-                <th></th>
-                <th></th>
-                <th>Ime</th>
-                <th>Prezime</th>
-                <th>I-mejl</th>
+                <th class="zahtev"></th>
+                <th class="zahtev"></th>
+                <th class="zahtev">Ime</th>
+                <th class="zahtev">Prezime</th>
+                <th class="zahtev">I-mejl</th>
             </tr>
             @for (zahtev of oglas.zahtevi; track $index) {
                 <tr>
                     <td></td>
                     <td></td>
-                    <td>{{zahtev.ime}}</td>
-                    <td>{{zahtev.prezime}}</td>
-                    <td>{{zahtev.email}}</td>
+                    <td class="zahtev">{{zahtev.ime}}</td>
+                    <td class="zahtev">{{zahtev.prezime}}</td>
+                    <td class="zahtev">{{zahtev.email}}</td>
                     <button (click)="prihvati(oglas, zahtev)">Prihvati</button>
                     <button (click)="prihvati(oglas, zahtev, false)">Odbij</button>
                 </tr>

@@ -128,7 +128,7 @@ export class RezervacijaController {
     }
 
     dohvatiZaObjekte = (req: express.Request, res: express.Response) => {
-        RezervacijaModel.find({pib: {$in: req.body.pibovi}, status: "nova"})
+        RezervacijaModel.find({pib: {$in: req.body.pibovi}, status: {$in: ["nova", "odobrena", "odbijena"]}})
             .then(rezervacije => res.json(rezervacije))
             .catch(err => {console.log(err); res.json(null)})
     }

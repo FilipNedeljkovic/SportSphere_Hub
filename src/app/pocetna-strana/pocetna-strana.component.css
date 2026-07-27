@@ -29,3 +29,10 @@ table {
     border-left: 1px solid;
 }
 
+.sort:hover {
+    color: rgb(65, 202, 248);
+}
+
+.sort:active {
+    color: initial;
+}

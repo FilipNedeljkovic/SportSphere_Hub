@@ -78,8 +78,9 @@ export class Izvestaji implements OnInit {
 
         const popunjenost = this.objekti[this.indeks].dostupni_prostori.map(dp => {
           let v = koriscenje.get(dp.naziv)
-          v = v? v : 0
-          v = Math.floor(v / ukupno * 100)
+          v = v? v * 1.0 : 0.0
+          v = Math.floor(v / ukupno * 10000)
+          v /= 100
           return [dp.naziv, v]
         })
         
@@ -116,10 +117,10 @@ export class Izvestaji implements OnInit {
         const d = new Date()
         d.setMonth(d.getMonth() - this.pomeraj)
 
-        const podaci: {naziv: string, sport: string, kolicina: number, zarada: number}[] = [] 
+        const podaci: (string | number)[][] = []
         for (const p of promet) {
           const kljuc = p[0].split('|')
-          podaci.push({naziv: kljuc[1], sport: kljuc[0], kolicina: p[1].kolicina, zarada: p[1].zarada})
+          podaci.push([kljuc[1], kljuc[0], p[1].kolicina, p[1].zarada])        
         }
 
         const pdf = new jsPDF()
